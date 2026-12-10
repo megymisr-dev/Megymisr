@@ -1,5 +1,1284 @@
 
 <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امتحان التفاضل والتكامل الشامل - الصف الثالث الثانوي | أكاديمية الملط رياضيات</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-navy: #0f172a;
+      --gold-primary: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-glow: rgba(245, 158, 11, 0.25);
+      --glass-bg: rgba(15, 23, 42, 0.68);
+      --glass-border: rgba(251, 191, 36, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 88% 25%, rgba(56, 189, 248, 0.1) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+        linear-gradient(135deg, #070b14 0%, #0d1526 50%, #090e1a 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-header {
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    /* Horizontal Marquee Animation */
+    .marquee-wrapper {
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.12));
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 3rem;
+      padding: 0.45rem 0;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    /* =====================================================================
+       STRICT LTR MATHEMATICAL FORMATTING WITH EXTENDED FRACTIONS & ROOTS
+       ===================================================================== */
+    .math-ltr {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.22rem;
+      font-family: 'Times New Roman', 'JetBrains Mono', Georgia, serif;
+      font-size: 1.16rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      vertical-align: middle;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.45rem;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fef08a;
+    }
+
+    /* Math inside White Smartboard Solution */
+    .smartboard .math-ltr {
+      background: rgba(15, 23, 42, 0.06);
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .option-btn .math-ltr {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    /* Extended Horizontal Fraction Bar */
+    .frac {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.22rem;
+      text-align: center;
+      line-height: 1.18;
+    }
+
+    .frac > .num {
+      display: block;
+      width: 100%;
+      padding: 0 0.35rem 0.15rem 0.35rem;
+      border-bottom: 2px solid currentColor;
+    }
+
+    .frac > .den {
+      display: block;
+      width: 100%;
+      padding: 0.15rem 0.35rem 0 0.35rem;
+    }
+
+    /* Extended Top Overline Square Root (Vinculum) */
+    .sqrt-wrap {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 0.18rem;
+    }
+
+    .sqrt-radical {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.28em;
+      line-height: 1;
+      padding-right: 1px;
+      transform: translateY(1px);
+      user-select: none;
+    }
+
+    .sqrt-radicand {
+      display: inline-flex;
+      align-items: center;
+      border-top: 2px solid currentColor;
+      padding: 0.12rem 0.3rem 0 0.22rem;
+      margin-top: 0.16em;
+    }
+
+    /* Superscripts, Subscripts, Limits & Integrals */
+    .sup {
+      font-size: 0.74em;
+      vertical-align: super;
+      line-height: 0;
+      margin-left: 1px;
+    }
+
+    .sub {
+      font-size: 0.74em;
+      vertical-align: sub;
+      line-height: 0;
+      margin-left: 1px;
+    }
+
+    .lim-block {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      margin: 0 0.25rem;
+      vertical-align: middle;
+    }
+
+    .lim-main {
+      font-size: 1em;
+    }
+
+    .lim-sub {
+      font-size: 0.72em;
+      margin-top: 2px;
+    }
+
+    .int-wrap {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 0.2rem;
+      vertical-align: middle;
+    }
+
+    .int-sym {
+      font-size: 1.48em;
+      line-height: 1;
+      font-weight: 400;
+    }
+
+    .int-bounds {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.7em;
+      line-height: 1.05;
+      margin-left: 2px;
+      height: 1.95em;
+    }
+
+    .eval-bar {
+      display: inline-flex;
+      align-items: center;
+      border-left: 2px solid currentColor;
+      padding-left: 3px;
+      margin-left: 4px;
+    }
+
+    /* White Smartboard Solution Box */
+    .smartboard {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: #0f172a;
+      border-radius: 1rem;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.35), inset 0 2px 0 #ffffff;
+      position: relative;
+      overflow: hidden;
+      animation: boardReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .smartboard::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #f59e0b, #10b981, #3b82f6);
+    }
+
+    @keyframes boardReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+      border: 2px solid #070b14;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+
+    /* Option Hover & Selection States */
+    .option-btn {
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateX(-4px);
+      border-color: rgba(251, 191, 36, 0.65);
+      background: rgba(251, 191, 36, 0.1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Top Marquee Banner -->
+  <div class="marquee-wrapper text-xs sm:text-sm font-bold text-amber-300">
+    <div class="marquee-track">
+      <span>🎓 أكاديمية الملط رياضيات — التميز في التفاضل والتكامل للصف الثالث الثانوي</span>
+      <span>⚡ امتحان شامل يغطي الوحدات الأربع طبقاً لمواصفات الورقة الامتحانية للثانوية العامة</span>
+      <span>📐 تنسيق رياضي معزول الاتجاه (LTR) مع كسور اعتيادية وجذور تربيعية ممتدة</span>
+      <span>✅ يمكنك التحقق من كل سؤال وعرض الحل التفصيلي على السبورة البيضاء حتى بدون اختيار إجابة</span>
+      <span>🏆 بالتوفيق والنجاح الباهر لطلاب الثانوية العامة</span>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="glass-header sticky top-0 z-40 px-4 py-3 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Exam Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-amber-500/25 shrink-0">
+          ∫dx
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-xl font-extrabold text-white tracking-tight">
+              امتحان التفاضل والتكامل الشامل
+            </h1>
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              الصف الثالث الثانوي
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 font-semibold mt-0.5">
+            إعداد: <span class="text-amber-400 font-bold">أكاديمية الملط رياضيات</span> • المنهج المصري الكامل (20 سؤالاً)
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Clock (12h Latin numerals, no date) & Exam Countdown -->
+      <div class="flex items-center gap-2.5 sm:gap-4 mr-auto sm:mr-0">
+        <!-- Digital 12h Clock -->
+        <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center gap-2" title="الساعة الحالية">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="liveClock" dir="ltr" class="font-mono text-xs sm:text-sm font-bold text-slate-200 tracking-wider">12:00:00 PM</span>
+        </div>
+
+        <!-- Exam Countdown Timer -->
+        <div class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center gap-2" title="الوقت المتبقي للامتحان">
+          <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="examTimer" dir="ltr" class="font-mono text-xs sm:text-sm font-extrabold text-amber-300 tracking-wider">02:00:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Control & Progress Dashboard -->
+    <section class="glass-panel rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-700/60">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-2">
+            <span>📊 لوحة متابعة الامتحان والتصفية حسب الوحدات</span>
+          </h2>
+          <p class="text-xs text-slate-300 mt-1">
+            اختر الإجابة الصحيحة أو اضغط على زر <span class="text-amber-400 font-bold">«تحقق وأظهر الحل التفصيلي»</span> في أي سؤال لعرض خطوات الحل فوراً حتى بدون إجابة.
+          </p>
+        </div>
+
+        <!-- Progress Counters -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-center">
+            <div class="text-[11px] text-slate-400">تمت الإجابة</div>
+            <div class="text-base font-extrabold text-sky-400" dir="ltr"><span id="answeredCount">0</span> / 20</div>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-center">
+            <div class="text-[11px] text-slate-400">تم التحقق</div>
+            <div class="text-base font-extrabold text-emerald-400" dir="ltr"><span id="verifiedCount">0</span> / 20</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2 pt-4" id="unitFilters">
+        <button data-unit="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20 transition">
+          جميع الوحدات (20)
+        </button>
+        <button data-unit="1" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/80 text-slate-200 hover:bg-slate-700 border border-slate-700 transition">
+          الوحدة 1: الاشتقاق وتطبيقاته (5)
+        </button>
+        <button data-unit="2" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/80 text-slate-200 hover:bg-slate-700 border border-slate-700 transition">
+          الوحدة 2: الدوال الأسية واللوغاريتمية (5)
+        </button>
+        <button data-unit="3" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/80 text-slate-200 hover:bg-slate-700 border border-slate-700 transition">
+          الوحدة 3: سلوك الدالة والقيم القصوى (5)
+        </button>
+        <button data-unit="4" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/80 text-slate-200 hover:bg-slate-700 border border-slate-700 transition">
+          الوحدة 4: التكامل وتطبيقاته (5)
+        </button>
+      </div>
+    </section>
+
+    <!-- Questions List Container -->
+    <div id="questionsContainer" class="space-y-6"></div>
+
+    <!-- Global Action Bar -->
+    <section class="glass-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-amber-400/40">
+      <div class="text-center sm:text-right">
+        <h3 class="text-base sm:text-lg font-extrabold text-white">إنهاء الامتحان والتصحيح الشامل</h3>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          سيتم تصحيح جميع الأسئلة (بما فيها الأسئلة غير المجاب عنها) وفتح جميع لوحات الحلول التفصيلية.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+        <button id="gradeAllBtn" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/30 transition transform active:scale-95 cursor-pointer">
+          ✅ تصحيح الامتحان بالكامل وعرض جميع الحلول
+        </button>
+        <button id="resetExamBtn" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-600 transition cursor-pointer">
+          🔄 إعادة الامتحان
+        </button>
+      </div>
+    </section>
+
+    <!-- Final Score Summary Dashboard (Hidden until graded) -->
+    <section id="summaryDashboard" class="hidden glass-panel rounded-3xl p-6 sm:p-8 border-2 border-amber-400/50 shadow-2xl space-y-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-slate-700/80 pb-6">
+        <div class="text-center md:text-right space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+            تقرير النتيجة النهائية • أكاديمية الملط رياضيات
+          </span>
+          <h2 id="gradeTitle" class="text-2xl sm:text-3xl font-black text-white">ممتاز! أداء رائع في التفاضل والتكامل</h2>
+          <p id="gradeSubtitle" class="text-sm text-slate-300">تم تصحيح جميع الأسئلة العشرين وعرض الخطوات النموذجية لكل مسألة.</p>
+        </div>
+
+        <!-- Score Circle Badge -->
+        <div class="flex items-center gap-4">
+          <div class="w-28 h-28 rounded-full bg-slate-900/90 border-4 border-amber-400 flex flex-col items-center justify-center shadow-lg shadow-amber-500/20">
+            <span id="finalScoreText" dir="ltr" class="text-2xl font-black text-amber-400">0 / 20</span>
+            <span id="finalPercentText" dir="ltr" class="text-xs font-bold text-slate-300 mt-0.5">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-between">
+          <span class="text-sm font-bold text-emerald-300">إجابات صحيحة</span>
+          <span id="statCorrect" dir="ltr" class="text-2xl font-black text-emerald-400">0</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-between">
+          <span class="text-sm font-bold text-rose-300">إجابات خاطئة</span>
+          <span id="statWrong" dir="ltr" class="text-2xl font-black text-rose-400">0</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-between">
+          <span class="text-sm font-bold text-amber-300">بدون إجابة (0 درجة)</span>
+          <span id="statUnanswered" dir="ltr" class="text-2xl font-black text-amber-400">0</span>
+        </div>
+      </div>
+
+      <!-- Unit Breakdown -->
+      <div class="space-y-3">
+        <h3 class="text-base font-bold text-amber-300">تحليل الأداء حسب وحدات المنهج:</h3>
+        <div id="unitBreakdownContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-slate-800/90 bg-slate-950/80 py-6 px-4 text-center">
+    <p class="text-sm font-bold text-amber-400">أكاديمية الملط رياضيات — منصة التفاضل والتكامل للثانوية العامة</p>
+    <p class="text-xs text-slate-400 mt-1">جميع الصيغ الرياضية معزولة الاتجاه (LTR) لضمان دقة القراءة • مع أطيب التمنيات بالتفوق</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // HELPER BUILDERS FOR STRICT LTR MATH, EXTENDED FRACTIONS & EXTENDED ROOTS
+    // =========================================================================
+    const M = (expr) => `<span class="math-ltr" dir="ltr">${expr}</span>`;
+    const F = (num, den) => `<span class="frac" dir="ltr"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    const SQRT = (rad) => `<span class="sqrt-wrap" dir="ltr"><span class="sqrt-radical">√</span><span class="sqrt-radicand">${rad}</span></span>`;
+    const SUP = (base, exp) => `${base}<span class="sup">${exp}</span>`;
+    const SUB = (base, sub) => `${base}<span class="sub">${sub}</span>`;
+    const LIM = (subExpr) => `<span class="lim-block"><span class="lim-main">lim</span><span class="lim-sub">${subExpr}</span></span>`;
+    const INT = (lower, upper) =>
+      lower !== null && upper !== null
+        ? `<span class="int-wrap"><span class="int-sym">∫</span><span class="int-bounds"><span>${upper}</span><span>${lower}</span></span></span>`
+        : `<span class="int-wrap"><span class="int-sym">∫</span></span>`;
+
+    // =========================================================================
+    // 20 COMPREHENSIVE GRADE 12 CALCULUS QUESTIONS (ALL 4 UNITS)
+    // =========================================================================
+    const UNIT_NAMES = {
+      1: "الوحدة الأولى: الاشتقاق وتطبيقاته",
+      2: "الوحدة الثانية: تفاضل وتكامل الدوال الأسية واللوغاريتمية",
+      3: "الوحدة الثالثة: سلوك الدالة ورسم المنحنيات",
+      4: "الوحدة الرابعة: التكامل المحدد وتطبيقاته"
+    };
+
+    const QUESTIONS = [
+      // ==================== UNIT 1: DIFFERENTIATION & APPLICATIONS ====================
+      {
+        id: 1,
+        unit: 1,
+        topic: "الاشتقاق الضمني",
+        question: `إذا كان ${M(`${SUP('x', '2')} + ${SUP('y', '2')} = 25`)} ، فإن قيمة ${M(F('dy', 'dx'))} عند النقطة ${M('(3, 4)')} تساوي:`,
+        options: [
+          M(`-${F('3', '4')}`),
+          M(`${F('3', '4')}`),
+          M(`-${F('4', '3')}`),
+          M(`${F('4', '3')}`)
+        ],
+        correctIndex: 0,
+        law: "قاعدة الاشتقاق الضمني: نشتق كل حد بالنسبة إلى المتغير المستقل x مع ضرب مشتقة y في dy/dx.",
+        steps: [
+          `نشتق طرفي المعادلة ${M(`${SUP('x', '2')} + ${SUP('y', '2')} = 25`)} ضمنياً بالنسبة إلى ${M('x')}:`,
+          `${M(`2x + 2y · ${F('dy', 'dx')} = 0`)}`,
+          `بقسمة الطرفين على ${M('2')} ونقل ${M('x')} للطرف الآخر:`,
+          `${M(`${F('dy', 'dx')} = -${F('x', 'y')}`)}`,
+          `بالتعويض بالنقطة ${M('(x, y) = (3, 4)')}:`,
+          `${M(`${F('dy', 'dx')} = -${F('3', '4')}`)}`
+        ]
+      },
+      {
+        id: 2,
+        unit: 1,
+        topic: "الاشتقاق البارامتري",
+        question: `إذا كان ${M(`x = ${SUP('t', '2')} + 1`)} ، ${M(`y = ${SUP('t', '3')} - 3t`)} ، فإن ${M(F('dy', 'dx'))} عند ${M('t = 2')} تساوي:`,
+        options: [
+          M(`${F('9', '4')}`),
+          M(`${F('4', '9')}`),
+          M(`3`),
+          M(`-3`)
+        ],
+        correctIndex: 0,
+        law: `قاعدة السلسلة للاشتقاق البارامتري: ${M(`${F('dy', 'dx')} = ${F('dy / dt', 'dx / dt')}`)} بشرط ${M(`${F('dx', 'dt')} ≠ 0`)}.`,
+        steps: [
+          `نوجد مشتقة كل من ${M('x')} و ${M('y')} بالنسبة إلى الوسيط ${M('t')}:`,
+          `${M(`${F('dx', 'dt')} = 2t`)} &nbsp; ، &nbsp; ${M(`${F('dy', 'dt')} = 3${SUP('t', '2')} - 3`)}`,
+          `نطبق قاعدة الاشتقاق البارامتري:`,
+          `${M(`${F('dy', 'dx')} = ${F(`3${SUP('t', '2')} - 3`, '2t')}`)}`,
+          `بالتعويض عن ${M('t = 2')}:`,
+          `${M(`${F('dy', 'dx')} = ${F('3(4) - 3', '2(2)')} = ${F('12 - 3', '4')} = ${F('9', '4')}`)}`
+        ]
+      },
+      {
+        id: 3,
+        unit: 1,
+        topic: "المشتقات العليا للدوال المثلثية",
+        question: `إذا كانت ${M(`y = sin(2x) + cos(2x)`)} ، فإن ${M(`${F(`${SUP('d', '2')}y`, `d${SUP('x', '2')}`)} + 4y`)} تساوي:`,
+        options: [
+          M(`0`),
+          M(`8y`),
+          M(`4y`),
+          M(`-4y`)
+        ],
+        correctIndex: 0,
+        law: `مشتقة ${M('sin(ax) = a cos(ax)')} ومشتقة ${M('cos(ax) = -a sin(ax)')}.`,
+        steps: [
+          `نوجد المشتقة الأولى ${M(F('dy', 'dx'))}:`,
+          `${M(`${F('dy', 'dx')} = 2 cos(2x) - 2 sin(2x)`)}`,
+          `نوجد المشتقة الثانية ${M(F(`${SUP('d', '2')}y`, `d${SUP('x', '2')}`))}:`,
+          `${M(`${F(`${SUP('d', '2')}y`, `d${SUP('x', '2')}`)} = -4 sin(2x) - 4 cos(2x) = -4[sin(2x) + cos(2x)] = -4y`)}`,
+          `إذن: ${M(`${F(`${SUP('d', '2')}y`, `d${SUP('x', '2')}`)} + 4y = -4y + 4y = 0`)}`
+        ]
+      },
+      {
+        id: 4,
+        unit: 1,
+        topic: "معادلة المماس والعمودي",
+        question: `ميل العمودي على المنحنى ${M(`y = ${SQRT(`${SUP('x', '2')} + 7`)}`)} عند النقطة ${M('(3, 4)')} يساوي:`,
+        options: [
+          M(`-${F('4', '3')}`),
+          M(`${F('3', '4')}`),
+          M(`-${F('3', '4')}`),
+          M(`${F('4', '3')}`)
+        ],
+        correctIndex: 0,
+        law: `مشتقة الجذر التربيعي: ${M(`${F('d', 'dx')}${SQRT('u')} = ${F("u'", `2${SQRT('u')}`)}`)} ، وميل العمودي ${M(`m<span class="sub">⊥</span> = -${F('1', 'm')}`)}.`,
+        steps: [
+          `نوجد المشتقة الأولى للحصول على ميل المماس ${M('m')}:`,
+          `${M(`${F('dy', 'dx')} = ${F('2x', `2${SQRT(`${SUP('x', '2')} + 7`)}`)} = ${F('x', SQRT(`${SUP('x', '2')} + 7`))}`)}`,
+          `نعوض عن ${M('x = 3')} لإيجاد ميل المماس:`,
+          `${M(`m = ${F('3', SQRT('9 + 7'))} = ${F('3', SQRT('16'))} = ${F('3', '4')}`)}`,
+          `بما أن ميل العمودي هو المعكوس الضربي والجمعي لميل المماس:`,
+          `${M(`m<span class="sub">⊥</span> = -${F('4', '3')}`)}`
+        ]
+      },
+      {
+        id: 5,
+        unit: 1,
+        topic: "المعدلات الزمنية المرتبطة",
+        question: `سلم طوله ${M('5 m')} يستند بطرفه العلوي على حائط رأسي وبطرفه السفلي على أرض أفقية. فإذا انزلق الطرف السفلي مبتعداً عن الحائط بمعدل ${M('2 m/s')} ، فإن معدل انزلاق الطرف العلوي عندما يكون الطرف السفلي على بعد ${M('3 m')} من الحائط يساوي:`,
+        options: [
+          M(`-1.5 m/s`),
+          M(`1.5 m/s`),
+          M(`-2.5 m/s`),
+          M(`-${F('8', '3')} m/s`)
+        ],
+        correctIndex: 0,
+        law: `نظرية فيثاغورس ${M(`${SUP('x', '2')} + ${SUP('y', '2')} = ${SUP('L', '2')}`)} ثم الاشتقاق بالنسبة للزمن ${M('t')}.`,
+        steps: [
+          `العلاقة الهندسية بين بعد الطرف السفلي ${M('x')} وارتفاع الطرف العلوي ${M('y')}:`,
+          `${M(`${SUP('x', '2')} + ${SUP('y', '2')} = 25`)}`,
+          `عند اللحظة ${M('x = 3')} نجد قيمة ${M('y')}: ${M(`y = ${SQRT('25 - 9')} = ${SQRT('16')} = 4 m`)}`,
+          `نشتق العلاقة بالنسبة للزمن ${M('t')}:`,
+          `${M(`2x ${F('dx', 'dt')} + 2y ${F('dy', 'dt')} = 0`)}`,
+          `بالتعويض عن ${M('x = 3')} ، ${M('y = 4')} ، ${M(`${F('dx', 'dt')} = 2`)}:`,
+          `${M(`3(2) + 4 ${F('dy', 'dt')} = 0  ⇒  ${F('dy', 'dt')} = -${F('6', '4')} = -1.5 m/s`)}`
+        ]
+      },
+
+      // ==================== UNIT 2: EXPONENTIAL & LOGARITHMIC FUNCTIONS ====================
+      {
+        id: 6,
+        unit: 2,
+        topic: "نهايات الدوال المرتبطة بالعدد النيبيري e",
+        question: `قيمة النهاية ${M(`${LIM('x → ∞')} ${SUP(`(1 + ${F('3', 'x')})`, '2x')}`)} تساوي:`,
+        options: [
+          M(`${SUP('e', '6')}`),
+          M(`${SUP('e', '3')}`),
+          M(`${SUP('e', '5')}`),
+          M(`${SUP('e', F('3', '2'))}`)
+        ],
+        correctIndex: 0,
+        law: `النهاية القياسية: ${M(`${LIM('x → ∞')} ${SUP(`(1 + ${F('a', 'x')})`, 'bx')} = ${SUP('e', 'ab')}`)}.`,
+        steps: [
+          `نعيد كتابة الأس لتظهر الصورة القياسية للعدد ${M('e')}:`,
+          `${M(`${LIM('x → ∞')} ${SUP(`(1 + ${F('3', 'x')})`, '2x')} = ${LIM('x → ∞')} ${SUP(`[${SUP(`(1 + ${F('3', 'x')})`, F('x', '3'))}]`, '6')}`)}`,
+          `حيث أن ${M(`${LIM('x → ∞')} ${SUP(`(1 + ${F('3', 'x')})`, F('x', '3'))} = e`)}:`,
+          `إذن قيمة النهاية تساوي ${M(`${SUP('e', '6')}`)}`
+        ]
+      },
+      {
+        id: 7,
+        unit: 2,
+        topic: "نهايات الدوال اللوغاريتمية",
+        question: `قيمة النهاية ${M(`${LIM('x → 0')} ${F('ln(1 + 5x)', '2x')}`)} تساوي:`,
+        options: [
+          M(`${F('5', '2')}`),
+          M(`${F('2', '5')}`),
+          M(`5`),
+          M(`1`)
+        ],
+        correctIndex: 0,
+        law: `النهاية القياسية: ${M(`${LIM('u → 0')} ${F('ln(1 + u)', 'u')} = 1`)}.`,
+        steps: [
+          `نضرب البسط والمقام في ${M('5')} لجعل معامل ${M('x')} في المقام مطابقاً لما داخل اللوغاريتم:`,
+          `${M(`${LIM('x → 0')} ${F('ln(1 + 5x)', '2x')} = ${F('5', '2')} · ${LIM('x → 0')} ${F('ln(1 + 5x)', '5x')}`)}`,
+          `بما أن ${M(`${LIM('x → 0')} ${F('ln(1 + 5x)', '5x')} = 1`)}:`,
+          `إذن الناتج يساوي ${M(`${F('5', '2')} × 1 = ${F('5', '2')}`)}`
+        ]
+      },
+      {
+        id: 8,
+        unit: 2,
+        topic: "مشتقة الدالة اللوغاريتمية",
+        question: `إذا كانت ${M(`y = ln(${SQRT(`${SUP('x', '2')} + 4`)})`)} ، فإن ${M(F('dy', 'dx'))} تساوي:`,
+        options: [
+          M(`${F('x', `${SUP('x', '2')} + 4`)}`),
+          M(`${F('2x', `${SUP('x', '2')} + 4`)}`),
+          M(`${F('1', SQRT(`${SUP('x', '2')} + 4`))}`),
+          M(`${F('x', `2(${SUP('x', '2')} + 4)`)}`)
+        ],
+        correctIndex: 0,
+        law: `خواص اللوغاريتمات: ${M(`ln(${SQRT('u')}) = ${F('1', '2')} ln(u)`)} ، ومشتقة ${M(`ln(u) = ${F("u'", 'u')}`)}.`,
+        steps: [
+          `نستخدم خواص اللوغاريتمات لتبسيط الدالة قبل الاشتقاق:`,
+          `${M(`y = ln${SUP(`(${SUP('x', '2')} + 4)`, F('1', '2'))} = ${F('1', '2')} ln(${SUP('x', '2')} + 4)`)}`,
+          `نشتق بالنسبة إلى ${M('x')}:`,
+          `${M(`${F('dy', 'dx')} = ${F('1', '2')} · ${F('2x', `${SUP('x', '2')} + 4`)} = ${F('x', `${SUP('x', '2')} + 4`)}`)}`
+        ]
+      },
+      {
+        id: 9,
+        unit: 2,
+        topic: "تكامل الدوال الأسية",
+        question: `قيمة التكامل ${M(`${INT(null, null)} 3${SUP('x', '2')} · ${SUP('e', SUP('x', '3'))} dx`)} تساوي:`,
+        options: [
+          M(`${SUP('e', SUP('x', '3'))} + C`),
+          M(`3${SUP('e', SUP('x', '3'))} + C`),
+          M(`${SUP('x', '3')}${SUP('e', SUP('x', '3'))} + C`),
+          M(`${F('1', '3')}${SUP('e', SUP('x', '3'))} + C`)
+        ],
+        correctIndex: 0,
+        law: `تكامل الدالة الأسية: ${M(`${INT(null, null)} f'(x) · ${SUP('e', 'f(x)')} dx = ${SUP('e', 'f(x)')} + C`)}.`,
+        steps: [
+          `نلاحظ أن الأس هو ${M(`f(x) = ${SUP('x', '3')}`)} ومشتقته هي ${M(`f'(x) = 3${SUP('x', '2')}`)}.`,
+          `بما أن مشتقة الأس مضروبة مباشرة في الدالة الأسية، نطبق القاعدة:`,
+          `${M(`${INT(null, null)} 3${SUP('x', '2')} · ${SUP('e', SUP('x', '3'))} dx = ${SUP('e', SUP('x', '3'))} + C`)}`
+        ]
+      },
+      {
+        id: 10,
+        unit: 2,
+        topic: "تكامل دالة كسرية بسطها مشتقة مقامها",
+        question: `قيمة التكامل ${M(`${INT(null, null)} ${F('2x + 3', `${SUP('x', '2')} + 3x + 5`)} dx`)} تساوي:`,
+        options: [
+          M(`ln|${SUP('x', '2')} + 3x + 5| + C`),
+          M(`ln|2x + 3| + C`),
+          M(`${F('1', `2(${SUP('x', '2')} + 3x + 5)`)} + C`),
+          M(`2 ln|${SUP('x', '2')} + 3x + 5| + C`)
+        ],
+        correctIndex: 0,
+        law: `قاعدة التكامل اللوغاريتمي: ${M(`${INT(null, null)} ${F("f'(x)", 'f(x)')} dx = ln|f(x)| + C`)}.`,
+        steps: [
+          `نختبر مشتقة المقام ${M(`f(x) = ${SUP('x', '2')} + 3x + 5`)}:`,
+          `${M(`f'(x) = 2x + 3`)} وهو مطابق تماماً للبسط.`,
+          `إذن التكامل يساوي لوغاريتم مقياس المقام للأساس الطبيعي:`,
+          `${M(`${INT(null, null)} ${F('2x + 3', `${SUP('x', '2')} + 3x + 5`)} dx = ln|${SUP('x', '2')} + 3x + 5| + C`)}`
+        ]
+      },
+
+      // ==================== UNIT 3: FUNCTION BEHAVIOR & CURVE SKETCHING ====================
+      {
+        id: 11,
+        unit: 3,
+        topic: "فترات التزايد والتناقص",
+        question: `الدالة ${M(`f(x) = ${SUP('x', '3')} - 3${SUP('x', '2')} - 9x + 5`)} تكون متناقصة على الفترة:`,
+        options: [
+          M(`(-1, 3)`),
+          M(`(-∞, -1)`),
+          M(`(3, ∞)`),
+          M(`(-3, 1)`)
+        ],
+        correctIndex: 0,
+        law: `تكون الدالة متناقصة على الفترة التي يكون فيها ${M("f'(x) < 0")}.`,
+        steps: [
+          `نوجد المشتقة الأولى للدالة:`,
+          `${M(`f'(x) = 3${SUP('x', '2')} - 6x - 9`)}`,
+          `نضع ${M("f'(x) = 0")} لإيجاد النقط الحرجة:`,
+          `${M(`3(${SUP('x', '2')} - 2x - 3) = 0  ⇒  3(x - 3)(x + 1) = 0`)}`,
+          `إذن النقط الحرجة عند ${M('x = -1')} و ${M('x = 3')}.`,
+          `ببحث إشارة ${M("f'(x)")} نجد أنها سالبة بين الجذرين، أي على الفترة ${M('(-1, 3)')}.`
+        ]
+      },
+      {
+        id: 12,
+        unit: 3,
+        topic: "القيم العظمى والصغرى المحلية",
+        question: `للدالة ${M(`f(x) = x + ${F('4', 'x')}`)} (حيث ${M('x > 0')}) قيمة صغرى محلية عند ${M('x')} تساوي:`,
+        options: [
+          M(`2`),
+          M(`4`),
+          M(`1`),
+          M(`${SQRT('2')}`)
+        ],
+        correctIndex: 0,
+        law: `اختبار المشتقة الثانية: إذا كان ${M("f'(c) = 0")} وكان ${M("f''(c) > 0")} فإن للدالة قيمة صغرى محلية عند ${M('x = c')}.`,
+        steps: [
+          `نشتق الدالة بالنسبة إلى ${M('x')}:`,
+          `${M(`f'(x) = 1 - ${F('4', SUP('x', '2'))}`)}`,
+          `بمساواة المشتقة بالصفر (مع ملاحظة ${M('x > 0')}):`,
+          `${M(`1 - ${F('4', SUP('x', '2'))} = 0  ⇒  ${SUP('x', '2')} = 4  ⇒  x = 2`)}`,
+          `نوجد المشتقة الثانية: ${M(`f''(x) = ${F('8', SUP('x', '3'))}`)}`,
+          `عند ${M('x = 2')}: ${M(`f''(2) = ${F('8', '8')} = 1 > 0`)} ، إذن توجد قيمة صغرى محلية عند ${M('x = 2')}.`
+        ]
+      },
+      {
+        id: 13,
+        unit: 3,
+        topic: "التحدب ونقط الانقلاب",
+        question: `نقطة الانقلاب لمنحنى الدالة ${M(`f(x) = ${SUP('x', '3')} - 6${SUP('x', '2')} + 12x - 3`)} هي:`,
+        options: [
+          M(`(2, 5)`),
+          M(`(2, 3)`),
+          M(`(-2, 5)`),
+          M(`(1, 4)`)
+        ],
+        correctIndex: 0,
+        law: `نقطة الانقلاب هي نقطة على المنحنى يتغير عندها اتجاه التحدب ويكون عندها ${M("f''(x) = 0")}.`,
+        steps: [
+          `نوجد المشتقة الأولى ثم المشتقة الثانية:`,
+          `${M(`f'(x) = 3${SUP('x', '2')} - 12x + 12`)}`,
+          `${M(`f''(x) = 6x - 12`)}`,
+          `نضع ${M("f''(x) = 0")}: ${M('6x - 12 = 0  ⇒  x = 2')}`,
+          `نحسب الإحداثي الصادي ${M('f(2)')}:`,
+          `${M(`f(2) = ${SUP('(2)', '3')} - 6${SUP('(2)', '2')} + 12(2) - 3 = 8 - 24 + 24 - 3 = 5`)}`,
+          `إذن نقطة الانقلاب هي ${M('(2, 5)')}.`
+        ]
+      },
+      {
+        id: 14,
+        unit: 3,
+        topic: "القيم القصوى المطلقة",
+        question: `القيمة العظمى المطلقة للدالة ${M(`f(x) = x · ${SUP('e', '-x')}`)} على الفترة ${M('[0, 3]')} تساوي:`,
+        options: [
+          M(`${F('1', 'e')}`),
+          M(`${F('3', SUP('e', '3'))}`),
+          M(`e`),
+          M(`0`)
+        ],
+        correctIndex: 0,
+        law: `لإيجاد القيم القصوى المطلقة على ${M('[a, b]')} نقارن قيم الدالة عند النقط الحرجة الداخلية وأطراف الفترة.`,
+        steps: [
+          `نشتق الدالة باستخدام قاعدة حاصل ضرب دالتين:`,
+          `${M(`f'(x) = 1 · ${SUP('e', '-x')} + x(-${SUP('e', '-x')}) = ${SUP('e', '-x')}(1 - x)`)}`,
+          `نضع ${M("f'(x) = 0")} وبما أن ${M(`${SUP('e', '-x')} ≠ 0`)} فإن ${M('x = 1 ∈ (0, 3)')}.`,
+          `نحسب قيم الدالة عند النقطة الحرجة وأطراف الفترة:`,
+          `${M('f(0) = 0')} &nbsp; ، &nbsp; ${M(`f(1) = 1 · ${SUP('e', '-1')} = ${F('1', 'e')} ≈ 0.368`)} &nbsp; ، &nbsp; ${M(`f(3) = ${F('3', SUP('e', '3'))} ≈ 0.149`)}`,
+          `أكبر قيمة هي ${M(F('1', 'e'))}.`
+        ]
+      },
+      {
+        id: 15,
+        unit: 3,
+        topic: "تطبيقات القيم العظمى والصغرى",
+        question: `عددان حقيقيان موجبان مجموعهما ${M('16')} ، فإن أكبر قيمة لحاصل ضرب أحدهما في مربع الآخر تساوي:`,
+        options: [
+          M(`${F('4096', '27')}`),
+          M(`${F('2048', '27')}`),
+          M(`256`),
+          M(`${F('1024', '9')}`)
+        ],
+        correctIndex: 0,
+        law: `نكون دالة الهدف في متغير واحد باستخدام العلاقة المساعدة، ثم نشتق ونساوي بالصفر.`,
+        steps: [
+          `نفرض العددين ${M('x')} و ${M('y')} حيث ${M('x + y = 16  ⇒  y = 16 - x')}.`,
+          `دالة حاصل الضرب المطلوب تعظيمها: ${M(`P(x) = ${SUP('x', '2')}(16 - x) = 16${SUP('x', '2')} - ${SUP('x', '3')}`)}`,
+          `نشتق بالنسبة إلى ${M('x')}: ${M(`P'(x) = 32x - 3${SUP('x', '2')}`)}`,
+          `نضع ${M("P'(x) = 0")}: ${M(`x(32 - 3x) = 0  ⇒  x = ${F('32', '3')}`)} (لأن ${M('x > 0')}).`,
+          `إذن ${M(`y = 16 - ${F('32', '3')} = ${F('16', '3')}`)} ، وتكون أكبر قيمة لحاصل الضرب:`,
+          `${M(`P(${F('32', '3')}) = ${SUP(`(${F('32', '3')})`, '2')} × ${F('16', '3')} = ${F('1024', '9')} × ${F('16', '3')} = ${F('4096', '27')}`)}`
+        ]
+      },
+
+      // ==================== UNIT 4: DEFINITE INTEGRALS & APPLICATIONS ====================
+      {
+        id: 16,
+        unit: 4,
+        topic: "التكامل بالتعويض",
+        question: `قيمة التكامل ${M(`${INT(null, null)} x · ${SQRT(`${SUP('x', '2')} + 9`)} dx`)} تساوي:`,
+        options: [
+          M(`${F('1', '3')}${SUP(`(${SUP('x', '2')} + 9)`, F('3', '2'))} + C`),
+          M(`${F('2', '3')}${SUP(`(${SUP('x', '2')} + 9)`, F('3', '2'))} + C`),
+          M(`${F('1', '2')}${SUP(`(${SUP('x', '2')} + 9)`, F('3', '2'))} + C`),
+          M(`${SQRT(`${SUP('x', '2')} + 9`)} + C`)
+        ],
+        correctIndex: 0,
+        law: `تكامل قوس مرفوع لأس: ${M(`${INT(null, null)} ${SUP('[f(x)]', 'n')} f'(x) dx = ${F(SUP('[f(x)]', 'n+1'), 'n+1')} + C`)}.`,
+        steps: [
+          `نحول الجذر التربيعي إلى صورة أسية:`,
+          `${M(`${INT(null, null)} x · ${SUP(`(${SUP('x', '2')} + 9)`, F('1', '2'))} dx`)}`,
+          `مشتقة ما بداخل القوس هي ${M('2x')} ، فنضرب في ${M('2')} داخل التكامل ونقسم على ${M('2')} خارجه:`,
+          `${M(`${F('1', '2')} ${INT(null, null)} 2x · ${SUP(`(${SUP('x', '2')} + 9)`, F('1', '2'))} dx = ${F('1', '2')} · ${F(SUP(`(${SUP('x', '2')} + 9)`, F('3', '2')), F('3', '2'))} + C`)}`,
+          `بالتبسيط: ${M(`${F('1', '3')}${SUP(`(${SUP('x', '2')} + 9)`, F('3', '2'))} + C`)}`
+        ]
+      },
+      {
+        id: 17,
+        unit: 4,
+        topic: "التكامل بالتجزيء",
+        question: `قيمة التكامل ${M(`${INT(null, null)} x · ${SUP('e', 'x')} dx`)} تساوي:`,
+        options: [
+          M(`(x - 1)${SUP('e', 'x')} + C`),
+          M(`(x + 1)${SUP('e', 'x')} + C`),
+          M(`x${SUP('e', 'x')} + C`),
+          M(`${F('1', '2')}${SUP('x', '2')}${SUP('e', 'x')} + C`)
+        ],
+        correctIndex: 0,
+        law: `قاعدة التكامل بالتجزيء: ${M(`${INT(null, null)} u dv = u · v - ${INT(null, null)} v du`)}.`,
+        steps: [
+          `نختار ${M('u = x')} فتكون ${M('du = dx')} ، ونختار ${M(`dv = ${SUP('e', 'x')} dx`)} فتكون ${M(`v = ${SUP('e', 'x')}`)}.`,
+          `نطبق صيغة التكامل بالتجزيء:`,
+          `${M(`${INT(null, null)} x · ${SUP('e', 'x')} dx = x${SUP('e', 'x')} - ${INT(null, null)} ${SUP('e', 'x')} dx`)}`,
+          `${M(`= x${SUP('e', 'x')} - ${SUP('e', 'x')} + C = (x - 1)${SUP('e', 'x')} + C`)}`
+        ]
+      },
+      {
+        id: 18,
+        unit: 4,
+        topic: "خواص التكامل المحدد (الدوال الفردية والزوجية)",
+        question: `قيمة التكامل المحدد ${M(`${INT('-2', '2')} (${SUP('x', '5')} + 3${SUP('x', '3')} - 7x) dx`)} تساوي:`,
+        options: [
+          M(`0`),
+          M(`14`),
+          M(`-14`),
+          M(`28`)
+        ],
+        correctIndex: 0,
+        law: `إذا كانت ${M('f(x)')} دالة فردية متصلة على ${M('[-a, a]')} فإن ${M(`${INT('-a', 'a')} f(x) dx = 0`)}.`,
+        steps: [
+          `حدود التكامل متماثلة حول الصفر من ${M('-2')} إلى ${M('2')}.`,
+          `نختبر الدالة ${M(`f(x) = ${SUP('x', '5')} + 3${SUP('x', '3')} - 7x`)}:`,
+          `${M(`f(-x) = ${SUP('(-x)', '5')} + 3${SUP('(-x)', '3')} - 7(-x) = -(${SUP('x', '5')} + 3${SUP('x', '3')} - 7x) = -f(x)`)}`,
+          `بما أن الدالة فردية، فإن قيمة التكامل المحدد على الفترة المتماثلة تساوي ${M('0')} مباشرة.`
+        ]
+      },
+      {
+        id: 19,
+        unit: 4,
+        topic: "المساحات في المستوى",
+        question: `مساحة المنطقة المستوية المحصورة بين المنحنيين ${M(`y = ${SUP('x', '2')}`)} و ${M(`y = ${SQRT('x')}`)} تساوي (بالوحدات المربعة):`,
+        options: [
+          M(`${F('1', '3')}`),
+          M(`${F('2', '3')}`),
+          M(`${F('1', '2')}`),
+          M(`${F('1', '6')}`)
+        ],
+        correctIndex: 0,
+        law: `المساحة بين منحنيين على ${M('[a, b]')}: ${M(`A = ${INT('a', 'b')} |f(x) - g(x)| dx`)}.`,
+        steps: [
+          `نوجد نقط تقاطع المنحنيين بحل المعادلة ${M(`${SUP('x', '2')} = ${SQRT('x')}`)}:`,
+          `بتربيع الطرفين: ${M(`${SUP('x', '4')} = x  ⇒  x(${SUP('x', '3')} - 1) = 0  ⇒  x = 0 , x = 1`)}.`,
+          `على الفترة ${M('[0, 1]')} يكون ${M(`${SQRT('x')} ≥ ${SUP('x', '2')}`)} ، فتكون المساحة:`,
+          `${M(`A = ${INT('0', '1')} (${SUP('x', F('1', '2'))} - ${SUP('x', '2')}) dx = <span class="eval-bar">[${F('2', '3')}${SUP('x', F('3', '2'))} - ${F('1', '3')}${SUP('x', '3')}]</span><span class="int-bounds"><span>1</span><span>0</span></span>`)}`,
+          `${M(`A = (${F('2', '3')} - ${F('1', '3')}) - 0 = ${F('1', '3')}`)} وحدة مربعة.`
+        ]
+      },
+      {
+        id: 20,
+        unit: 4,
+        topic: "حجوم الأجسام الدورانية",
+        question: `حجم الجسم الناشئ من دوران المنطقة المحددة بالمنحنى ${M(`y = ${SQRT('x')}`)} والمستقيمين ${M('x = 0')} ، ${M('x = 4')} ومحور السينات دورة كاملة حول محور السينات يساوي:`,
+        options: [
+          M(`8π`),
+          M(`4π`),
+          M(`16π`),
+          M(`${F('16', '3')}π`)
+        ],
+        correctIndex: 0,
+        law: `حجم الجسم الدوراني حول محور السينات: ${M(`V = π ${INT('a', 'b')} ${SUP('y', '2')} dx`)}.`,
+        steps: [
+          `نطبق قانون حجم الجسم الناشئ عن الدوران حول محور السينات:`,
+          `${M(`V = π ${INT('0', '4')} ${SUP(`(${SQRT('x')})`, '2')} dx = π ${INT('0', '4')} x dx`)}`,
+          `نكامل بالنسبة إلى ${M('x')} ونعوض بحدود التكامل:`,
+          `${M(`V = π <span class="eval-bar">[${F(SUP('x', '2'), '2')}]</span><span class="int-bounds"><span>4</span><span>0</span></span> = π (${F('16', '2')} - 0) = 8π`)} وحدة مكعبة.`
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      selectedAnswers: {},   // { [questionId]: optionIndex }
+      verifiedQuestions: {}, // { [questionId]: boolean }
+      activeUnit: 'all',
+      examGraded: false,
+      remainingSeconds: 2 * 60 * 60 // 2 Hours
+    };
+
+    const OPTION_LETTERS = ['أ', 'ب', 'ج', 'د'];
+
+    // =========================================================================
+    // LIVE 12-HOUR CLOCK (LATIN NUMERALS, NO DATE) & EXAM TIMER
+    // =========================================================================
+    function updateLiveClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      const strHours = String(hours).padStart(2, '0');
+      document.getElementById('liveClock').textContent = `${strHours}:${minutes}:${seconds} ${ampm}`;
+    }
+
+    function updateExamTimer() {
+      if (state.remainingSeconds <= 0) {
+        document.getElementById('examTimer').textContent = '00:00:00';
+        return;
+      }
+      state.remainingSeconds--;
+      const hrs = String(Math.floor(state.remainingSeconds / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((state.remainingSeconds % 3600) / 60)).padStart(2, '0');
+      const secs = String(state.remainingSeconds % 60).padStart(2, '0');
+      document.getElementById('examTimer').textContent = `${hrs}:${mins}:${secs}`;
+    }
+
+    setInterval(updateLiveClock, 1000);
+    setInterval(updateExamTimer, 1000);
+    updateLiveClock();
+
+    // =========================================================================
+    // RENDER QUESTIONS & SMARTBOARD SOLUTIONS
+    // =========================================================================
+    function updateCounters() {
+      const answeredCount = Object.keys(state.selectedAnswers).length;
+      const verifiedCount = Object.keys(state.verifiedQuestions).filter((k) => state.verifiedQuestions[k]).length;
+      document.getElementById('answeredCount').textContent = answeredCount;
+      document.getElementById('verifiedCount').textContent = verifiedCount;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const filtered = state.activeUnit === 'all'
+        ? QUESTIONS
+        : QUESTIONS.filter((q) => String(q.unit) === String(state.activeUnit));
+
+      container.innerHTML = filtered.map((q) => {
+        const selectedIdx = state.selectedAnswers[q.id];
+        const hasSelected = selectedIdx !== undefined;
+        const isVerified = !!state.verifiedQuestions[q.id];
+        const isCorrect = hasSelected && selectedIdx === q.correctIndex;
+
+        // Status Badge when verified
+        let statusBadgeHTML = '';
+        if (isVerified) {
+          if (!hasSelected) {
+            statusBadgeHTML = `
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/50">
+                ⚠️ لم يتم اختيار إجابة (0 درجة)
+              </span>`;
+          } else if (isCorrect) {
+            statusBadgeHTML = `
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50">
+                ✅ إجابة صحيحة (1 / 1)
+              </span>`;
+          } else {
+            statusBadgeHTML = `
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/50">
+                ❌ إجابة خاطئة (0 / 1)
+              </span>`;
+          }
+        }
+
+        // Options HTML
+        const optionsHTML = q.options.map((opt, idx) => {
+          let btnClasses = 'bg-slate-900/75 border-slate-700/80 text-slate-100';
+          let badgeClasses = 'bg-slate-800 text-amber-400 border-slate-600';
+          let indicatorIcon = '';
+
+          if (!isVerified) {
+            if (selectedIdx === idx) {
+              btnClasses = 'bg-amber-500/20 border-amber-400 text-white shadow-md shadow-amber-500/10';
+              badgeClasses = 'bg-amber-400 text-slate-950 border-amber-300';
+            }
+          } else {
+            // Verified state: highlight correct answer in green, wrong user choice in red
+            if (idx === q.correctIndex) {
+              btnClasses = 'bg-emerald-500/25 border-emerald-400 text-emerald-100 shadow-md shadow-emerald-500/15';
+              badgeClasses = 'bg-emerald-400 text-slate-950 border-emerald-300';
+              indicatorIcon = '<span class="mr-auto text-xs font-extrabold text-emerald-300">الإجابة الصحيحة ✓</span>';
+            } else if (selectedIdx === idx && idx !== q.correctIndex) {
+              btnClasses = 'bg-rose-500/25 border-rose-400 text-rose-100';
+              badgeClasses = 'bg-rose-500 text-white border-rose-400';
+              indicatorIcon = '<span class="mr-auto text-xs font-extrabold text-rose-300">اختيارك ✗</span>';
+            } else {
+              btnClasses = 'bg-slate-900/40 border-slate-800 text-slate-400 opacity-75';
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="selectOption(${q.id}, ${idx})"
+              ${isVerified ? 'disabled' : ''}
+              class="option-btn w-full flex items-center gap-3 p-3.5 rounded-xl border text-right ${btnClasses} ${isVerified ? 'cursor-default' : 'cursor-pointer'}"
+            >
+              <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-extrabold text-sm shrink-0 ${badgeClasses}">
+                ${OPTION_LETTERS[idx]}
+              </span>
+              <div class="text-base sm:text-lg font-bold">${opt}</div>
+              ${indicatorIcon}
+            </button>
+          `;
+        }).join('');
+
+        // Detailed White Smartboard Solution Box (Revealed when verified, even if unanswered!)
+        const smartboardHTML = isVerified ? `
+          <div class="smartboard p-5 sm:p-6 mt-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center font-black text-sm">✎</span>
+                <div>
+                  <h4 class="text-sm sm:text-base font-black text-slate-900">السبورة البيضاء — الحل التفصيلي النموذجي</h4>
+                  <p class="text-xs font-semibold text-slate-500">${UNIT_NAMES[q.unit]} • ${q.topic}</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                الاختيار الصحيح: (${OPTION_LETTERS[q.correctIndex]})
+              </span>
+            </div>
+
+            ${!hasSelected ? `
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-2">
+                <span>💡 تنبيه:</span>
+                <span>لم تقم باختيار إجابة لهذا السؤال، وتم عرض الحل التفصيلي لمساعدتك في المراجعة.</span>
+              </div>
+            ` : ''}
+
+            <!-- Law / Rule Box -->
+            <div class="p-3.5 rounded-xl bg-sky-50 border-r-4 border-sky-500 text-slate-800 text-xs sm:text-sm leading-relaxed">
+              <span class="font-extrabold text-sky-900">📌 القاعدة / القانون المستخدم: </span>
+              <span class="font-semibold">${q.law}</span>
+            </div>
+
+            <!-- Step-by-step Solution -->
+            <div class="space-y-2.5">
+              <div class="text-xs sm:text-sm font-extrabold text-slate-700">📝 خطوات الحل بالتفصيل:</div>
+              <ol class="space-y-2.5 pr-1">
+                ${q.steps.map((step, sIdx) => `
+                  <li class="flex items-start gap-2.5 text-sm sm:text-base text-slate-800 leading-relaxed bg-slate-50/90 p-2.5 rounded-lg border border-slate-200/80">
+                    <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${sIdx + 1}</span>
+                    <div class="flex-1">${step}</div>
+                  </li>
+                `).join('')}
+              </ol>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <article id="question-card-${q.id}" class="glass-panel rounded-2xl p-5 sm:p-6 transition-all">
+            <!-- Question Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-700/60">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-3 py-1 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm">
+                  السؤال ${q.id} من 20
+                </span>
+                <span class="px-2.5 py-1 rounded-xl bg-slate-800/90 text-slate-300 border border-slate-700 text-xs font-bold">
+                  الوحدة ${q.unit} • ${q.topic}
+                </span>
+              </div>
+              ${statusBadgeHTML}
+            </div>
+
+            <!-- Question Prompt -->
+            <div class="text-base sm:text-lg font-bold text-white leading-loose mb-5">
+              ${q.question}
+            </div>
+
+            <!-- Options Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${optionsHTML}
+            </div>
+
+            <!-- Individual Verify & Show Detailed Solution Button -->
+            <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onclick="verifySingleQuestion(${q.id})"
+                class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer ${
+                  isVerified
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+                    : 'bg-gradient-to-r from-amber-500/90 to-amber-400/90 hover:from-amber-400 hover:to-amber-300 text-slate-950 shadow-md shadow-amber-500/20'
+                }"
+              >
+                <span>${isVerified ? '✅ تم عرض الحل التفصيلي' : '🔍 تحقق وأظهر الحل التفصيلي'}</span>
+              </button>
+
+              ${!isVerified ? `
+                <span class="text-xs text-slate-400">
+                  * يعمل زر التحقق مباشرة حتى لو لم تختر إجابة
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- White Smartboard Detailed Solution -->
+            ${smartboardHTML}
+          </article>
+        `;
+      }).join('');
+
+      updateCounters();
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS
+    // =========================================================================
+    window.selectOption = function (questionId, optionIndex) {
+      if (state.verifiedQuestions[questionId]) return;
+      state.selectedAnswers[questionId] = optionIndex;
+      renderQuestions();
+    };
+
+    window.verifySingleQuestion = function (questionId) {
+      // Works whether an option is selected or NOT!
+      state.verifiedQuestions[questionId] = true;
+      renderQuestions();
+    };
+
+    function gradeEntireExam() {
+      // Mark ALL 20 questions as verified (even unanswered ones)
+      QUESTIONS.forEach((q) => {
+        state.verifiedQuestions[q.id] = true;
+      });
+      state.examGraded = true;
+      renderQuestions();
+
+      // Calculate statistics
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      const unitScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+      QUESTIONS.forEach((q) => {
+        const ans = state.selectedAnswers[q.id];
+        if (ans === undefined) {
+          unanswered++;
+        } else if (ans === q.correctIndex) {
+          correct++;
+          unitScores[q.unit]++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const percent = Math.round((correct / QUESTIONS.length) * 100);
+
+      // Update Summary Dashboard
+      const dashboard = document.getElementById('summaryDashboard');
+      dashboard.classList.remove('hidden');
+
+      document.getElementById('finalScoreText').textContent = `${correct} / ${QUESTIONS.length}`;
+      document.getElementById('finalPercentText').textContent = `${percent}%`;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('statUnanswered').textContent = unanswered;
+
+      let title = '';
+      if (percent >= 90) title = '🏆 امتياز وتفوق! مستوى رائع يؤهلك للدرجة النهائية';
+      else if (percent >= 75) title = '🌟 جيد جداً! أداء قوي مع فرصة لمراجعة بعض النقاط';
+      else if (percent >= 50) title = '📘 جيد! راجع الحلول التفصيلية على السبورة البيضاء لرفع مستواك';
+      else title = '💪 بداية المراجعة! ادرس خطوات الحل التفصيلية لكل سؤال بعناية';
+
+      document.getElementById('gradeTitle').textContent = title;
+
+      // Unit Breakdown Cards
+      const breakdownHTML = [1, 2, 3, 4].map((u) => {
+        const uScore = unitScores[u];
+        const uPercent = (uScore / 5) * 100;
+        return `
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold text-slate-200">${UNIT_NAMES[u]}</span>
+              <span dir="ltr" class="text-sm font-black text-amber-400">${uScore} / 5</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-500" style="width: ${uPercent}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('unitBreakdownContainer').innerHTML = breakdownHTML;
+      dashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetExam() {
+      state.selectedAnswers = {};
+      state.verifiedQuestions = {};
+      state.examGraded = false;
+      state.remainingSeconds = 2 * 60 * 60;
+      document.getElementById('summaryDashboard').classList.add('hidden');
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Unit Filter Buttons Event Listeners
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-md', 'shadow-amber-500/20');
+          b.classList.add('bg-slate-800/80', 'text-slate-200', 'border', 'border-slate-700');
+        });
+        btn.classList.remove('bg-slate-800/80', 'text-slate-200', 'border', 'border-slate-700');
+        btn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-md', 'shadow-amber-500/20');
+
+        state.activeUnit = btn.getAttribute('data-unit');
+        renderQuestions();
+      });
+    });
+
+    document.getElementById('gradeAllBtn').addEventListener('click', gradeEntireExam);
+    document.getElementById('resetExamBtn').addEventListener('click', resetExam);
+
+    // Initial Render
+    renderQuestions();
+  </script>
+</body>
+</html>
+```
+
+
+
+
+
+<!DOCTYPE html>
 <html lang="en">
 <head><style data-metaai-safe-area>:root { scroll-padding-top: var(--safe-area-scroll-padding-top, 0px); }
 [data-safe-area-inset-root]::before {
