@@ -3794,3 +3794,1433 @@ Error generating stack: `+u.message+`
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
 </body>
 </html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان الجبر والإحصاء الشامل - الصف الثالث الإعدادي (الترم الأول)</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo للعربية و JetBrains Mono للصيغ الرياضية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        math: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#030712',
+                            900: '#070d1f',
+                            800: '#0f172a',
+                            700: '#1e293b',
+                        },
+                        gold: {
+                            300: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =================================================================
+           التصميم العام والخلفية الزجاجية الداكنة الفاخرة (Dark Glassmorphism)
+           ================================================================= */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at 15% 10%, #111d3a 0%, #070d1f 48%, #030610 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* خلفية شبكية هندسية خفيفة */
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(251, 191, 36, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(251, 191, 36, 0.04) 1px, transparent 1px);
+            background-size: 38px 38px;
+        }
+
+        /* البطاقات الزجاجية */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(251, 191, 36, 0.18);
+            box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(251, 191, 36, 0.42);
+            box-shadow: 0 18px 48px -10px rgba(0, 0, 0, 0.85), 0 0 22px rgba(251, 191, 36, 0.08);
+        }
+
+        .glass-header {
+            background: rgba(7, 13, 31, 0.88);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+        }
+
+        /* تدرج ذهبي معدني للنصوص البارزة */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fef08a 0%, #fbbf24 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 15px rgba(251, 191, 36, 0.15);
+        }
+
+        /* =================================================================
+           تنسيق الصيغ الرياضية المعزولة (LTR) والكسور والجذور الممتدة
+           ================================================================= */
+
+        /* 1. صندوق المعادلات الرياضية المنفصل القابل للتمرير الأفقي السلس */
+        .math-block {
+            direction: ltr !important;
+            unicode-bidi: isolate !important;
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            padding: 16px 20px;
+            margin: 12px 0;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(251, 191, 36, 0.26);
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #fef3c7;
+            text-align: left;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+
+        .math-block::-webkit-scrollbar {
+            height: 6px;
+        }
+        .math-block::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 4px;
+        }
+        .math-block::-webkit-scrollbar-thumb {
+            background: rgba(251, 191, 36, 0.45);
+            border-radius: 4px;
+        }
+
+        /* حاوية الأسطر الرأسية داخل صندوق المعادلات */
+        .math-lines-stack {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+            min-width: max-content;
+        }
+
+        /* سطر معادلة واحد غير قابل للانكسار */
+        .math-line {
+            direction: ltr !important;
+            unicode-bidi: isolate !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            padding: 2px 0;
+        }
+
+        /* صيغة رياضية قصيرة معزولة الاتجاه داخل السطر العربي */
+        .math {
+            direction: ltr !important;
+            unicode-bidi: isolate !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            vertical-align: middle;
+            white-space: nowrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: #fef3c7;
+            background: rgba(30, 41, 59, 0.82);
+            padding: 3px 10px;
+            margin: 2px 4px;
+            border-radius: 8px;
+            border: 1px solid rgba(251, 191, 36, 0.24);
+            line-height: 1.5;
+        }
+
+        /* صيغة رياضية داخل أزرار الاختيارات (بدون خلفية إضافية) */
+        .math-opt {
+            direction: ltr !important;
+            unicode-bidi: isolate !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            vertical-align: middle;
+            white-space: nowrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* 2. الجذر التربيعي ذو الشرطة العلوية الممتدة (Overbar) */
+        .sqrt-wrap {
+            direction: ltr !important;
+            unicode-bidi: isolate !important;
+            display: inline-flex;
+            align-items: stretch;
+            vertical-align: middle;
+            white-space: nowrap;
+            margin: 0 3px;
+        }
+
+        .sqrt-sign {
+            font-size: 1.28em;
+            line-height: 1;
+            padding-right: 0;
+            margin-right: -1px;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 700;
+            color: #fbbf24;
+            transform: translateY(1px);
+        }
+
+        .sqrt-body {
+            border-top: 2px solid currentColor;
+            padding: 4px 7px 1px 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        /* 3. الكسر الاعتيادي ذو الشرطة الأفقية الممتدة */
+        .frac {
+            direction: ltr !important;
+            unicode-bidi: isolate !important;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 5px;
+            white-space: nowrap;
+            font-size: 0.95em;
+        }
+
+        .frac .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            width: 100%;
+            text-align: center;
+            padding: 0 6px 4px;
+            border-bottom: 2px solid currentColor;
+            line-height: 1.25;
+        }
+
+        .frac .den {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            width: 100%;
+            text-align: center;
+            padding: 4px 6px 0;
+            line-height: 1.25;
+        }
+
+        /* 4. الأسس والدلائل السفلية */
+        sup {
+            font-size: 0.72em;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+            top: -0.55em;
+            margin-left: 1px;
+        }
+
+        sub {
+            font-size: 0.72em;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+            bottom: -0.25em;
+            margin-left: 1px;
+        }
+
+        /* 5. صندوق الشرح التفصيلي */
+        .explanation-box {
+            padding: 20px 18px;
+            border-radius: 16px;
+            background: rgba(5, 10, 24, 0.94);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .step-text {
+            color: #e2e8f0;
+            font-size: 0.98rem;
+            line-height: 2.05;
+            margin-top: 12px;
+            margin-bottom: 6px;
+        }
+
+        /* أزرار الاختيارات بمساحات مريحة */
+        .option-btn {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1.5px solid rgba(148, 163, 184, 0.25);
+            padding: 16px 20px;
+            min-height: 68px;
+            overflow-x: auto;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .option-btn:hover {
+            background: rgba(51, 65, 85, 0.82);
+            border-color: rgba(251, 191, 36, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .option-btn.selected {
+            background: rgba(251, 191, 36, 0.16);
+            border-color: #fbbf24;
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.22);
+        }
+
+        .option-btn.correct-answer {
+            background: rgba(16, 185, 129, 0.18) !important;
+            border-color: #10b981 !important;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+        }
+
+        .option-btn.wrong-answer {
+            background: rgba(239, 68, 68, 0.18) !important;
+            border-color: #ef4444 !important;
+        }
+
+        /* أزرار لوحة الرموز المساعدة */
+        .keypad-btn {
+            direction: ltr;
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(30, 41, 59, 0.92);
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            color: #fde68a;
+            padding: 10px 14px;
+            min-width: 44px;
+            transition: all 0.15s ease;
+        }
+        .keypad-btn:hover {
+            background: rgba(251, 191, 36, 0.22);
+            border-color: #fbbf24;
+            transform: translateY(-1px);
+        }
+        .keypad-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* حركة ظهور الحل التفصيلي */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-solution {
+            animation: slideDown 0.3s ease-out forwards;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #070d1f; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+    </style>
+</head>
+<body class="bg-grid-pattern selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- الشريط العلوي الثابت (Header) -->
+    <header class="glass-header sticky top-0 z-50 px-4 py-3 sm:px-8">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- العنوان والشعار -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/25 text-navy-950 font-black text-xl shrink-0">
+                    ∑
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-extrabold gold-gradient-text tracking-wide">
+                        امتحان الجبر والإحصاء الشامل
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-300 font-semibold">
+                        الصف الثالث الإعدادي • الفصل الدراسي الأول
+                    </p>
+                </div>
+            </div>
+
+            <!-- مؤشرات الأداء (المؤقت، الأسئلة المجابة، النقاط) -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <!-- المؤقت التنازلي -->
+                <div class="flex items-center gap-2 bg-slate-900/85 border border-amber-500/30 px-3 py-1.5 rounded-xl">
+                    <svg class="w-4 h-4 text-amber-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span id="timer-display" class="font-math text-sm sm:text-base font-bold text-amber-300" dir="ltr">45:00</span>
+                </div>
+
+                <!-- عداد الأسئلة المجابة -->
+                <div class="flex items-center gap-1.5 bg-slate-900/85 border border-slate-700 px-3 py-1.5 rounded-xl">
+                    <span class="text-xs text-slate-400">المُجاب:</span>
+                    <span id="answered-count" class="font-math text-sm sm:text-base font-bold text-emerald-400" dir="ltr">0 / 18</span>
+                </div>
+
+                <!-- عداد النقاط -->
+                <div class="flex items-center gap-1.5 bg-slate-900/85 border border-amber-500/30 px-3 py-1.5 rounded-xl">
+                    <span class="text-xs text-slate-400">النقاط:</span>
+                    <span id="score-display" class="font-math text-sm sm:text-base font-bold text-amber-400" dir="ltr">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط التقدم (Progress Bar) -->
+        <div class="max-w-6xl mx-auto mt-3">
+            <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden border border-slate-700/60">
+                <div id="progress-bar" class="h-full bg-gradient-to-l from-amber-400 via-amber-500 to-yellow-300 transition-all duration-500 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-5xl mx-auto px-3 sm:px-6 py-7">
+        
+        <!-- بطاقة المقدمة وتصفية الوحدات -->
+        <section class="glass-card rounded-2xl p-5 sm:p-8 mb-8 relative overflow-hidden">
+            <div class="absolute -left-16 -top-16 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-3">
+                        منهج الترم الأول كاملاً • 3 وحدات شاملة (18 سؤالاً)
+                    </span>
+                    <h2 class="text-xl sm:text-3xl font-black text-white mb-2 leading-snug">
+                        الاختبار التفاعلي المتكامل في <span class="gold-gradient-text">الجبر والإحصاء</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                        يغطي الامتحان جميع دروس الوحدات الثلاث بدقة. اضغط على زر 
+                        <span class="text-amber-400 font-bold">«تحقيق الإجابة والحل التفصيلي»</span> 
+                        أسفل أي سؤال لمراجعة خطوات الحل المرتبة فوراً حتى دون إدخال إجابة.
+                    </p>
+                </div>
+
+                <!-- أزرار التحكم السريعة -->
+                <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+                    <button onclick="resetExam()" class="px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600/60 text-sm font-bold transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        إعادة المحاولة
+                    </button>
+                    <button onclick="scrollToSubmit()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-navy-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        التصحيح الشامل والنتيجة
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط تصفية الوحدات -->
+            <div class="mt-6 pt-5 border-t border-slate-700/60 flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-slate-400 ml-1">تصفية حسب الوحدة:</span>
+                <button onclick="filterQuestions('all')" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-navy-950 transition">
+                    جميع الأسئلة (18)
+                </button>
+                <button onclick="filterQuestions('unit1')" data-filter="unit1" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">
+                    الوحدة 1: العلاقات والدوال (7)
+                </button>
+                <button onclick="filterQuestions('unit2')" data-filter="unit2" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">
+                    الوحدة 2: النسبة والتناسب والتغير (7)
+                </button>
+                <button onclick="filterQuestions('unit3')" data-filter="unit3" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">
+                    الوحدة 3: الإحصاء والتشتت (4)
+                </button>
+            </div>
+        </section>
+
+        <!-- حاوية الأسئلة -->
+        <div id="questions-container" class="space-y-8">
+            <!-- يتم عرض الأسئلة ديناميكياً من مصفوفة questionsData -->
+        </div>
+
+        <!-- قسم التصحيح الشامل والنتيجة النهائية -->
+        <section id="submit-section" class="glass-card rounded-2xl p-6 sm:p-8 mt-10 border-amber-500/40 text-center">
+            <h3 class="text-xl sm:text-2xl font-black text-white mb-2">التصحيح الشامل واعتماد الدرجة النهائية</h3>
+            <p class="text-slate-300 text-sm mb-6">
+                سيقوم النظام بتصحيح جميع الأسئلة وعرض الحلول التفصيلية لكل سؤال وحساب نسبتك المئوية وتقديرك العام.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="submitFullExam()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-navy-950 font-black text-base sm:text-lg shadow-xl shadow-amber-500/30 transform hover:scale-[1.02] transition duration-200">
+                    تصحيح الامتحان بالكامل وعرض النتيجة
+                </button>
+                <button onclick="resetExam()" class="px-6 py-4 rounded-2xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600 font-bold text-base transition">
+                    إعادة المحاولة من جديد
+                </button>
+            </div>
+
+            <!-- بطاقة النتيجة النهائية -->
+            <div id="final-result-card" class="hidden mt-8 p-6 sm:p-8 rounded-2xl bg-slate-900/95 border-2 border-amber-400/50 animate-solution">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-500/20 border-2 border-amber-400 text-amber-300 text-3xl font-black mb-4">
+                    🏆
+                </div>
+                <h4 id="result-grade-title" class="text-2xl sm:text-3xl font-black gold-gradient-text mb-2">
+                    ممتاز مع مرتبة الشرف!
+                </h4>
+                <p id="result-summary-text" class="text-slate-300 text-base mb-6">
+                    لقد أتممت امتحان الجبر والإحصاء الشامل للفصل الدراسي الأول بنجاح.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-6">
+                    <div class="p-4 rounded-xl bg-slate-800/85 border border-slate-700">
+                        <div class="text-xs text-slate-400 mb-1">الدرجة النهائية</div>
+                        <div id="final-score-val" class="font-math text-2xl font-black text-amber-400" dir="ltr">0 / 18</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/85 border border-slate-700">
+                        <div class="text-xs text-slate-400 mb-1">النسبة المئوية</div>
+                        <div id="final-percent-val" class="font-math text-2xl font-black text-emerald-400" dir="ltr">0%</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/85 border border-slate-700">
+                        <div class="text-xs text-slate-400 mb-1">الزمن المستغرق</div>
+                        <div id="final-time-val" class="font-math text-2xl font-black text-sky-400" dir="ltr">00:00</div>
+                    </div>
+                </div>
+
+                <button onclick="resetExam()" class="px-6 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 font-bold text-sm transition">
+                    بدء اختبار جديد
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="border-t border-slate-800/80 mt-12 py-6 text-center text-slate-400 text-xs sm:text-sm">
+        <p class="font-bold text-slate-300">منصة الاختبارات التفاعلية الذكية — رياضيات الصف الثالث الإعدادي (الترم الأول)</p>
+        <p class="mt-1">صيغ رياضية معزولة الاتجاه (LTR) ووسوم HTML صريحة واضحة</p>
+    </footer>
+
+    <!-- =================================================================
+         قاعدة بيانات الأسئلة بوسوم HTML صريحة ومباشرة (بدون دوال مساعدة)
+         ================================================================= -->
+    <script>
+        const questionsData = [
+            // ================= الوحدة الأولى: العلاقات والدوال =================
+            {
+                id: 1,
+                unitCode: 'unit1',
+                unitName: 'الوحدة 1 • حاصل الضرب الديكارتي',
+                type: 'mcq',
+                question: 'إذا كان <span class="math" dir="ltr">(x + 3, y - 2) = (7, 5)</span>، فإن قيمة المقدار <span class="math" dir="ltr"><span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">x<sup>2</sup> + y<sup>2</sup></span></span></span> تساوي:',
+                options: [
+                    '<span class="math-opt" dir="ltr"><span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">65</span></span></span>',
+                    '<span class="math-opt" dir="ltr">11</span>',
+                    '<span class="math-opt" dir="ltr">± <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">65</span></span></span>',
+                    '<span class="math-opt" dir="ltr">65</span>'
+                ],
+                correctIndex: 0,
+                solutionSteps: `
+                    <p class="step-text"><strong>الخطوة 1:</strong> بتساوي الزوجين المرتبين، نساوي المسقط الأول بالأول والمسقط الثاني بالثاني:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line"><span>x + 3 = 7</span><span>⇒</span><span>x = 7 - 3 = 4</span></div>
+                            <div class="math-line"><span>y - 2 = 5</span><span>⇒</span><span>y = 5 + 2 = 7</span></div>
+                        </div>
+                    </div>
+                    <p class="step-text"><strong>الخطوة 2:</strong> التعويض بقيمتي <span class="math" dir="ltr">x</span> و <span class="math" dir="ltr">y</span> في المقدار المطلوب:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">x<sup>2</sup> + y<sup>2</sup></span></span>
+                                <span>=</span>
+                                <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">(4)<sup>2</sup> + (7)<sup>2</sup></span></span>
+                            </div>
+                            <div class="math-line">
+                                <span>=</span>
+                                <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">16 + 49</span></span>
+                                <span>=</span>
+                                <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">65</span></span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                unitCode: 'unit1',
+                unitName: 'الوحدة 1 • حاصل الضرب الديكارتي',
+                type: 'mcq',
+                question: 'إذا كانت النقطة <span class="math" dir="ltr">(k - 3, 2k - 10)</span> تقع في الربع الرابع، حيث <span class="math" dir="ltr">k ∈ ℤ</span>، فإن قيمة <span class="math" dir="ltr">k</span> تساوي:',
+                options: [
+                    '<span class="math-opt" dir="ltr">3</span>',
+                    '<span class="math-opt" dir="ltr">4</span>',
+                    '<span class="math-opt" dir="ltr">5</span>',
+                    '<span class="math-opt" dir="ltr">6</span>'
+                ],
+                correctIndex: 1,
+                solutionSteps: `
+                    <p class="step-text"><strong>القاعدة:</strong> في الربع الرابع يكون الإحداثي السيني موجباً <span class="math" dir="ltr">(x &gt; 0)</span> والإحداثي الصادي سالباً <span class="math" dir="ltr">(y &lt; 0)</span>:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line"><span>k - 3 &gt; 0</span><span>⇒</span><span>k &gt; 3</span></div>
+                            <div class="math-line"><span>2k - 10 &lt; 0</span><span>⇒</span><span>2k &lt; 10</span><span>⇒</span><span>k &lt; 5</span></div>
+                        </div>
+                    </div>
+                    <p class="step-text">إذن تنحصر قيمة <span class="math" dir="ltr">k</span> بين <span class="math" dir="ltr">3</span> و <span class="math" dir="ltr">5</span>، وبما أن <span class="math" dir="ltr">k ∈ ℤ</span> (عدد صحيح)، فإن:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line"><span>k = 4</span></div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                unitCode: 'unit1',
+                unitName: 'الوحدة 1 • حاصل الضرب الديكارتي',
+                type: 'mcq',
+                question: 'إذا كان <span class="math" dir="ltr">n(X<sup>2</sup>) = 9</span> وكان <span class="math" dir="ltr">n(X × Y) = 15</span>، فإن <span class="math" dir="ltr">n(Y)</span> تساوي:',
+                options: [
+                    '<span class="math-opt" dir="ltr">3</span>',
+                    '<span class="math-opt" dir="ltr">5</span>',
+                    '<span class="math-opt" dir="ltr">6</span>',
+                    '<span class="math-opt" dir="ltr">25</span>'
+                ],
+                correctIndex: 1,
+                solutionSteps: `
+                    <p class="step-text"><strong>الخطوة 1:</strong> إيجاد عدد عناصر المجموعة <span class="math" dir="ltr">X</span> من معطى <span class="math" dir="ltr">n(X<sup>2</sup>)</span>:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span>n(X<sup>2</sup>) = 9</span>
+                                <span>⇒</span>
+                                <span>n(X) = <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">9</span></span> = 3</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="step-text"><strong>الخطوة 2:</strong> إيجاد عدد عناصر المجموعة <span class="math" dir="ltr">Y</span>:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span>n(Y) = <span class="frac"><span class="num">n(X × Y)</span><span class="den">n(X)</span></span> = <span class="frac"><span class="num">15</span><span class="den">3</span></span> = 5</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                unitCode: 'unit1',
+                unitName: 'الوحدة 1 • العلاقات والدوال',
+                type: 'mcq',
+                question: 'إذا كانت <span class="math" dir="ltr">f</span> دالة من المجموعة <span class="math" dir="ltr">X</span> إلى المجموعة <span class="math" dir="ltr">Y</span>، فإن مدى الدالة <span class="math" dir="ltr">f</span> يكون مجموعة جزئية من:',
+                options: [
+                    '<span class="math-opt" dir="ltr">X</span>',
+                    '<span class="math-opt" dir="ltr">Y</span>',
+                    '<span class="math-opt" dir="ltr">X × Y</span>',
+                    '<span class="math-opt" dir="ltr">Y × X</span>'
+                ],
+                correctIndex: 1,
+                solutionSteps: `
+                    <p class="step-text"><strong>التعريف:</strong> عندما تكون <span class="math" dir="ltr">f : X → Y</span> فإن <span class="math" dir="ltr">X</span> هو المجال، و <span class="math" dir="ltr">Y</span> هو المجال المقابل.</p>
+                    <p class="step-text"><strong>مدى الدالة:</strong> هو مجموعة صور عناصر المجال، وهو دائماً مجموعة جزئية من المجال المقابل <span class="math" dir="ltr">Y</span>.</p>
+                `
+            },
+            {
+                id: 5,
+                unitCode: 'unit1',
+                unitName: 'الوحدة 1 • الدوال كثيرة الحدود',
+                type: 'input',
+                placeholder: 'أدخل قيمة b (مثال: 5)',
+                question: 'إذا كانت الدالة <span class="math" dir="ltr">f(x) = 3x + b</span> ويمثلها بيانياً مستقيم يمر بالنقطة <span class="math" dir="ltr">(2, 11)</span>، فأوجد قيمة <span class="math" dir="ltr">b</span>.',
+                acceptedAnswers: ['5', '+5', 'b=5'],
+                displayCorrect: '<span class="math" dir="ltr">b = 5</span>',
+                solutionSteps: `
+                    <p class="step-text">بما أن المستقيم يمر بالنقطة <span class="math" dir="ltr">(2, 11)</span>، فإنها تحقق قاعدة الدالة أي <span class="math" dir="ltr">f(2) = 11</span>:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line"><span>3(2) + b = 11</span></div>
+                            <div class="math-line"><span>6 + b = 11</span></div>
+                            <div class="math-line"><span>b = 11 - 6 = 5</span></div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                unitCode: 'unit1',
+                unitName: 'الوحدة 1 • الدالة الخطية',
+                type: 'mcq',
+                question: 'المستقيم الذي يمثل الدالة الخطية <span class="math" dir="ltr">f(x) = 2x - 6</span> يقطع محور السينات في النقطة:',
+                options: [
+                    '<span class="math-opt" dir="ltr">(3, 0)</span>',
+                    '<span class="math-opt" dir="ltr">(0, -6)</span>',
+                    '<span class="math-opt" dir="ltr">(-3, 0)</span>',
+                    '<span class="math-opt" dir="ltr">(0, 3)</span>'
+                ],
+                correctIndex: 0,
+                solutionSteps: `
+                    <p class="step-text"><strong>القاعدة:</strong> لإيجاد نقطة التقاطع مع محور السينات نضع الإحداثي الصادي يساوي صفراً <span class="math" dir="ltr">(f(x) = 0)</span>:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line"><span>2x - 6 = 0</span></div>
+                            <div class="math-line"><span>2x = 6</span><span>⇒</span><span>x = 3</span></div>
+                        </div>
+                    </div>
+                    <p class="step-text">إذن نقطة التقاطع مع محور السينات هي <span class="math" dir="ltr">(3, 0)</span>.</p>
+                `
+            },
+            {
+                id: 7,
+                unitCode: 'unit1',
+                unitName: 'الوحدة 1 • الدالة التربيعية',
+                type: 'input',
+                placeholder: 'أدخل إحداثي رأس المنحنى مثل: (2,-1)',
+                question: 'أوجد نقطة رأس منحنى الدالة التربيعية <span class="math" dir="ltr">f(x) = x<sup>2</sup> - 4x + 3</span>.',
+                acceptedAnswers: ['(2,-1)', '2,-1'],
+                displayCorrect: '<span class="math" dir="ltr">(2, -1)</span>',
+                solutionSteps: `
+                    <p class="step-text">من قاعدة الدالة نحدد المعاملات: <span class="math" dir="ltr">a = 1</span> ، <span class="math" dir="ltr">b = -4</span> ، <span class="math" dir="ltr">c = 3</span>.</p>
+                    <p class="step-text"><strong>الخطوة 1:</strong> حساب الإحداثي السيني لرأس المنحنى:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span>x = <span class="frac"><span class="num">-b</span><span class="den">2a</span></span> = <span class="frac"><span class="num">-(-4)</span><span class="den">2 × 1</span></span> = <span class="frac"><span class="num">4</span><span class="den">2</span></span> = 2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="step-text"><strong>الخطوة 2:</strong> التعويض عن <span class="math" dir="ltr">x = 2</span> لإيجاد الإحداثي الصادي:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line"><span>f(2) = (2)<sup>2</sup> - 4(2) + 3</span></div>
+                            <div class="math-line"><span>f(2) = 4 - 8 + 3 = -1</span></div>
+                        </div>
+                    </div>
+                    <p class="step-text">إذن نقطة رأس المنحنى هي <span class="math" dir="ltr">(2, -1)</span>.</p>
+                `
+            },
+
+            // ================= الوحدة الثانية: النسبة والتناسب والتغير =================
+            {
+                id: 8,
+                unitCode: 'unit2',
+                unitName: 'الوحدة 2 • النسبة والتناسب',
+                type: 'mcq',
+                question: 'إذا كان <span class="math" dir="ltr">5a - 3b = 0</span>، فإن قيمة النسبة <span class="math" dir="ltr"><span class="frac"><span class="num">a + b</span><span class="den">2b - a</span></span></span> تساوي:',
+                options: [
+                    '<span class="math-opt" dir="ltr"><span class="frac"><span class="num">8</span><span class="den">7</span></span></span>',
+                    '<span class="math-opt" dir="ltr"><span class="frac"><span class="num">7</span><span class="den">8</span></span></span>',
+                    '<span class="math-opt" dir="ltr"><span class="frac"><span class="num">8</span><span class="den">13</span></span></span>',
+                    '<span class="math-opt" dir="ltr"><span class="frac"><span class="num">3</span><span class="den">5</span></span></span>'
+                ],
+                correctIndex: 0,
+                solutionSteps: `
+                    <p class="step-text"><strong>الخطوة 1:</strong> إيجاد النسبة بين <span class="math" dir="ltr">a</span> و <span class="math" dir="ltr">b</span>:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span>5a = 3b</span>
+                                <span>⇒</span>
+                                <span><span class="frac"><span class="num">a</span><span class="den">b</span></span> = <span class="frac"><span class="num">3</span><span class="den">5</span></span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="step-text">نفرض أن <span class="math" dir="ltr">a = 3m</span> و <span class="math" dir="ltr">b = 5m</span> حيث <span class="math" dir="ltr">m ≠ 0</span>، ثم نعوض في المقدار:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span><span class="frac"><span class="num">a + b</span><span class="den">2b - a</span></span> = <span class="frac"><span class="num">3m + 5m</span><span class="den">2(5m) - 3m</span></span></span>
+                            </div>
+                            <div class="math-line">
+                                <span>= <span class="frac"><span class="num">8m</span><span class="den">10m - 3m</span></span> = <span class="frac"><span class="num">8m</span><span class="den">7m</span></span> = <span class="frac"><span class="num">8</span><span class="den">7</span></span></span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 9,
+                unitCode: 'unit2',
+                unitName: 'الوحدة 2 • خواص التناسب',
+                type: 'mcq',
+                question: 'إذا كان <span class="math" dir="ltr"><span class="frac"><span class="num">x</span><span class="den">2</span></span> = <span class="frac"><span class="num">y</span><span class="den">3</span></span> = <span class="frac"><span class="num">z</span><span class="den">4</span></span> = <span class="frac"><span class="num">2x - y + 3z</span><span class="den">k</span></span></span>، فإن قيمة <span class="math" dir="ltr">k</span> تساوي:',
+                options: [
+                    '<span class="math-opt" dir="ltr">13</span>',
+                    '<span class="math-opt" dir="ltr">12</span>',
+                    '<span class="math-opt" dir="ltr">19</span>',
+                    '<span class="math-opt" dir="ltr">11</span>'
+                ],
+                correctIndex: 0,
+                solutionSteps: `
+                    <p class="step-text">بضرب حدي النسبة الأولى في <span class="math" dir="ltr">2</span>، والثانية في <span class="math" dir="ltr">-1</span>، والثالثة في <span class="math" dir="ltr">3</span> وجمع المقدمات والتوالي:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line"><span>k = 2(2) - 1(3) + 3(4)</span></div>
+                            <div class="math-line"><span>k = 4 - 3 + 12 = 13</span></div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 10,
+                unitCode: 'unit2',
+                unitName: 'الوحدة 2 • التناسب المتسلسل',
+                type: 'mcq',
+                question: 'الثالث المتناسب للكميتين <span class="math" dir="ltr">4 , 12</span> هو:',
+                options: [
+                    '<span class="math-opt" dir="ltr">36</span>',
+                    '<span class="math-opt" dir="ltr">48</span>',
+                    '<span class="math-opt" dir="ltr">8</span>',
+                    '<span class="math-opt" dir="ltr"><span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">48</span></span></span>'
+                ],
+                correctIndex: 0,
+                solutionSteps: `
+                    <p class="step-text">نفرض أن الثالث المتناسب هو <span class="math" dir="ltr">x</span>، فتكون الكميات <span class="math" dir="ltr">4 , 12 , x</span> في تناسب متسلسل:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span><span class="frac"><span class="num">4</span><span class="den">12</span></span> = <span class="frac"><span class="num">12</span><span class="den">x</span></span></span>
+                            </div>
+                            <div class="math-line">
+                                <span>x = <span class="frac"><span class="num">12 × 12</span><span class="den">4</span></span> = <span class="frac"><span class="num">144</span><span class="den">4</span></span> = 36</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 11,
+                unitCode: 'unit2',
+                unitName: 'الوحدة 2 • التناسب المتسلسل',
+                type: 'mcq',
+                question: 'الوسط المتناسب بين الكميتين <span class="math" dir="ltr">(x - 2)</span> و <span class="math" dir="ltr">(x + 2)</span> عندما <span class="math" dir="ltr">x = 5</span> هو:',
+                options: [
+                    '<span class="math-opt" dir="ltr">± <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">21</span></span></span>',
+                    '<span class="math-opt" dir="ltr"><span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">21</span></span></span>',
+                    '<span class="math-opt" dir="ltr">± 21</span>',
+                    '<span class="math-opt" dir="ltr">± 5</span>'
+                ],
+                correctIndex: 0,
+                solutionSteps: `
+                    <p class="step-text"><strong>الخطوة 1:</strong> حساب قيمة الكميتين عند التعويض بـ <span class="math" dir="ltr">x = 5</span>:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line"><span>First = 5 - 2 = 3</span></div>
+                            <div class="math-line"><span>Third = 5 + 2 = 7</span></div>
+                        </div>
+                    </div>
+                    <p class="step-text"><strong>الخطوة 2:</strong> تطبيق قانون الوسط المتناسب <span class="math" dir="ltr">± <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">First × Third</span></span></span>:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span>Middle = ± <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">3 × 7</span></span> = ± <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">21</span></span></span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 12,
+                unitCode: 'unit2',
+                unitName: 'الوحدة 2 • التغير الطردي',
+                type: 'mcq',
+                question: 'إذا كانت <span class="math" dir="ltr">y ∝ x</span> وكانت <span class="math" dir="ltr">y = 14</span> عندما <span class="math" dir="ltr">x = 42</span>، فإن ثابت التناسب <span class="math" dir="ltr">(m)</span> يساوي:',
+                options: [
+                    '<span class="math-opt" dir="ltr"><span class="frac"><span class="num">1</span><span class="den">3</span></span></span>',
+                    '<span class="math-opt" dir="ltr">3</span>',
+                    '<span class="math-opt" dir="ltr">28</span>',
+                    '<span class="math-opt" dir="ltr"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span>'
+                ],
+                correctIndex: 0,
+                solutionSteps: `
+                    <p class="step-text">بما أن <span class="math" dir="ltr">y ∝ x</span>، فإن العلاقة هي <span class="math" dir="ltr">y = m x</span> حيث <span class="math" dir="ltr">m</span> ثابت التناسب:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line"><span>14 = m × 42</span></div>
+                            <div class="math-line"><span>m = <span class="frac"><span class="num">14</span><span class="den">42</span></span> = <span class="frac"><span class="num">1</span><span class="den">3</span></span></span></div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 13,
+                unitCode: 'unit2',
+                unitName: 'الوحدة 2 • التغير العكسي',
+                type: 'input',
+                placeholder: 'أدخل قيمة y (مثال: 6)',
+                question: 'إذا كانت <span class="math" dir="ltr">y</span> تتغير عكسياً بتغير <span class="math" dir="ltr">x</span>، وكانت <span class="math" dir="ltr">y = 3</span> عندما <span class="math" dir="ltr">x = 4</span>، فأوجد قيمة <span class="math" dir="ltr">y</span> عندما <span class="math" dir="ltr">x = 2</span>.',
+                acceptedAnswers: ['6', '+6', 'y=6'],
+                displayCorrect: '<span class="math" dir="ltr">y = 6</span>',
+                solutionSteps: `
+                    <p class="step-text">بما أن التغير عكسي <span class="math" dir="ltr">(y ∝ <span class="frac"><span class="num">1</span><span class="den">x</span></span>)</span>، نستخدم العلاقة <span class="math" dir="ltr">x<sub>1</sub> y<sub>1</sub> = x<sub>2</sub> y<sub>2</sub></span>:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line"><span>4 × 3 = 2 × y<sub>2</sub></span></div>
+                            <div class="math-line"><span>12 = 2 y<sub>2</sub></span></div>
+                            <div class="math-line"><span>y<sub>2</sub> = <span class="frac"><span class="num">12</span><span class="den">2</span></span> = 6</span></div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 14,
+                unitCode: 'unit2',
+                unitName: 'الوحدة 2 • التمييز بين أنواع التغير',
+                type: 'mcq',
+                question: 'أيٌّ من العلاقات الآتية تمثل تغيراً عكسياً بين المتغيرين <span class="math" dir="ltr">x</span> و <span class="math" dir="ltr">y</span>؟',
+                options: [
+                    '<span class="math-opt" dir="ltr">x y = 7</span>',
+                    '<span class="math-opt" dir="ltr">y = 5x</span>',
+                    '<span class="math-opt" dir="ltr"><span class="frac"><span class="num">y</span><span class="den">x</span></span> = 4</span>',
+                    '<span class="math-opt" dir="ltr">y = x + 3</span>'
+                ],
+                correctIndex: 0,
+                solutionSteps: `
+                    <p class="step-text"><strong>القاعدة:</strong> يكون التغير عكسياً إذا كان حاصل ضرب المتغيرين يساوي مقداراً ثابتاً غير صفري <span class="math" dir="ltr">(x y = m)</span>:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span>x y = 7</span>
+                                <span>⇒</span>
+                                <span>y = <span class="frac"><span class="num">7</span><span class="den">x</span></span></span>
+                                <span>⇒</span>
+                                <span>y ∝ <span class="frac"><span class="num">1</span><span class="den">x</span></span></span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // ================= الوحدة الثالثة: الإحصاء ومقاييس التشتت =================
+            {
+                id: 15,
+                unitCode: 'unit3',
+                unitName: 'الوحدة 3 • مقاييس التشتت (المدى)',
+                type: 'mcq',
+                question: 'أبسط وأسهل مقاييس التشتت هو المدى، والمدى لمجموعة القيم <span class="math" dir="ltr">23 , 15 , 34 , 19 , 27</span> يساوي:',
+                options: [
+                    '<span class="math-opt" dir="ltr">19</span>',
+                    '<span class="math-opt" dir="ltr">15</span>',
+                    '<span class="math-opt" dir="ltr">34</span>',
+                    '<span class="math-opt" dir="ltr">49</span>'
+                ],
+                correctIndex: 0,
+                solutionSteps: `
+                    <p class="step-text"><strong>قانون المدى:</strong> الفرق بين أكبر مفردة وأصغر مفردة في المجموعة:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line"><span>Max = 34 , Min = 15</span></div>
+                            <div class="math-line"><span>Range = 34 - 15 = 19</span></div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 16,
+                unitCode: 'unit3',
+                unitName: 'الوحدة 3 • الانحراف المعياري',
+                type: 'mcq',
+                question: 'إذا كان <span class="math" dir="ltr">∑(x - x̄)<sup>2</sup> = 36</span> لمجموعة من القيم عددها <span class="math" dir="ltr">n = 9</span>، فإن الانحراف المعياري <span class="math" dir="ltr">(σ)</span> يساوي:',
+                options: [
+                    '<span class="math-opt" dir="ltr">2</span>',
+                    '<span class="math-opt" dir="ltr">4</span>',
+                    '<span class="math-opt" dir="ltr">6</span>',
+                    '<span class="math-opt" dir="ltr">18</span>'
+                ],
+                correctIndex: 0,
+                solutionSteps: `
+                    <p class="step-text"><strong>قانون الانحراف المعياري:</strong></p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span>σ = <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body"><span class="frac"><span class="num">∑(x - x̄)<sup>2</sup></span><span class="den">n</span></span></span></span></span>
+                            </div>
+                            <div class="math-line">
+                                <span>σ = <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body"><span class="frac"><span class="num">36</span><span class="den">9</span></span></span></span> = <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">4</span></span> = 2</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 17,
+                unitCode: 'unit3',
+                unitName: 'الوحدة 3 • الانحراف المعياري لمجموعة قيم',
+                type: 'input',
+                placeholder: 'أدخل قيمة الانحراف المعياري (مثال: 2)',
+                question: 'احسب الانحراف المعياري للقيم: <span class="math" dir="ltr">4 , 6 , 7 , 8 , 10</span>.',
+                acceptedAnswers: ['2', '+2', 'sqrt(4)'],
+                displayCorrect: '<span class="math" dir="ltr">σ = 2</span>',
+                solutionSteps: `
+                    <p class="step-text"><strong>الخطوة 1:</strong> حساب الوسط الحسابي <span class="math" dir="ltr">(x̄)</span> للقيم الخمس:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span>x̄ = <span class="frac"><span class="num">4 + 6 + 7 + 8 + 10</span><span class="den">5</span></span> = <span class="frac"><span class="num">35</span><span class="den">5</span></span> = 7</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="step-text"><strong>الخطوة 2:</strong> حساب مجموع مربعات انحرافات القيم عن وسطها الحسابي:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line"><span>∑(x - x̄)<sup>2</sup> = (4-7)<sup>2</sup> + (6-7)<sup>2</sup> + (7-7)<sup>2</sup> + (8-7)<sup>2</sup> + (10-7)<sup>2</sup></span></div>
+                            <div class="math-line"><span>= (-3)<sup>2</sup> + (-1)<sup>2</sup> + (0)<sup>2</sup> + (1)<sup>2</sup> + (3)<sup>2</sup></span></div>
+                            <div class="math-line"><span>= 9 + 1 + 0 + 1 + 9 = 20</span></div>
+                        </div>
+                    </div>
+                    <p class="step-text"><strong>الخطوة 3:</strong> حساب الانحراف المعياري <span class="math" dir="ltr">(σ)</span>:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span>σ = <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body"><span class="frac"><span class="num">20</span><span class="den">5</span></span></span></span> = <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">4</span></span> = 2</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 18,
+                unitCode: 'unit3',
+                unitName: 'الوحدة 3 • خصائص مقاييس التشتت',
+                type: 'mcq',
+                question: 'إذا كانت جميع المفردات لمجموعة من البيانات متساوية في القيمة، فإن الانحراف المعياري <span class="math" dir="ltr">(σ)</span> لها يساوي:',
+                options: [
+                    '<span class="math-opt" dir="ltr">0</span>',
+                    '<span class="math-opt" dir="ltr">1</span>',
+                    '<span class="math-opt" dir="ltr">الوسط الحسابي</span>',
+                    '<span class="math-opt" dir="ltr">المدى</span>'
+                ],
+                correctIndex: 0,
+                solutionSteps: `
+                    <p class="step-text">عندما تتساوى جميع القيم، فإن كل قيمة تساوي الوسط الحسابي <span class="math" dir="ltr">(x = x̄)</span>، وبالتالي يكون انحراف كل قيمة صفراً:</p>
+                    <div class="math-block" dir="ltr">
+                        <div class="math-lines-stack">
+                            <div class="math-line">
+                                <span>σ = <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body"><span class="frac"><span class="num">0</span><span class="den">n</span></span></span></span> = <span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">0</span></span> = 0</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // حالة التطبيق (State)
+        let userAnswers = {};      // تخزين إجابات الطالب { qId: value }
+        let verifiedState = {};    // تخزين حالة التحقيق لكل سؤال { qId: true/false }
+        let isCorrectState = {};   // تخزين نتيجة صحة كل سؤال { qId: true/false }
+        let currentFilter = 'all';
+        let secondsRemaining = 45 * 60; // 45 دقيقة
+        let timerInterval = null;
+        let examSubmitted = false;
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        window.onload = function() {
+            renderQuestions();
+            startTimer();
+            updateStats();
+        };
+
+        // بدء المؤقت التنازلي
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (secondsRemaining > 0 && !examSubmitted) {
+                    secondsRemaining--;
+                    const mins = Math.floor(secondsRemaining / 60);
+                    const secs = secondsRemaining % 60;
+                    const timerEl = document.getElementById('timer-display');
+                    timerEl.textContent = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+                    
+                    if (secondsRemaining <= 300) {
+                        timerEl.classList.remove('text-amber-300');
+                        timerEl.classList.add('text-red-400');
+                    }
+                } else if (secondsRemaining === 0 && !examSubmitted) {
+                    submitFullExam();
+                }
+            }, 1000);
+        }
+
+        // إدراج رمز رياضي من لوحة المفاتيح المساعدة في حقل الإدخال
+        function insertSymbol(qId, symbol) {
+            const inputEl = document.getElementById('input-' + qId);
+            if (!inputEl) return;
+            const start = inputEl.selectionStart || inputEl.value.length;
+            const end = inputEl.selectionEnd || inputEl.value.length;
+            const currentVal = inputEl.value;
+            
+            if (symbol === 'CLR') {
+                inputEl.value = '';
+            } else {
+                inputEl.value = currentVal.substring(0, start) + symbol + currentVal.substring(end);
+                inputEl.focus();
+                const newPos = start + symbol.length;
+                inputEl.setSelectionRange(newPos, newPos);
+            }
+            handleTextInput(qId, inputEl.value);
+        }
+
+        // توليد وعرض الأسئلة في الصفحة
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            const filtered = questionsData.filter(q => currentFilter === 'all' || q.unitCode === currentFilter);
+
+            filtered.forEach((q) => {
+                let unitBadgeClass = 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+                if (q.unitCode === 'unit2') unitBadgeClass = 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+                if (q.unitCode === 'unit3') unitBadgeClass = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+
+                const card = document.createElement('article');
+                card.id = 'question-card-' + q.id;
+                card.className = 'glass-card rounded-2xl p-5 sm:p-8 mb-8 relative overflow-hidden';
+
+                // بناء منطقة الاختيارات أو حقل الإدخال + لوحة الرموز المساعدة
+                let inputHTML = '';
+                if (q.type === 'mcq') {
+                    const letters = ['أ', 'ب', 'ج', 'د'];
+                    inputHTML = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 mt-6" id="options-grid-' + q.id + '">';
+                    q.options.forEach((opt, optIdx) => {
+                        const isSelected = userAnswers[q.id] === optIdx;
+                        inputHTML += `
+                            <button type="button" 
+                                onclick="selectOption(${q.id}, ${optIdx})" 
+                                id="opt-${q.id}-${optIdx}"
+                                class="option-btn ${isSelected ? 'selected' : ''} w-full text-right rounded-2xl flex items-center justify-between gap-4 group">
+                                <div class="flex items-center gap-3.5">
+                                    <span class="w-10 h-10 rounded-xl bg-slate-800/95 border border-slate-600/80 group-hover:border-amber-400/70 flex items-center justify-center text-base font-extrabold text-amber-400 shrink-0 shadow-inner">
+                                        ${letters[optIdx]}
+                                    </span>
+                                    <span class="text-base sm:text-lg text-slate-100 font-semibold">
+                                        ${opt}
+                                    </span>
+                                </div>
+                                <span id="opt-icon-${q.id}-${optIdx}" class="text-xl shrink-0"></span>
+                            </button>
+                        `;
+                    });
+                    inputHTML += '</div>';
+                } else {
+                    const savedVal = userAnswers[q.id] || '';
+                    const helperSymbols = ['√', '±', '-', '(', ')', ',', 'CLR'];
+                    const keypadHTML = helperSymbols.map(sym => `
+                        <button type="button" 
+                            onclick="insertSymbol(${q.id}, '${sym}')" 
+                            class="keypad-btn rounded-xl text-sm sm:text-base font-bold ${sym === 'CLR' ? 'text-red-300 border-red-500/35' : ''}">
+                            ${sym === 'CLR' ? 'مسح' : sym}
+                        </button>
+                    `).join('');
+
+                    inputHTML = `
+                        <div class="my-6 p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-700/70">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                                <label class="text-sm font-bold text-amber-300">أدخل إجابتك بالرموز والأرقام اللاتينية:</label>
+                                <div class="flex items-center gap-2 flex-wrap" dir="ltr">
+                                    ${keypadHTML}
+                                </div>
+                            </div>
+                            <input type="text" 
+                                id="input-${q.id}" 
+                                value="${savedVal}"
+                                oninput="handleTextInput(${q.id}, this.value)"
+                                dir="ltr"
+                                placeholder="${q.placeholder}"
+                                class="w-full min-h-[62px] bg-slate-950/90 border-2 border-slate-700 focus:border-amber-400 rounded-xl px-5 py-3.5 font-math text-xl tracking-wider text-amber-200 placeholder-slate-500 outline-none transition shadow-inner">
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <!-- رأس بطاقة السؤال -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-700/60">
+                        <div class="flex items-center gap-3">
+                            <span dir="ltr" class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-math font-black text-base flex items-center justify-center shrink-0">
+                                ${q.id}
+                            </span>
+                            <div>
+                                <span class="text-xs text-slate-400 block mb-0.5">تصنيف السؤال</span>
+                                <span class="text-xs sm:text-sm font-bold text-slate-200">${q.unitName}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold border ${unitBadgeClass}">
+                                ${q.type === 'mcq' ? 'اختيار من متعدد' : 'إكمال / مقالي قصير'}
+                            </span>
+                            <span id="status-badge-${q.id}" class="hidden px-3 py-1 rounded-lg text-xs font-bold"></span>
+                        </div>
+                    </div>
+
+                    <!-- نص السؤال -->
+                    <div class="text-base sm:text-xl font-bold text-white leading-[2.2] my-2">
+                        ${q.question}
+                    </div>
+
+                    <!-- الاختيارات أو حقل الإدخال -->
+                    ${inputHTML}
+
+                    <!-- زر تحقيق الإجابة والحل التفصيلي المستقل لكل سؤال -->
+                    <div class="mt-7 pt-5 border-t border-slate-700/50 flex flex-wrap items-center justify-between gap-4">
+                        <button type="button" 
+                            onclick="verifyQuestion(${q.id})" 
+                            id="verify-btn-${q.id}"
+                            class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500/20 to-amber-600/20 hover:from-amber-500/35 hover:to-amber-600/35 border border-amber-400/50 text-amber-300 font-bold text-sm sm:text-base flex items-center gap-2.5 transition shadow-sm">
+                            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                            <span>تحقيق الإجابة والحل التفصيلي</span>
+                        </button>
+
+                        <span class="text-xs sm:text-sm text-slate-400">
+                            الدرجة: <strong class="text-amber-400 font-math" dir="ltr">1</strong> نقطة
+                        </span>
+                    </div>
+
+                    <!-- صندوق الشرح التفصيلي -->
+                    <div id="solution-box-${q.id}" class="hidden mt-6 explanation-box animate-solution">
+                        <div id="feedback-banner-${q.id}" class="p-4 rounded-xl mb-5 font-bold text-sm sm:text-base leading-relaxed flex flex-wrap items-center justify-between gap-3"></div>
+                        <div>
+                            <div class="text-amber-400 font-extrabold text-base mb-3 pb-2.5 border-b border-slate-800 flex items-center gap-2">
+                                <span>📐 خطوات الحل الرياضي التفصيلي:</span>
+                            </div>
+                            ${q.solutionSteps}
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+
+                if (verifiedState[q.id]) {
+                    verifyQuestion(q.id, true);
+                }
+            });
+        }
+
+        // اختيار إجابة في الاختيار من متعدد
+        function selectOption(qId, optIdx) {
+            userAnswers[qId] = optIdx;
+            const q = questionsData.find(item => item.id === qId);
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById('opt-' + qId + '-' + idx);
+                if (btn) {
+                    btn.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    if (idx === optIdx) btn.classList.add('selected');
+                }
+            });
+            updateStats();
+        }
+
+        // التعامل مع الإدخال النصي/الرقمي
+        function handleTextInput(qId, val) {
+            const trimmed = val.trim();
+            if (trimmed === '') {
+                delete userAnswers[qId];
+            } else {
+                userAnswers[qId] = trimmed;
+            }
+            updateStats();
+        }
+
+        // توحيد الأرقام العربية الشرقية إلى اللاتينية وتنظيف المسافات للمقارنة
+        function normalizeMathString(str) {
+            return str
+                .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+                .replace(/،/g, ',')
+                .replace(/\s+/g, '')
+                .toLowerCase();
+        }
+
+        // دالة تحقيق الإجابة وعرض الحل التفصيلي لكل سؤال (تعمل حتى لو لم تُدخل إجابة)
+        function verifyQuestion(qId, silent = false) {
+            const q = questionsData.find(item => item.id === qId);
+            if (!q) return;
+
+            const solutionBox = document.getElementById('solution-box-' + qId);
+            const feedbackBanner = document.getElementById('feedback-banner-' + qId);
+            const statusBadge = document.getElementById('status-badge-' + qId);
+
+            const hasAnswer = userAnswers[qId] !== undefined && userAnswers[qId] !== '';
+            let isCorrect = false;
+
+            if (q.type === 'mcq') {
+                if (hasAnswer) {
+                    isCorrect = (userAnswers[qId] === q.correctIndex);
+                }
+                q.options.forEach((_, idx) => {
+                    const btn = document.getElementById('opt-' + qId + '-' + idx);
+                    const icon = document.getElementById('opt-icon-' + qId + '-' + idx);
+                    if (!btn) return;
+                    btn.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    
+                    if (idx === q.correctIndex) {
+                        btn.classList.add('correct-answer');
+                        icon.textContent = '✅';
+                    } else if (hasAnswer && idx === userAnswers[qId] && !isCorrect) {
+                        btn.classList.add('wrong-answer');
+                        icon.textContent = '❌';
+                    } else {
+                        icon.textContent = '';
+                    }
+                });
+            } else {
+                const inputEl = document.getElementById('input-' + qId);
+                if (hasAnswer) {
+                    const normalizedUser = normalizeMathString(String(userAnswers[qId]));
+                    isCorrect = q.acceptedAnswers.some(ans => normalizeMathString(ans) === normalizedUser);
+                }
+                if (inputEl) {
+                    inputEl.classList.remove('border-slate-700', 'border-emerald-500', 'border-red-500');
+                    inputEl.classList.add(isCorrect ? 'border-emerald-500' : 'border-red-500');
+                }
+            }
+
+            verifiedState[qId] = true;
+            isCorrectState[qId] = isCorrect;
+
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            const correctText = q.type === 'mcq' 
+                ? '(' + letters[q.correctIndex] + ') ' + q.options[q.correctIndex]
+                : q.displayCorrect;
+
+            if (!hasAnswer) {
+                feedbackBanner.className = 'p-4 rounded-xl mb-5 font-bold text-sm sm:text-base leading-relaxed bg-amber-500/15 border border-amber-400/40 text-amber-200 flex flex-wrap items-center justify-between gap-3';
+                feedbackBanner.innerHTML = '<span>⚠️ لم يتم إدخال أو اختيار إجابة لهذا السؤال.</span><span class="text-emerald-300">الإجابة الصحيحة هي: ' + correctText + '</span>';
+                statusBadge.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+                statusBadge.textContent = 'لم يتم الإدخال';
+            } else if (isCorrect) {
+                feedbackBanner.className = 'p-4 rounded-xl mb-5 font-bold text-sm sm:text-base leading-relaxed bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 flex flex-wrap items-center justify-between gap-3';
+                feedbackBanner.innerHTML = '<span>🎉 إجابة صحيحة! أحسنت (+1 نقطة).</span><span>الإجابة: ' + correctText + '</span>';
+                statusBadge.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                statusBadge.textContent = 'صحيحة ✓';
+            } else {
+                feedbackBanner.className = 'p-4 rounded-xl mb-5 font-bold text-sm sm:text-base leading-relaxed bg-red-500/15 border border-red-400/40 text-red-300 flex flex-wrap items-center justify-between gap-3';
+                feedbackBanner.innerHTML = '<span>❌ إجابة خاطئة! راجع خطوات الحل بالأسفل.</span><span class="text-emerald-300">الإجابة الصحيحة: ' + correctText + '</span>';
+                statusBadge.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/40';
+                statusBadge.textContent = 'خاطئة ✗';
+            }
+
+            solutionBox.classList.remove('hidden');
+            if (!silent) updateStats();
+        }
+
+        // تحديث الإحصائيات وشريط التقدم
+        function updateStats() {
+            const total = questionsData.length;
+            const answeredCount = Object.keys(userAnswers).length;
+            const score = Object.values(isCorrectState).filter(Boolean).length;
+
+            document.getElementById('answered-count').textContent = answeredCount + ' / ' + total;
+            document.getElementById('score-display').textContent = String(score);
+            
+            const percentage = Math.round((answeredCount / total) * 100);
+            document.getElementById('progress-bar').style.width = percentage + '%';
+        }
+
+        // تصفية الأسئلة حسب الوحدة
+        function filterQuestions(filterType) {
+            currentFilter = filterType;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filterType) {
+                    btn.className = 'filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-navy-950 transition';
+                } else {
+                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700 transition';
+                }
+            });
+            renderQuestions();
+        }
+
+        // التصحيح الشامل للامتحان وعرض النتيجة النهائية
+        function submitFullExam() {
+            examSubmitted = true;
+            if (timerInterval) clearInterval(timerInterval);
+
+            questionsData.forEach(q => {
+                verifyQuestion(q.id, true);
+            });
+            updateStats();
+
+            const total = questionsData.length;
+            const finalScore = Object.values(isCorrectState).filter(Boolean).length;
+            const percent = Math.round((finalScore / total) * 100);
+
+            const elapsed = (45 * 60) - secondsRemaining;
+            const eMins = Math.floor(elapsed / 60);
+            const eSecs = elapsed % 60;
+            const formattedTime = String(eMins).padStart(2, '0') + ':' + String(eSecs).padStart(2, '0');
+
+            let gradeTitle = '';
+            let summaryText = '';
+            if (percent >= 90) {
+                gradeTitle = 'ممتاز مع مرتبة الشرف (متفوق في الجبر) 🌟';
+                summaryText = 'أداء رائع يدل على إتقانك التام لجميع دروس الجبر والإحصاء للفصل الدراسي الأول.';
+            } else if (percent >= 75) {
+                gradeTitle = 'جيد جداً — مستوى متميز 👏';
+                summaryText = 'نتيجة مشرفة! راجع الأسئلة التي أخطأت بها لتصل إلى الدرجة النهائية.';
+            } else if (percent >= 50) {
+                gradeTitle = 'جيد — اجتزت الاختبار بنجاح 👍';
+                summaryText = 'مستوى طيب، ننصحك بمراجعة خطوات الحل التفصيلية لكل سؤال لتثبيت القوانين.';
+            } else {
+                gradeTitle = 'يحتاج إلى مزيد من المراجعة والتدريب 📚';
+                summaryText = 'تم فتح الحل التفصيلي لجميع الأسئلة بالأعلى، ادرس خطوات الحل جيداً ثم أعد المحاولة.';
+            }
+
+            document.getElementById('result-grade-title').textContent = gradeTitle;
+            document.getElementById('result-summary-text').textContent = summaryText;
+            document.getElementById('final-score-val').textContent = finalScore + ' / ' + total;
+            document.getElementById('final-percent-val').textContent = percent + '%';
+            document.getElementById('final-time-val').textContent = formattedTime;
+
+            const resultCard = document.getElementById('final-result-card');
+            resultCard.classList.remove('hidden');
+            resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // إعادة المحاولة وتصفير الامتحان
+        function resetExam() {
+            userAnswers = {};
+            verifiedState = {};
+            isCorrectState = {};
+            examSubmitted = false;
+            secondsRemaining = 45 * 60;
+
+            const timerEl = document.getElementById('timer-display');
+            timerEl.textContent = '45:00';
+            timerEl.classList.remove('text-red-400');
+            timerEl.classList.add('text-amber-300');
+
+            document.getElementById('final-result-card').classList.add('hidden');
+            renderQuestions();
+            updateStats();
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // التمرير السلس إلى قسم التصحيح الشامل
+        function scrollToSubmit() {
+            document.getElementById('submit-section').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+```
+
