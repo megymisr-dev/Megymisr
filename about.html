@@ -1,1 +1,245 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية الملط رياضيات | امتحان الجبر والإحصاء - أولى إعدادي</title>
+  <style>
+    :root {
+      --navy: #0a1128;
+      --slate: #0f172a;
+      --card: rgba(30, 41, 59, 0.85);
+      --gold: #fbbf24;
+      --gold-dark: #d4af37;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --ok: #10b981;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--navy), var(--slate));
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: Consolas, "Courier New", monospace;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: Consolas, "Courier New", monospace;
+      font-weight: 700;
+    }
+    .frac .n { border-bottom: 2px solid currentColor; padding: 0 6px 2px; }
+    .frac .d { padding: 2px 6px 0; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(10, 17, 40, 0.94);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 12px 16px;
+    }
+    .head-row {
+      max-width: 980px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { font-weight: 900; color: var(--gold); font-size: 1.05rem; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill {
+      background: #1e293b; border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--gold); padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; text-decoration: none; font-weight: 700;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 22px 16px 60px; }
+    .hero {
+      background: var(--card); border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 16px; padding: 20px; margin-bottom: 20px;
+    }
+    .hero h1 { color: var(--gold); font-size: 1.3rem; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 0.95rem; }
+    .hero a { color: var(--gold); font-weight: 800; }
+    .q-card {
+      background: var(--card); border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    }
+    .q-title { font-weight: 800; margin-bottom: 12px; font-size: 1.03rem; }
+    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .opts { grid-template-columns: 1fr; } }
+    .opt {
+      background: rgba(10, 17, 40, 0.7); border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px; padding: 10px 12px; cursor: pointer; font-weight: 700;
+    }
+    .opt.selected { border-color: var(--gold); background: rgba(251, 191, 36, 0.16); }
+    .opt.ok { border-color: var(--ok); background: rgba(16, 185, 129, 0.16); color: #a7f3d0; }
+    .opt.err { border-color: var(--err); background: rgba(239, 68, 68, 0.16); color: #fecaca; }
+    .inp {
+      width: 100%; max-width: 300px; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35); background: #0a1128; color: #fde68a;
+      font-family: Consolas, monospace; font-weight: 700; margin-bottom: 12px; display: block;
+    }
+    .btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #0a1128; border: none; border-radius: 10px; padding: 9px 16px;
+      font-weight: 800; cursor: pointer; font-size: 0.9rem;
+    }
+    .fb { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(10, 17, 40, 0.75); font-size: 0.92rem; display: none; }
+    .fb.show { display: block; }
+    .summary {
+      margin-top: 20px; background: var(--card); border: 2px solid var(--gold);
+      border-radius: 16px; padding: 20px; text-align: center; display: none;
+    }
+    .summary.show { display: block; }
+    footer { text-align: center; margin-top: 30px; color: #94a3b8; font-size: 0.85rem; }
+    footer a { color: var(--gold); text-decoration: none; margin: 0 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-row">
+      <div class="brand">∑ أكاديمية الملط رياضيات</div>
+      <div class="nav-links">
+        <a class="pill" href="https://megymisr.github.io/megymisr/">الرئيسية</a>
+        <a class="pill" href="https://megymisr.github.io/megymisr/about.html">عن الأكاديمية</a>
+        <span class="pill ltr" id="clock">12:00:00 AM</span>
+        <span class="pill ltr" id="scoreBox">0 / 10</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>امتحان الجبر والإحصاء — الصف الأول الإعدادي (الترم الأول)</h1>
+      <p>
+        اختبار تفاعلي سريع يغطي الجبر والإحصاء للفصل الدراسي الأول. للتعرف على الأكاديمية والمؤسس أ. محمد عبدالمنعم الملط زر
+        <a href="https://megymisr.github.io/megymisr/about.html">صفحة عن الأكاديمية</a>.
+      </p>
+    </section>
+
+    <div id="quiz"></div>
+
+    <div style="text-align:center; margin-top:20px;">
+      <button type="button" class="btn" id="finishBtn">إنهاء الامتحان وعرض النتيجة</button>
+    </div>
+
+    <section class="summary" id="summary"></section>
+
+    <footer>
+      أكاديمية الملط رياضيات •
+      <a href="https://megymisr.github.io/megymisr/">الرئيسية</a> |
+      <a href="https://megymisr.github.io/megymisr/about.html">عن الأكاديمية</a>
+    </footer>
+  </main>
+
+  <script>
+    const M = (t) => `<span class="ltr">${t}</span>`;
+    const F = (n, d) => `<span class="frac"><span class="n">${n}</span><span class="d">${d}</span></span>`;
+
+    const QS = [
+      { id: 1, type: "mcq", q: `إذا كانت الأعداد ${M("4 , 6 , x , 15")} متناسبة، فإن ${M("x =")}`, opts: ["10", "12", "9", "8"], ans: 0, exp: `نسبة ${M("4 : 6")} تساوي ${M("10 : 15")} لأن ${M("4 × 15 = 6 × 10 = 60")}.` },
+      { id: 2, type: "mcq", q: `مقياس الرسم إذا كان الطول في الرسم ${M("5 cm")} والحقيقي ${M("15 km")} هو:`, opts: ["1 : 300000", "1 : 3000", "1 : 30000", "1 : 3"], ans: 0, exp: `نحول ${M("15 km")} إلى ${M("1500000 cm")}، ثم نقسم ${M("5")} على ${M("1500000")} فينتج ${M("1 : 300000")}.` },
+      { id: 3, type: "input", q: `قُسِّم مبلغ ${M("720")} بنسبة ${M("4 : 5")}. ما نصيب الجزء الأكبر؟`, acc: ["400"], disp: "400", exp: `مجموع الأجزاء ${M("9")}، قيمة الجزء ${M("720 ÷ 9 = 80")}، ونصيب الثاني ${M("5 × 80 = 400")}.` },
+      { id: 4, type: "mcq", q: `إذا كانت ${M("A = {2, 4, 6}")} و ${M("B = {4, 6, 8}")}، فإن ${M("A ∩ B =")}`, opts: ["{4, 6}", "{2, 4, 6, 8}", "{2}", "{8}"], ans: 0, exp: `العناصر المشتركة بين المجموعتين هي ${M("{4, 6}")}.` },
+      { id: 5, type: "input", q: `أوجد ناتج ${M(`${F("2", "3")} + ${F("1", "6")}`)} (اكتبها مثل 5/6):`, acc: ["5/6"], disp: "5/6", exp: `بتوحيد المقام على ${M("6")}: ${M(`${F("4", "6")} + ${F("1", "6")} = ${F("5", "6")}`)}.` },
+      { id: 6, type: "mcq", q: `معامل الحد الجبري ${M("-5ab")} هو:`, opts: ["-5", "5", "2", "1"], ans: 0, exp: `العامل العددي المضروب في الرموز هو ${M("-5")}.` },
+      { id: 7, type: "input", q: `حل المعادلة ${M("3x - 5 = 16")} (اكتب قيمة x):`, acc: ["7", "x=7"], disp: "7", exp: `${M("3x = 21")} إذن ${M("x = 7")}.` },
+      { id: 8, type: "input", q: `المدى لمجموعة القيم ${M("18 , 7 , 25 , 12 , 9")} يساوي:`, acc: ["18"], disp: "18", exp: `أكبر قيمة ${M("25")} ناقص أصغر قيمة ${M("7")} يساوي ${M("18")}.` },
+      { id: 9, type: "input", q: `الوسط الحسابي للقيم ${M("14 , 9 , 11 , 6 , 10")} يساوي:`, acc: ["10"], disp: "10", exp: `المجموع ${M("50")} مقسوماً على العدد ${M("5")} يساوي ${M("10")}.` },
+      { id: 10, type: "mcq", q: `قياس الزاوية المركزية لقطاع يمثل ${M("25%")} من الدائرة يساوي:`, opts: ["90°", "45°", "120°", "180°"], ans: 0, exp: `${M("25% × 360° = 90°")}.` }
+    ];
+
+    const state = {};
+    QS.forEach((q) => (state[q.id] = { val: q.type === "mcq" ? null : "", checked: false, ok: false }));
+
+    function tickClock() {
+      const d = new Date();
+      let h = d.getHours();
+      const m = String(d.getMinutes()).padStart(2, "0");
+      const s = String(d.getSeconds()).padStart(2, "0");
+      const ap = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      document.getElementById("clock").textContent = `${String(h).padStart(2, "0")}:${m}:${s} ${ap}`;
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    function updateScore() {
+      const okCnt = Object.values(state).filter((x) => x.checked && x.ok).length;
+      document.getElementById("scoreBox").textContent = `${okCnt} / ${QS.length}`;
+    }
+
+    function checkOne(id) {
+      const q = QS.find((x) => x.id === id);
+      const st = state[id];
+      if (q.type === "mcq") {
+        st.ok = st.val === q.ans;
+      } else {
+        const clean = String(st.val || "").trim().replace(/\s+/g, "").toLowerCase();
+        st.ok = (q.acc || []).some((a) => clean === a.toLowerCase());
+      }
+      st.checked = true;
+      render();
+      updateScore();
+    }
+
+    function render() {
+      const box = document.getElementById("quiz");
+      box.innerHTML = QS.map((q) => {
+        const st = state[q.id];
+        let body = "";
+        if (q.type === "mcq") {
+          body = `<div class="opts">${q.opts.map((o, i) => {
+            let cls = "opt";
+            if (st.val === i) cls += " selected";
+            if (st.checked && i === q.ans) cls += " ok";
+            else if (st.checked && st.val === i && i !== q.ans) cls += " err";
+            return `<div class="${cls}" onclick="pick(${q.id},${i})">${M(o)}</div>`;
+          }).join("")}</div>`;
+        } else {
+          body = `<input class="inp" type="text" value="${st.val}" oninput="typed(${q.id},this.value)" placeholder="اكتب الإجابة..." />`;
+        }
+        const ansText = q.type === "mcq" ? q.opts[q.ans] : q.disp;
+        const fbCls = st.checked ? "fb show" : "fb";
+        return `
+          <article class="q-card">
+            <div class="q-title">سؤال ${q.id}: ${q.q}</div>
+            ${body}
+            <button type="button" class="btn" onclick="checkOne(${q.id})">تحقق من الإجابة</button>
+            <div class="${fbCls}">
+              <div><strong>${st.ok ? "✓ إجابة صحيحة" : "الإجابة الصحيحة:"}</strong> ${M(ansText)}</div>
+              <div style="margin-top:4px;color:#cbd5e1;">${q.exp}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.pick = (id, i) => { state[id].val = i; state[id].checked = false; render(); };
+    window.typed = (id, v) => { state[id].val = v; state[id].checked = false; };
+    window.checkOne = checkOne;
+
+    document.getElementById("finishBtn").addEventListener("click", () => {
+      QS.forEach((q) => checkOne(q.id));
+      const okCnt = QS.filter((q) => state[q.id].ok).length;
+      const pct = Math.round((okCnt / QS.length) * 100);
+      const sum = document.getElementById("summary");
+      sum.className = "summary show";
+      sum.innerHTML = `<h2>النتيجة النهائية: ${M(`${okCnt} / ${QS.length}`)} (${M(`${pct}%`)})</h2><p style="margin-top:8px;color:#cbd5e1;">راجع خطوات الحل أسفل كل سؤال للاستفادة القصوى.</p>`;
+      sum.scrollIntoView({ behavior: "smooth" });
+    });
+
+    render();
+  </script>
+</body>
+</html>
