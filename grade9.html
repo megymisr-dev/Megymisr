@@ -1,1 +1,1213 @@
 
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة امتحانات الرياضيات التفاعلية - الصف الثالث الإعدادي (المواصفات الرسمية 2026)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* =========================================================
+           تنسيقات الصيغ الرياضية الاحترافية (LTR, Latin, Extended Bars)
+           - شرطة كسر أفقية ممتدة (.frac)
+           - جذر تربيعي ذو شرطة علوية ممتدة (.sqrt)
+           - عزل اتجاه النص الرياضي لمنع التداخل مع العربية
+        ========================================================= */
+        .math {
+            display: inline-flex;
+            align-items: center;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            font-family: 'Times New Roman', 'Cambria Math', Georgia, serif;
+            font-size: 1.15em;
+            font-weight: 600;
+            line-height: 1.35;
+            vertical-align: middle;
+            margin: 0 0.22rem;
+            white-space: nowrap;
+        }
+
+        .math-block {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            font-family: 'Times New Roman', 'Cambria Math', Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+            margin: 0.65rem 0;
+            border-radius: 0.9rem;
+            gap: 0.3rem;
+            overflow-x: auto;
+        }
+
+        /* الكسر الأفقي الممتد */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            margin: 0 0.18rem;
+            font-size: 0.92em;
+        }
+        .frac > .num {
+            display: block;
+            padding: 0 0.35rem 0.12rem 0.35rem;
+            border-bottom: 1.8px solid currentColor;
+            width: 100%;
+            text-align: center;
+            line-height: 1.15;
+        }
+        .frac > .den {
+            display: block;
+            padding: 0.12rem 0.35rem 0 0.35rem;
+            width: 100%;
+            text-align: center;
+            line-height: 1.15;
+        }
+
+        /* الجذر التربيعي ذو الشرطة العلوية الممتدة */
+        .sqrt {
+            display: inline-flex;
+            align-items: stretch;
+            vertical-align: middle;
+            margin: 0 0.12rem;
+        }
+        .sqrt-sign {
+            font-size: 1.18em;
+            line-height: 1;
+            display: inline-flex;
+            align-items: flex-start;
+            transform: scaleY(1.18) translateY(-1px);
+            margin-right: -1px;
+            user-select: none;
+            font-weight: 400;
+        }
+        .sqrt-body {
+            border-top: 1.8px solid currentColor;
+            padding: 0.08rem 0.3rem 0 0.2rem;
+            display: inline-flex;
+            align-items: center;
+            line-height: 1.2;
+        }
+
+        .math sup {
+            font-size: 0.68em;
+            vertical-align: super;
+            line-height: 0;
+            margin-left: 1px;
+        }
+        .math sub {
+            font-size: 0.68em;
+            vertical-align: sub;
+            line-height: 0;
+            margin-left: 1px;
+        }
+
+        /* تأثيرات زجاجية ناعمة (Glassmorphism) */
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        /* جدول الإحصاء والدالة التربيعية */
+        .math-table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 520px;
+            margin: 0.75rem auto;
+            direction: ltr;
+            font-family: 'Times New Roman', serif;
+            font-size: 1rem;
+        }
+        .math-table th, .math-table td {
+            border: 1px solid rgba(100, 116, 139, 0.4);
+            padding: 0.4rem 0.6rem;
+            text-align: center;
+        }
+        .math-table th {
+            background: rgba(99, 102, 241, 0.12);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
+
+    <!-- خلفية تزيينية ناعمة -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-36 -right-36 w-96 h-96 bg-indigo-500/15 dark:bg-indigo-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-36 w-96 h-96 bg-cyan-500/15 dark:bg-cyan-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- الشريط العلوي (Header) للتنقل بين الرئيسية والامتحانين -->
+    <header class="sticky top-0 z-40 glass border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- الشعار -->
+            <button onclick="goHome()" class="flex items-center gap-2.5 text-right group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 font-black text-xl group-hover:scale-105 transition-transform">
+                    ∑
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-sm sm:text-base leading-tight text-slate-900 dark:text-white">
+                        رياضيات تالتة إعدادي <span class="text-indigo-600 dark:text-indigo-400">2026</span>
+                    </h1>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">المواصفات الرسمية للورقة الامتحانية (مصر)</p>
+                </div>
+            </button>
+
+            <!-- روابط التنقل -->
+            <nav class="flex items-center gap-1.5 sm:gap-2">
+                <button id="navHome" onclick="goHome()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm">
+                    الرئيسية
+                </button>
+                <button id="navAlgebra" onclick="openExam('algebra')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">
+                    الجبر والإحصاء
+                </button>
+                <button id="navGeometry" onclick="openExam('geometry')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">
+                    الهندسة وحساب المثلثات
+                </button>
+                <button onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition-colors" title="تبديل الوضع">
+                    <span class="dark:hidden text-base leading-none">🌙</span>
+                    <span class="hidden dark:inline text-base leading-none">☀️</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- =================================================
+             1. الشاشة الرئيسية (Home Screen)
+        ================================================== -->
+        <section id="homeScreen" class="animate-fade-in">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/80 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-4">
+                    <span>✓ مطابق لمواصفات الورقة الامتحانية الرسمية • الترم الأول 2026</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-4 leading-snug">
+                    امتحانات الصف الثالث الإعدادي <span class="text-transparent bg-clip-text bg-gradient-to-l from-indigo-600 to-cyan-500">التفاعلية</span>
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                    كل امتحان يتكون من <strong>5 أسئلة رسمية</strong> بإجمالي <strong>15 درجة</strong> وزمن مستقل <strong>ساعتين</strong>: السؤال الأول (6 فقرات اختر = 3 درجات)، والأسئلة من الثاني إلى الخامس مقالية يتكون كل منها من (أ) و (ب) (كل سؤال 3 درجات).
+                </p>
+            </div>
+
+            <!-- بطاقتا الامتحانين المستقلين -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- الجبر والإحصاء -->
+                <div class="glass rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none hover:border-indigo-400 dark:hover:border-indigo-600 transition-all flex flex-col">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center text-2xl font-black shadow-lg shadow-indigo-500/30">
+                            ƒ(x)
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">15 درجة • ساعتان</span>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">امتحان الجبر والإحصاء</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-5" dir="ltr">Algebra &amp; Statistics • 5 Official Questions</p>
+
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-7 flex-1">
+                        <li>• <strong>س1:</strong> 6 فقرات اختيار من متعدد (3 درجات)</li>
+                        <li>• <strong>س2:</strong> (أ) علاقة ودالة &nbsp;|&nbsp; (ب) نسبة وتناسب (3 درجات)</li>
+                        <li>• <strong>س3:</strong> (أ) دالة تربيعية &nbsp;|&nbsp; (ب) تناسب متسلسل (3 درجات)</li>
+                        <li>• <strong>س4:</strong> (أ) تغير عكسي &nbsp;|&nbsp; (ب) ضرب ديكارتي (3 درجات)</li>
+                        <li>• <strong>س5:</strong> (أ) انحراف معياري &nbsp;|&nbsp; (ب) كثيرات حدود (3 درجات)</li>
+                    </ul>
+
+                    <button onclick="openExam('algebra')" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-extrabold shadow-lg shadow-indigo-500/25 transition-all active:scale-[0.99]">
+                        ابدأ امتحان الجبر والإحصاء ←
+                    </button>
+                </div>
+
+                <!-- الهندسة وحساب المثلثات -->
+                <div class="glass rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none hover:border-cyan-400 dark:hover:border-cyan-600 transition-all flex flex-col">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-600 to-teal-600 text-white flex items-center justify-center text-2xl font-black shadow-lg shadow-cyan-500/30">
+                            △
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-50 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-300">15 درجة • ساعتان</span>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">امتحان الهندسة وحساب المثلثات</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-5" dir="ltr">Geometry &amp; Trigonometry • 5 Official Questions</p>
+
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-7 flex-1">
+                        <li>• <strong>س1:</strong> 6 فقرات اختيار من متعدد (3 درجات)</li>
+                        <li>• <strong>س2:</strong> (أ) إثبات مثلثي &nbsp;|&nbsp; (ب) معادلة مثلثية (3 درجات)</li>
+                        <li>• <strong>س3:</strong> (أ) البعد بين نقطتين &nbsp;|&nbsp; (ب) منتصف قطعة (3 درجات)</li>
+                        <li>• <strong>س4:</strong> (أ) إثبات توازي/تعامد &nbsp;|&nbsp; (ب) إيجاد قيمة <span class="math">k</span> (3 درجات)</li>
+                        <li>• <strong>س5:</strong> (أ) معادلة مستقيم &nbsp;|&nbsp; (ب) مثلث قائم الزاوية (3 درجات)</li>
+                    </ul>
+
+                    <button onclick="openExam('geometry')" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-cyan-600 to-teal-600 hover:from-cyan-700 hover:to-teal-700 text-white font-extrabold shadow-lg shadow-cyan-500/25 transition-all active:scale-[0.99]">
+                        ابدأ امتحان الهندسة وحساب المثلثات ←
+                    </button>
+                </div>
+            </div>
+
+            <!-- نموذج دقة الصيغ الرياضية -->
+            <div class="mt-8 glass rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-bold text-sm text-slate-900 dark:text-white">عرض رياضي مطابق للكتب الرسمية (LTR)</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">شرطة كسر أفقية ممتدة وجذور تربيعية ذات شرطة علوية تغطي كامل ما بداخلها.</p>
+                </div>
+                <div class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                    <span class="math">
+                        σ = <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body"><span class="frac"><span class="num">∑(x - x̄)<sup>2</sup></span><span class="den">n</span></span></span></span>
+                        &nbsp;,&nbsp;
+                        d = <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">(x<sub>2</sub> - x<sub>1</sub>)<sup>2</sup> + (y<sub>2</sub> - y<sub>1</sub>)<sup>2</sup></span></span>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================
+             2. شاشة الامتحان التفاعلي (Exam Screen)
+        ================================================== -->
+        <section id="examScreen" class="hidden animate-fade-in">
+            <!-- شريط المعلومات: العنوان، الدرجة، المؤقت الزمني المستقل -->
+            <div class="glass rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 id="examTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">امتحان الجبر والإحصاء</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">إجمالي الدرجات: <strong>15 درجة</strong> (5 أسئلة)</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- الدرجة الحالية -->
+                    <div class="px-4 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300">
+                        الدرجة الحالية: <span id="liveScore" dir="ltr" class="font-extrabold">0</span> / 15
+                    </div>
+                    <!-- المؤقت الزمني (ساعتان) -->
+                    <div class="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200/70 dark:border-rose-800/70 text-xs sm:text-sm font-mono font-extrabold text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
+                        <span>⏱</span>
+                        <span id="timerDisplay" dir="ltr">02:00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التقدم وأزرار التنقل بين الأسئلة الخمسة -->
+            <div class="glass rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 mb-6">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-400 mb-2">
+                    <span id="progressLabel">التقدم في الأسئلة (تم تقييم 0 من 14 فقرة)</span>
+                    <span id="progressPercent" dir="ltr">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
+                    <div id="progressBar" class="h-full bg-gradient-to-l from-indigo-600 to-cyan-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+                <!-- أزرار الأسئلة الخمسة -->
+                <div id="questionTabs" class="grid grid-cols-5 gap-2"></div>
+            </div>
+
+            <!-- محتوى السؤال الحالي -->
+            <div id="questionContainer" class="space-y-6"></div>
+
+            <!-- أزرار التنقل بين الأسئلة وإنهاء الامتحان -->
+            <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <button id="prevQBtn" onclick="prevQuestion()" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                        → السؤال السابق
+                    </button>
+                    <button id="nextQBtn" onclick="nextQuestion()" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-bold text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                        السؤال التالي ←
+                    </button>
+                </div>
+
+                <button onclick="showFinalResult()" class="px-6 py-3 rounded-2xl bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition-all">
+                    عرض التقرير والنتيجة النهائية (15 درجة)
+                </button>
+            </div>
+        </section>
+
+        <!-- =================================================
+             3. شاشة النتيجة النهائية (Result Screen)
+        ================================================== -->
+        <section id="resultScreen" class="hidden animate-fade-in">
+            <div class="glass rounded-3xl p-6 sm:p-10 border border-slate-200/80 dark:border-slate-800 shadow-xl text-center mb-8">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center text-4xl shadow-lg shadow-emerald-500/30 mb-5">
+                    🏆
+                </div>
+                <h2 id="resultTitle" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-2">
+                    تقرير نتيجة الامتحان
+                </h2>
+                <p id="resultSubtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-8"></p>
+
+                <div class="inline-flex flex-col items-center px-10 py-6 rounded-3xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mb-8">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">الدرجة النهائية المستحقة</span>
+                    <div class="text-4xl sm:text-5xl font-black text-indigo-600 dark:text-indigo-400" dir="ltr">
+                        <span id="finalScoreVal">0</span> / 15
+                    </div>
+                    <span id="finalPercent" class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-1" dir="ltr">0%</span>
+                </div>
+
+                <!-- تفصيل الدرجات حسب السؤال -->
+                <div id="scoreBreakdown" class="grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-3xl mx-auto mb-8"></div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="resetCurrentExam()" class="px-6 py-3 rounded-2xl bg-gradient-to-l from-indigo-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 text-white font-bold shadow-lg shadow-indigo-500/25">
+                        ↺ إعادة هذا الامتحان
+                    </button>
+                    <button onclick="returnToExam()" class="px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-bold">
+                        مراجعة الأسئلة والحلول
+                    </button>
+                    <button onclick="goHome()" class="px-6 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold">
+                        العودة للرئيسية
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 dark:text-slate-500">
+        منصة امتحانات الرياضيات التفاعلية للصف الثالث الإعدادي • وفقاً للمواصفات الرسمية للورقة الامتحانية (مصر 2026)
+    </footer>
+
+    <!-- =================================================
+         البيانات والمنطق البرمجي الكامل (JavaScript)
+    ================================================== -->
+    <script>
+        /* دوال بناء الصيغ الرياضية بدقة (LTR + Latin + Extended Fraction & Sqrt) */
+        const m = (s) => `<span class="math">${s}</span>`;
+        const mb = (s) => `<div class="math-block bg-slate-100 dark:bg-slate-900/90 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80">${s}</div>`;
+        const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+        const sq = (b) => `<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">${b}</span></span>`;
+
+        /* بنك الامتحانين وفقاً للمواصفات الرسمية (5 أسئلة، 15 درجة لكل امتحان) */
+        const EXAMS = {
+            algebra: {
+                title: 'امتحان الجبر والإحصاء',
+                duration: 2 * 60 * 60, // ساعتان
+                questions: [
+                    {
+                        num: 1,
+                        title: 'السؤال الأول: اختر الإجابة الصحيحة من بين الإجابات المعطاة (3 درجات - نصف درجة لكل فقرة)',
+                        type: 'mcq-group',
+                        marks: 3,
+                        items: [
+                            {
+                                id: 'alg-1-1',
+                                label: '(1)',
+                                topic: 'حاصل الضرب الديكارتي',
+                                marks: 0.5,
+                                text: `إذا كان ${m('n(X) = 3')} ، وكان ${m('n(X × Y) = 12')} ، فإن قيمة ${m('n(Y<sup>2</sup>)')} تساوي:`,
+                                options: [
+                                    { value: '4', html: m('4') },
+                                    { value: '9', html: m('9') },
+                                    { value: '16', html: m('16') },
+                                    { value: '36', html: m('36') }
+                                ],
+                                correct: '16',
+                                correctHtml: m('16'),
+                                solution: `بما أن ${m('n(X × Y) = n(X) · n(Y)')} إذن ${m('12 = 3 · n(Y)')} ومنها ${m('n(Y) = ' + frac('12', '3') + ' = 4')}.<br>إذن ${m('n(Y<sup>2</sup>) = 4<sup>2</sup> = 16')}.`
+                            },
+                            {
+                                id: 'alg-1-2',
+                                label: '(2)',
+                                topic: 'الدالة التربيعية',
+                                marks: 0.5,
+                                text: `إحداثيا رأس المنحنى للدالة ${m('f(x) = x<sup>2</sup> - 4')} هما:`,
+                                options: [
+                                    { value: '(0, 4)', html: m('(0, 4)') },
+                                    { value: '(0, -4)', html: m('(0, -4)') },
+                                    { value: '(2, 0)', html: m('(2, 0)') },
+                                    { value: '(-4, 0)', html: m('(-4, 0)') }
+                                ],
+                                correct: '(0, -4)',
+                                correctHtml: m('(0, -4)'),
+                                solution: `في الدالة ${m('f(x) = ax<sup>2</sup> + bx + c')} لدينا ${m('a = 1, b = 0, c = -4')}.<br>إذن ${m('x = ' + frac('-b', '2a') + ' = 0')} و ${m('f(0) = -4')}.<br>رأس المنحنى هو ${m('(0, -4)')}.`
+                            },
+                            {
+                                id: 'alg-1-3',
+                                label: '(3)',
+                                topic: 'التناسب المتسلسل',
+                                marks: 0.5,
+                                text: `الوسط المتناسب الموجب بين العددين ${m('4')} و ${m('9')} هو:`,
+                                options: [
+                                    { value: '5', html: m('5') },
+                                    { value: '6', html: m('6') },
+                                    { value: '6.5', html: m('6.5') },
+                                    { value: '36', html: m('36') }
+                                ],
+                                correct: '6',
+                                correctHtml: m('6'),
+                                solution: `الوسط المتناسب الموجب = ${m(sq('4 × 9') + ' = ' + sq('36') + ' = 6')}.`
+                            },
+                            {
+                                id: 'alg-1-4',
+                                label: '(4)',
+                                topic: 'التغير الطردي',
+                                marks: 0.5,
+                                text: `إذا كانت ${m('y ∝ x')} وكانت ${m('y = 6')} عندما ${m('x = 2')} ، فإن قيمة ${m('y')} عندما ${m('x = 5')} تساوي:`,
+                                options: [
+                                    { value: '10', html: m('10') },
+                                    { value: '12', html: m('12') },
+                                    { value: '15', html: m('15') },
+                                    { value: '18', html: m('18') }
+                                ],
+                                correct: '15',
+                                correctHtml: m('15'),
+                                solution: `ثابت التغير ${m('m = ' + frac('y', 'x') + ' = ' + frac('6', '2') + ' = 3')}.<br>العلاقة ${m('y = 3x')}، إذن عند ${m('x = 5')} تكون ${m('y = 3 × 5 = 15')}.`
+                            },
+                            {
+                                id: 'alg-1-5',
+                                label: '(5)',
+                                topic: 'الإحصاء (الوسط الحسابي)',
+                                marks: 0.5,
+                                text: `الوسط الحسابي لمجموعة القيم ${m('{8, 9, 7, 6, 5}')} يساوي:`,
+                                options: [
+                                    { value: '5', html: m('5') },
+                                    { value: '6', html: m('6') },
+                                    { value: '7', html: m('7') },
+                                    { value: '8', html: m('8') }
+                                ],
+                                correct: '7',
+                                correctHtml: m('7'),
+                                solution: `${m('x̄ = ' + frac('8 + 9 + 7 + 6 + 5', '5') + ' = ' + frac('35', '5') + ' = 7')}.`
+                            },
+                            {
+                                id: 'alg-1-6',
+                                label: '(6)',
+                                topic: 'النسبة والتناسب',
+                                marks: 0.5,
+                                text: `إذا كان ${m(frac('a', 'b') + ' = ' + frac('3', '5'))} ، فإن قيمة المقدار ${m(frac('5a - 3b', 'a + b'))} تساوي:`,
+                                options: [
+                                    { value: '0', html: m('0') },
+                                    { value: '1', html: m('1') },
+                                    { value: '1/2', html: m(frac('1', '2')) },
+                                    { value: '2', html: m('2') }
+                                ],
+                                correct: '0',
+                                correctHtml: m('0'),
+                                solution: `نضع ${m('a = 3m, b = 5m')}:<br>${m(frac('5(3m) - 3(5m)', '3m + 5m') + ' = ' + frac('15m - 15m', '8m') + ' = ' + frac('0', '8m') + ' = 0')}.`
+                            }
+                        ]
+                    },
+                    {
+                        num: 2,
+                        title: 'السؤال الثاني: أسئلة مقالية (3 درجات - 1.5 درجة لكل فقرة)',
+                        type: 'essay-group',
+                        marks: 3,
+                        items: [
+                            {
+                                id: 'alg-2-a',
+                                label: '(أ)',
+                                topic: 'العلاقة والدالة',
+                                marks: 1.5,
+                                text: `إذا كانت ${m('X = {1, 2, 3}')} و ${m('Y = {1, 2, 4, 6, 8}')} ، وكانت ${m('R')} علاقة من ${m('X')} إلى ${m('Y')} حيث ${m('a R b')} تعني أن «${m('2a = b')}» لكل ${m('a ∈ X , b ∈ Y')}.<br>اكتب بيان ${m('R')}، ثم بيّن هل ${m('R')} دالة أم لا مع ذكر السبب، وإذا كانت دالة اكتب مداها.`,
+                                solution: `<strong>1) بيان العلاقة (0.5 درجة):</strong><br>${mb('R = {(1, 2), (2, 4), (3, 6)}')}<br><strong>2) هل هي دالة؟ (0.5 درجة):</strong><br>نعم، ${m('R')} دالة؛ لأن كل عنصر من عناصر المجموعة ${m('X')} ظهر كمسقط أول مرة واحدة فقط في بيان ${m('R')}.<br><strong>3) المدى (0.5 درجة):</strong><br>${mb('Range = {2, 4, 6}')}`
+                            },
+                            {
+                                id: 'alg-2-b',
+                                label: '(ب)',
+                                topic: 'النسبة والتناسب',
+                                marks: 1.5,
+                                text: `إذا كان ${m(frac('a', '2') + ' = ' + frac('b', '3') + ' = ' + frac('c', '4'))} ، فأثبت أن:<br>${mb(frac('2b - c', '3a - 2b + c') + ' = ' + frac('1', '2'))}`,
+                                solution: `<strong>1) الفرض (0.5 درجة):</strong><br>نفرض أن ${m(frac('a', '2') + ' = ' + frac('b', '3') + ' = ' + frac('c', '4') + ' = m')} ، ومنها:<br>${mb('a = 2m ,&nbsp; b = 3m ,&nbsp; c = 4m')}<br><strong>2) التعويض في الطرف الأيمن (0.75 درجة):</strong><br>${mb('LHS = ' + frac('2(3m) - 4m', '3(2m) - 2(3m) + 4m') + ' = ' + frac('6m - 4m', '6m - 6m + 4m') + ' = ' + frac('2m', '4m'))}<br><strong>3) الاختصار (0.25 درجة):</strong><br>${mb('LHS = ' + frac('1', '2') + ' = RHS')}`
+                            }
+                        ]
+                    },
+                    {
+                        num: 3,
+                        title: 'السؤال الثالث: أسئلة مقالية (3 درجات - 1.5 درجة لكل فقرة)',
+                        type: 'essay-group',
+                        marks: 3,
+                        items: [
+                            {
+                                id: 'alg-3-a',
+                                label: '(أ)',
+                                topic: 'التمثيل البياني للدالة التربيعية',
+                                marks: 1.5,
+                                text: `ارسم منحنى الدالة التربيعية ${m('f(x) = 4 - x<sup>2</sup>')} متخذاً ${m('x ∈ [-3, 3]')}، ومن الرسم أوجد: إحداثيي رأس المنحنى، القيمة العظمى للدالة، ومعادلة محور التماثل.`,
+                                solution: `<strong>1) جدول القيم (0.5 درجة):</strong>
+                                <table class="math-table">
+                                    <tr><th>x</th><td>-3</td><td>-2</td><td>-1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+                                    <tr><th>f(x)</th><td>-5</td><td>0</td><td>3</td><td>4</td><td>3</td><td>0</td><td>-5</td></tr>
+                                </table>
+                                <strong>2) الاستنتاج من المنحنى (درجة واحدة):</strong><br>
+                                • إحداثيا رأس المنحنى: ${m('(0, 4)')}<br>
+                                • القيمة العظمى للدالة: ${m('y = 4')} (لأن معامل ${m('x<sup>2</sup>')} سالب)<br>
+                                • معادلة محور التماثل: ${m('x = 0')}`
+                            },
+                            {
+                                id: 'alg-3-b',
+                                label: '(ب)',
+                                topic: 'التناسب المتسلسل',
+                                marks: 1.5,
+                                text: `إذا كانت ${m('a, b, c, d')} كميات في تناسب متسلسل، فأثبت أن:<br>${mb(frac('a + b', 'b + c') + ' = ' + frac('b + c', 'c + d'))}`,
+                                solution: `<strong>1) الفرض (0.5 درجة):</strong><br>بما أن الكميات في تناسب متسلسل:<br>${mb(frac('a', 'b') + ' = ' + frac('b', 'c') + ' = ' + frac('c', 'd') + ' = m')}<br>إذن ${m('c = dm , b = dm<sup>2</sup> , a = dm<sup>3</sup>')}.<br><strong>2) الطرف الأيمن (0.5 درجة):</strong><br>${mb('RHS = ' + frac('dm<sup>3</sup> + dm<sup>2</sup>', 'dm<sup>2</sup> + dm') + ' = ' + frac('dm<sup>2</sup>(m + 1)', 'dm(m + 1)') + ' = m')}<br><strong>3) الطرف الأيسر (0.5 درجة):</strong><br>${mb('LHS = ' + frac('dm<sup>2</sup> + dm', 'dm + d') + ' = ' + frac('dm(m + 1)', 'd(m + 1)') + ' = m')}<br>إذن الطرفان متساويان.`
+                            }
+                        ]
+                    },
+                    {
+                        num: 4,
+                        title: 'السؤال الرابع: أسئلة مقالية (3 درجات - 1.5 درجة لكل فقرة)',
+                        type: 'essay-group',
+                        marks: 3,
+                        items: [
+                            {
+                                id: 'alg-4-a',
+                                label: '(أ)',
+                                topic: 'التغير العكسي',
+                                marks: 1.5,
+                                text: `إذا كانت ${m('y ∝ ' + frac('1', 'x'))} ، وكانت ${m('y = 3')} عندما ${m('x = 2')} ، فأوجد:<br>1) العلاقة بين ${m('x')} و ${m('y')}.<br>2) قيمة ${m('y')} عندما ${m('x = 1.5')}.`,
+                                solution: `<strong>1) إيجاد العلاقة (0.75 درجة):</strong><br>بما أن ${m('y ∝ ' + frac('1', 'x'))} إذن ${m('y = ' + frac('m', 'x'))} أي ${m('m = x · y')}.<br>بالتعويض: ${m('m = 2 × 3 = 6')}. إذن العلاقة هي: ${m('y = ' + frac('6', 'x'))}.<br><strong>2) إيجاد القيمة (0.75 درجة):</strong><br>عندما ${m('x = 1.5')}: ${mb('y = ' + frac('6', '1.5') + ' = 4')}`
+                            },
+                            {
+                                id: 'alg-4-b',
+                                label: '(ب)',
+                                topic: 'العمليات على حاصل الضرب الديكارتي',
+                                marks: 1.5,
+                                text: `إذا كانت ${m('X = {1, 2}')} ، ${m('Y = {2, 3, 4}')} ، ${m('Z = {4, 5}')} ، فأوجد:<br>1) ${m('X × (Y ∩ Z)')}<br>2) ${m('(X - Y) × Z')}`,
+                                solution: `<strong>1) المطلوب الأول (0.75 درجة):</strong><br>${m('Y ∩ Z = {4}')}<br>${mb('X × (Y ∩ Z) = {1, 2} × {4} = {(1, 4), (2, 4)}')}<br><strong>2) المطلوب الثاني (0.75 درجة):</strong><br>${m('X - Y = {1}')}<br>${mb('(X - Y) × Z = {1} × {4, 5} = {(1, 4), (1, 5)}')}`
+                            }
+                        ]
+                    },
+                    {
+                        num: 5,
+                        title: 'السؤال الخامس: أسئلة مقالية (3 درجات - 1.5 درجة لكل فقرة)',
+                        type: 'essay-group',
+                        marks: 3,
+                        items: [
+                            {
+                                id: 'alg-5-a',
+                                label: '(أ)',
+                                topic: 'الإحصاء (الوسط الحسابي والانحراف المعياري)',
+                                marks: 1.5,
+                                text: `احسب الوسط الحسابي والانحراف المعياري لمجموعة القيم الآتية: ${m('{8, 9, 7, 6, 5}')}.`,
+                                solution: `<strong>1) الوسط الحسابي (0.5 درجة):</strong><br>${mb('x̄ = ' + frac('8 + 9 + 7 + 6 + 5', '5') + ' = ' + frac('35', '5') + ' = 7')}<br><strong>2) الجدول (0.5 درجة):</strong>
+                                <table class="math-table">
+                                    <tr><th>x</th><th>x - x̄</th><th>(x - x̄)<sup>2</sup></th></tr>
+                                    <tr><td>8</td><td>1</td><td>1</td></tr>
+                                    <tr><td>9</td><td>2</td><td>4</td></tr>
+                                    <tr><td>7</td><td>0</td><td>0</td></tr>
+                                    <tr><td>6</td><td>-1</td><td>1</td></tr>
+                                    <tr><td>5</td><td>-2</td><td>4</td></tr>
+                                    <tr><th colspan="2">Sum (∑)</th><th>10</th></tr>
+                                </table>
+                                <strong>3) الانحراف المعياري (0.5 درجة):</strong><br>${mb('σ = ' + sq(frac('∑(x - x̄)<sup>2</sup>', 'n')) + ' = ' + sq(frac('10', '5')) + ' = ' + sq('2') + ' ≈ 1.41')}`
+                            },
+                            {
+                                id: 'alg-5-b',
+                                label: '(ب)',
+                                topic: 'دوال كثيرات الحدود',
+                                marks: 1.5,
+                                text: `إذا كانت الدالة ${m('f(x) = ax + 3')} ، وكان المستقيم الممثل لها يمر بالنقطة ${m('(2, 7)')} ، فأوجد قيمة الثابت ${m('a')}، ثم أوجد قيمة ${m('f(-1)')}.`,
+                                solution: `<strong>1) إيجاد قيمة a (0.75 درجة):</strong><br>بما أن النقطة ${m('(2, 7)')} تقع على المستقيم، إذن ${m('f(2) = 7')}:<br>${mb('2a + 3 = 7 ⇒ 2a = 4 ⇒ a = 2')}<br><strong>2) إيجاد قيمة f(-1) (0.75 درجة):</strong><br>قاعدة الدالة هي ${m('f(x) = 2x + 3')}:<br>${mb('f(-1) = 2(-1) + 3 = -2 + 3 = 1')}`
+                            }
+                        ]
+                    }
+                ]
+            },
+
+            geometry: {
+                title: 'امتحان الهندسة وحساب المثلثات',
+                duration: 2 * 60 * 60, // ساعتان
+                questions: [
+                    {
+                        num: 1,
+                        title: 'السؤال الأول: اختر الإجابة الصحيحة من بين الإجابات المعطاة (3 درجات - نصف درجة لكل فقرة)',
+                        type: 'mcq-group',
+                        marks: 3,
+                        items: [
+                            {
+                                id: 'geo-1-1',
+                                label: '(1)',
+                                topic: 'النسب المثلثية للزوايا الخاصة',
+                                marks: 0.5,
+                                text: `قيمة المقدار ${m('sin 30° + cos 60° - tan 45°')} تساوي:`,
+                                options: [
+                                    { value: '0', html: m('0') },
+                                    { value: '1/2', html: m(frac('1', '2')) },
+                                    { value: '1', html: m('1') },
+                                    { value: '2', html: m('2') }
+                                ],
+                                correct: '0',
+                                correctHtml: m('0'),
+                                solution: `${m(frac('1', '2') + ' + ' + frac('1', '2') + ' - 1 = 1 - 1 = 0')}.`
+                            },
+                            {
+                                id: 'geo-1-2',
+                                label: '(2)',
+                                topic: 'البعد بين نقطتين',
+                                marks: 0.5,
+                                text: `البعد بين النقطتين ${m('(3, 0)')} و ${m('(0, -4)')} يساوي ....... وحدة طول:`,
+                                options: [
+                                    { value: '3', html: m('3') },
+                                    { value: '4', html: m('4') },
+                                    { value: '5', html: m('5') },
+                                    { value: '7', html: m('7') }
+                                ],
+                                correct: '5',
+                                correctHtml: m('5'),
+                                solution: `${m('d = ' + sq('(0 - 3)<sup>2</sup> + (-4 - 0)<sup>2</sup>') + ' = ' + sq('9 + 16') + ' = ' + sq('25') + ' = 5')}.`
+                            },
+                            {
+                                id: 'geo-1-3',
+                                label: '(3)',
+                                topic: 'منتصف قطعة مستقيمة',
+                                marks: 0.5,
+                                text: `منتصف القطعة المستقيمة الواصلة بين ${m('A(5, -3)')} و ${m('B(1, 7)')} هو:`,
+                                options: [
+                                    { value: '(3, 2)', html: m('(3, 2)') },
+                                    { value: '(2, 3)', html: m('(2, 3)') },
+                                    { value: '(6, 4)', html: m('(6, 4)') },
+                                    { value: '(3, 5)', html: m('(3, 5)') }
+                                ],
+                                correct: '(3, 2)',
+                                correctHtml: m('(3, 2)'),
+                                solution: `${m('M = (' + frac('5 + 1', '2') + ', ' + frac('-3 + 7', '2') + ') = (3, 2)')}.`
+                            },
+                            {
+                                id: 'geo-1-4',
+                                label: '(4)',
+                                topic: 'ميل الخط المستقيم',
+                                marks: 0.5,
+                                text: `ميل المستقيم المار بالنقطتين ${m('(2, 3)')} و ${m('(5, 9)')} يساوي:`,
+                                options: [
+                                    { value: '1', html: m('1') },
+                                    { value: '2', html: m('2') },
+                                    { value: '3', html: m('3') },
+                                    { value: '1/2', html: m(frac('1', '2')) }
+                                ],
+                                correct: '2',
+                                correctHtml: m('2'),
+                                solution: `${m('m = ' + frac('9 - 3', '5 - 2') + ' = ' + frac('6', '3') + ' = 2')}.`
+                            },
+                            {
+                                id: 'geo-1-5',
+                                label: '(5)',
+                                topic: 'المستقيمات المتوازية والمتعامدة',
+                                marks: 0.5,
+                                text: `إذا كان المستقيم ${m('L<sub>1</sub>')} ميله ${m(frac('2', '3'))} والمستقيم ${m('L<sub>2</sub>')} عمودياً عليه، فإن ميل ${m('L<sub>2</sub>')} يساوي:`,
+                                options: [
+                                    { value: '2/3', html: m(frac('2', '3')) },
+                                    { value: '-2/3', html: m('-' + frac('2', '3')) },
+                                    { value: '3/2', html: m(frac('3', '2')) },
+                                    { value: '-3/2', html: m('-' + frac('3', '2')) }
+                                ],
+                                correct: '-3/2',
+                                correctHtml: m('-' + frac('3', '2')),
+                                solution: `لأن ${m('m<sub>1</sub> · m<sub>2</sub> = -1')}، إذن ${m('m<sub>2</sub> = -' + frac('3', '2'))}.`
+                            },
+                            {
+                                id: 'geo-1-6',
+                                label: '(6)',
+                                topic: 'معادلة الخط المستقيم',
+                                marks: 0.5,
+                                text: `طول الجزء المقطوع من محور الصادات للمستقيم ${m('y = 3x - 5')} يساوي ....... وحدات:`,
+                                options: [
+                                    { value: '3', html: m('3') },
+                                    { value: '-3', html: m('-3') },
+                                    { value: '5', html: m('5') },
+                                    { value: '8', html: m('8') }
+                                ],
+                                correct: '5',
+                                correctHtml: m('5'),
+                                solution: `طول الجزء المقطوع = ${m('|c| = |-5| = 5')} وحدات (في الاتجاه السالب).`
+                            }
+                        ]
+                    },
+                    {
+                        num: 2,
+                        title: 'السؤال الثاني: أسئلة مقالية (3 درجات - 1.5 درجة لكل فقرة)',
+                        type: 'essay-group',
+                        marks: 3,
+                        items: [
+                            {
+                                id: 'geo-2-a',
+                                label: '(أ)',
+                                topic: 'إثبات متطابقة مثلثية (بدون آلة حاسبة)',
+                                marks: 1.5,
+                                text: `بدون استخدام الآلة الحاسبة، أثبت أن:<br>${mb('sin 60° = 2 sin 30° cos 30°')}`,
+                                solution: `<strong>1) الطرف الأيمن (0.5 درجة):</strong><br>${mb('RHS = sin 60° = ' + frac(sq('3'), '2'))}<br><strong>2) الطرف الأيسر (0.75 درجة):</strong><br>${mb('LHS = 2 × ' + frac('1', '2') + ' × ' + frac(sq('3'), '2') + ' = ' + frac(sq('3'), '2'))}<br><strong>3) الاستنتاج (0.25 درجة):</strong> بما أن الطرفين متساويان، فإن المتطابقة صحيحة.`
+                            },
+                            {
+                                id: 'geo-2-b',
+                                label: '(ب)',
+                                topic: 'إيجاد قيمة الزاوية في معادلة مثلثية',
+                                marks: 1.5,
+                                text: `أوجد قيمة ${m('x')} (حيث ${m('x')} زاوية حادة) التي تحقق:<br>${mb('2 sin x = tan<sup>2</sup> 60° - 2 cos 60°')}`,
+                                solution: `<strong>1) تبسيط الطرف الأيسر (0.75 درجة):</strong><br>نعلم أن ${m('tan 60° = ' + sq('3'))} و ${m('cos 60° = ' + frac('1', '2'))}:<br>${mb('2 sin x = (' + sq('3') + ')<sup>2</sup> - 2(' + frac('1', '2') + ') = 3 - 1 = 2')}<br><strong>2) إيجاد x (0.75 درجة):</strong><br>${mb('sin x = ' + frac('2', '2') + ' = 1 ⇒ x = 90°')}`
+                            }
+                        ]
+                    },
+                    {
+                        num: 3,
+                        title: 'السؤال الثالث: أسئلة مقالية (3 درجات - 1.5 درجة لكل فقرة)',
+                        type: 'essay-group',
+                        marks: 3,
+                        items: [
+                            {
+                                id: 'geo-3-a',
+                                label: '(أ)',
+                                topic: 'البعد بين نقطتين (نوع المثلث ومساحته)',
+                                marks: 1.5,
+                                text: `أثبت أن المثلث ${m('ABC')} الذي رؤوسه ${m('A(0, 0)')} ، ${m('B(3, 0)')} ، ${m('C(0, 4)')} قائم الزاوية في ${m('A')}، ثم أوجد مساحته.`,
+                                solution: `<strong>1) إيجاد أطوال الأضلاع (0.75 درجة):</strong><br>${m('AB = ' + sq('(3 - 0)<sup>2</sup> + 0<sup>2</sup>') + ' = 3')}<br>${m('AC = ' + sq('0<sup>2</sup> + (4 - 0)<sup>2</sup>') + ' = 4')}<br>${m('BC = ' + sq('(0 - 3)<sup>2</sup> + (4 - 0)<sup>2</sup>') + ' = ' + sq('25') + ' = 5')}<br><strong>2) الإثبات والمساحة (0.75 درجة):</strong><br>بما أن ${m('AB<sup>2</sup> + AC<sup>2</sup> = 9 + 16 = 25 = BC<sup>2</sup>')}، فالمثلث قائم في ${m('A')}.<br>المساحة = ${m(frac('1', '2') + ' × 3 × 4 = 6')} وحدات مربعة.`
+                            },
+                            {
+                                id: 'geo-3-b',
+                                label: '(ب)',
+                                topic: 'منتصف قطعة مستقيمة (متوازي الأضلاع)',
+                                marks: 1.5,
+                                text: `إذا كانت ${m('A(3, 2)')} ، ${m('B(4, -3)')} ، ${m('C(-1, -2)')} ، ${m('D(x, y)')} رؤوس متوازي أضلاع ${m('ABCD')}، فأوجد إحداثيي الرأس ${m('D')}.`,
+                                solution: `<strong>1) الفكرة (0.5 درجة):</strong> القطران ${m('AC')} و ${m('BD')} ينصف كل منهما الآخر، إذن منتصف ${m('AC')} = منتصف ${m('BD')}.<br><strong>2) الحساب (درجة واحدة):</strong><br>${mb('(' + frac('3 + (-1)', '2') + ', ' + frac('2 + (-2)', '2') + ') = (' + frac('4 + x', '2') + ', ' + frac('-3 + y', '2') + ')')}<br>ومنه ${m('4 + x = 2 ⇒ x = -2')} ، و ${m('-3 + y = 0 ⇒ y = 3')}.<br>إذن ${m('D(-2, 3)')}.`
+                            }
+                        ]
+                    },
+                    {
+                        num: 4,
+                        title: 'السؤال الرابع: أسئلة مقالية (3 درجات - 1.5 درجة لكل فقرة)',
+                        type: 'essay-group',
+                        marks: 3,
+                        items: [
+                            {
+                                id: 'geo-4-a',
+                                label: '(أ)',
+                                topic: 'إثبات التوازي والتعامد باستخدام الميل',
+                                marks: 1.5,
+                                text: `أثبت أن المستقيم ${m('L<sub>1</sub>')} المار بالنقطتين ${m('(2, 3)')} و ${m('(4, 7)')} عمودي على المستقيم ${m('L<sub>2</sub>')} الذي معادلته ${m('x + 2y - 6 = 0')}.`,
+                                solution: `<strong>1) ميل المستقيم الأول (0.5 درجة):</strong><br>${mb('m<sub>1</sub> = ' + frac('7 - 3', '4 - 2') + ' = ' + frac('4', '2') + ' = 2')}<br><strong>2) ميل المستقيم الثاني (0.5 درجة):</strong><br>${mb('m<sub>2</sub> = -' + frac('1', '2'))}<br><strong>3) الاستنتاج (0.5 درجة):</strong><br>${mb('m<sub>1</sub> · m<sub>2</sub> = 2 × (-' + frac('1', '2') + ') = -1 ⇒ L<sub>1</sub> ⊥ L<sub>2</sub>')}`
+                            },
+                            {
+                                id: 'geo-4-b',
+                                label: '(ب)',
+                                topic: 'إيجاد قيمة مجهول (k) من التوازي',
+                                marks: 1.5,
+                                text: `أوجد قيمة ${m('k')} التي تجعل المستقيم المار بالنقطتين ${m('(3, k)')} و ${m('(5, 7)')} يوازي المستقيم الذي يصنع مع الاتجاه الموجب لمحور السينات زاوية قياسها ${m('45°')}.`,
+                                solution: `<strong>1) ميل المستقيم الثاني (0.5 درجة):</strong><br>${m('m<sub>2</sub> = tan 45° = 1')}.<br><strong>2) ميل المستقيم الأول وتطبيق شرط التوازي (درجة واحدة):</strong><br>${mb('m<sub>1</sub> = ' + frac('7 - k', '5 - 3') + ' = ' + frac('7 - k', '2') + ' = 1')}<br>ومنه ${m('7 - k = 2 ⇒ k = 5')}.`
+                            }
+                        ]
+                    },
+                    {
+                        num: 5,
+                        title: 'السؤال الخامس: أسئلة مقالية (3 درجات - 1.5 درجة لكل فقرة)',
+                        type: 'essay-group',
+                        marks: 3,
+                        items: [
+                            {
+                                id: 'geo-5-a',
+                                label: '(أ)',
+                                topic: 'معادلة الخط المستقيم',
+                                marks: 1.5,
+                                text: `أوجد معادلة الخط المستقيم المار بالنقطة ${m('(2, 3)')} ويوازي المستقيم الذي معادلته ${m('y = 4x - 1')}.`,
+                                solution: `<strong>1) إيجاد الميل (0.5 درجة):</strong><br>بما أن المستقيمين متوازيان، إذن ${m('m = 4')}.<br>المعادلة على الصورة ${m('y = 4x + c')}.<br><strong>2) إيجاد الجزء المقطوع c (0.75 درجة):</strong><br>بالتعويض بالنقطة ${m('(2, 3)')}: ${mb('3 = 4(2) + c ⇒ c = 3 - 8 = -5')}<br><strong>3) المعادلة النهائية (0.25 درجة):</strong> ${mb('y = 4x - 5')}`
+                            },
+                            {
+                                id: 'geo-5-b',
+                                label: '(ب)',
+                                topic: 'النسب المثلثية في مثلث قائم الزاوية',
+                                marks: 1.5,
+                                text: `${m('ABC')} مثلث قائم الزاوية في ${m('B')}، فيه ${m('AB = 6 cm')} و ${m('BC = 8 cm')}.<br>أوجد قيمة المقدار: ${mb('sin A cos C + cos A sin C')}`,
+                                solution: `<strong>1) إيجاد الوتر AC (0.5 درجة):</strong><br>${mb('AC = ' + sq('6<sup>2</sup> + 8<sup>2</sup>') + ' = ' + sq('36 + 64') + ' = ' + sq('100') + ' = 10 cm')}<br><strong>2) النسب المثلثية (0.5 درجة):</strong><br>${m('sin A = cos C = ' + frac('8', '10'))} &nbsp;,&nbsp; ${m('cos A = sin C = ' + frac('6', '10'))}<br><strong>3) التعويض (0.5 درجة):</strong><br>${mb(frac('8', '10') + ' × ' + frac('8', '10') + ' + ' + frac('6', '10') + ' × ' + frac('6', '10') + ' = ' + frac('64 + 36', '100') + ' = ' + frac('100', '100') + ' = 1')}`
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        /* الحالة المستقلة لكل امتحان */
+        let currentExamKey = null;
+        let timerInterval = null;
+
+        const state = {
+            algebra: createInitialState('algebra'),
+            geometry: createInitialState('geometry')
+        };
+
+        function createInitialState(key) {
+            return {
+                currentQIndex: 0,
+                timeLeft: EXAMS[key].duration,
+                mcqAnswers: {},   // { itemId: selectedVal }
+                mcqChecked: {},   // { itemId: 'correct' | 'wrong' | 'skipped' }
+                essayText: {},    // { itemId: text }
+                essayShown: {},   // { itemId: boolean }
+                essaySelfEval: {} // { itemId: 'correct' | 'wrong' }
+            };
+        }
+
+        /* المظهر الليلي / النهاري */
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('math2026Theme') === 'dark' ||
+                (!localStorage.getItem('math2026Theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        });
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('math2026Theme', isDark ? 'dark' : 'light');
+        }
+
+        /* التنقل بين الشاشات */
+        function setActiveNav(key) {
+            const map = { home: 'navHome', algebra: 'navAlgebra', geometry: 'navGeometry' };
+            Object.entries(map).forEach(([k, id]) => {
+                const el = document.getElementById(id);
+                if (k === key) {
+                    el.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm';
+                } else {
+                    el.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200';
+                }
+            });
+        }
+
+        function showScreen(id) {
+            ['homeScreen', 'examScreen', 'resultScreen'].forEach(s => document.getElementById(s).classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            stopTimer();
+            setActiveNav('home');
+            showScreen('homeScreen');
+        }
+
+        function openExam(key) {
+            currentExamKey = key;
+            setActiveNav(key);
+            showScreen('examScreen');
+            renderExamUI();
+            startTimer();
+        }
+
+        function returnToExam() {
+            showScreen('examScreen');
+            renderExamUI();
+            startTimer();
+        }
+
+        function resetCurrentExam() {
+            state[currentExamKey] = createInitialState(currentExamKey);
+            openExam(currentExamKey);
+        }
+
+        /* المؤقت الزمني المستقل */
+        function startTimer() {
+            stopTimer();
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                if (!currentExamKey) return;
+                const st = state[currentExamKey];
+                if (st.timeLeft > 0) {
+                    st.timeLeft--;
+                    updateTimerDisplay();
+                } else {
+                    stopTimer();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const sec = state[currentExamKey].timeLeft;
+            const hh = String(Math.floor(sec / 3600)).padStart(2, '0');
+            const mm = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+            const ss = String(sec % 60).padStart(2, '0');
+            document.getElementById('timerDisplay').textContent = `${hh}:${mm}:${ss}`;
+        }
+
+        /* حساب الدرجة والتقدم */
+        function calculateScores(key) {
+            const exam = EXAMS[key];
+            const st = state[key];
+            let totalScore = 0;
+            let evaluatedItems = 0;
+            let totalItems = 0;
+            const perQuestion = [];
+
+            exam.questions.forEach(q => {
+                let qScore = 0;
+                q.items.forEach(item => {
+                    totalItems++;
+                    if (q.type === 'mcq-group') {
+                        if (st.mcqChecked[item.id]) evaluatedItems++;
+                        if (st.mcqChecked[item.id] === 'correct') qScore += item.marks;
+                    } else {
+                        if (st.essaySelfEval[item.id]) evaluatedItems++;
+                        if (st.essaySelfEval[item.id] === 'correct') qScore += item.marks;
+                    }
+                });
+                totalScore += qScore;
+                perQuestion.push({ num: q.num, score: qScore, max: q.marks });
+            });
+
+            return { totalScore, evaluatedItems, totalItems, perQuestion };
+        }
+
+        /* رسم واجهة الامتحان */
+        function renderExamUI() {
+            const exam = EXAMS[currentExamKey];
+            const st = state[currentExamKey];
+            const q = exam.questions[st.currentQIndex];
+
+            document.getElementById('examTitle').textContent = exam.title;
+
+            const scores = calculateScores(currentExamKey);
+            document.getElementById('liveScore').textContent = scores.totalScore;
+            const pct = Math.round((scores.evaluatedItems / scores.totalItems) * 100);
+            document.getElementById('progressLabel').textContent = `التقدم في التقييم (${scores.evaluatedItems} من ${scores.totalItems} فقرة)`;
+            document.getElementById('progressPercent').textContent = `${pct}%`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            // أزرار الأسئلة الخمسة
+            const tabs = document.getElementById('questionTabs');
+            tabs.innerHTML = exam.questions.map((item, idx) => {
+                const active = idx === st.currentQIndex;
+                const qInfo = scores.perQuestion[idx];
+                const cls = active
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 border-indigo-600'
+                    : 'bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+                return `
+                    <button onclick="goToQuestion(${idx})" class="py-2 px-2 rounded-xl border text-xs font-bold transition-all flex flex-col items-center ${cls}">
+                        <span>س${item.num}</span>
+                        <span class="text-[10px] opacity-85" dir="ltr">${qInfo.score}/${qInfo.max}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // عرض السؤال الحالي
+            const container = document.getElementById('questionContainer');
+            let html = `
+                <div class="glass rounded-2xl px-5 py-4 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-extrabold text-sm sm:text-base text-indigo-700 dark:text-indigo-400">${q.title}</h3>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">${q.marks} درجات</span>
+                </div>
+            `;
+
+            if (q.type === 'mcq-group') {
+                q.items.forEach(item => {
+                    const selected = st.mcqAnswers[item.id] ?? '';
+                    const chk = st.mcqChecked[item.id];
+                    html += `
+                        <div class="glass rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">فقرة ${item.label} • ${item.topic}</span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${item.marks} درجة</span>
+                            </div>
+                            <div class="text-base font-bold text-slate-900 dark:text-white leading-loose mb-4">${item.text}</div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                                ${item.options.map(opt => {
+                                    const isSel = selected === opt.value;
+                                    let optCls = 'border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/60 hover:border-indigo-400';
+                                    if (isSel && !chk) optCls = 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 ring-2 ring-indigo-500/25';
+                                    else if (chk) {
+                                        if (opt.value === item.correct) optCls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 ring-2 ring-emerald-500/25';
+                                        else if (isSel && opt.value !== item.correct) optCls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/60 ring-2 ring-rose-500/25';
+                                    }
+                                    return `<button type="button" onclick="selectMcq('${item.id}', '${opt.value}')" class="p-3 rounded-2xl border-2 font-bold text-slate-900 dark:text-white flex items-center justify-center min-h-[56px] transition-all ${optCls}">${opt.html}</button>`;
+                                }).join('')}
+                            </div>
+
+                            <button onclick="checkMcq('${item.id}')" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-500/20 transition-all">
+                                ✓ التحقق من الإجابة
+                            </button>
+
+                            ${renderMcqFeedback(item, chk)}
+                        </div>
+                    `;
+                });
+            } else {
+                q.items.forEach(item => {
+                    const txt = st.essayText[item.id] ?? '';
+                    const shown = !!st.essayShown[item.id];
+                    const selfEval = st.essaySelfEval[item.id];
+
+                    html += `
+                        <div class="glass rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-bold text-cyan-700 dark:text-cyan-400">الجزئية ${item.label} • ${item.topic}</span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300">${item.marks} درجة</span>
+                            </div>
+                            <div class="text-base font-bold text-slate-900 dark:text-white leading-loose mb-4">${item.text}</div>
+
+                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">اكتب خطوات الحل أو الإجابة النهائية هنا (اختياري قبل التحقق):</label>
+                            <textarea oninput="saveEssayText('${item.id}', this.value)" rows="3" placeholder="اكتب خطوات حلك هنا..." class="w-full p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm leading-relaxed focus:outline-none focus:border-indigo-500 mb-4 transition-colors">${txt}</textarea>
+
+                            <button onclick="showEssaySolution('${item.id}')" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-500/20 transition-all">
+                                ✓ التحقق من الإجابة وعرض خطوات الحل النموذجية
+                            </button>
+
+                            ${shown ? `
+                                <div class="mt-4 p-5 rounded-2xl bg-slate-100/90 dark:bg-slate-900/80 border border-indigo-200 dark:border-indigo-800/70 animate-fade-in">
+                                    ${txt.trim() === '' ? `<div class="text-xs font-bold text-amber-600 dark:text-amber-400 mb-2">⚠ لم تقم بكتابة خطوات حل، إليك خطوات الحل النموذجية للاستفادة:</div>` : ''}
+                                    <div class="text-sm font-extrabold text-indigo-700 dark:text-indigo-400 mb-2">خطوات الحل النموذجية وتوزيع الدرجة (${item.marks} درجة):</div>
+                                    <div class="text-sm text-slate-800 dark:text-slate-200 leading-loose mb-4">${item.solution}</div>
+
+                                    <!-- التقييم الذاتي للطالب -->
+                                    <div class="pt-3 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                                        <span class="text-xs font-bold text-slate-600 dark:text-slate-400">قيّم إجابتك ذاتياً لحساب الدرجة:</span>
+                                        <div class="flex items-center gap-2">
+                                            <button onclick="rateEssay('${item.id}', 'correct')" class="px-4 py-2 rounded-xl text-xs font-bold border-2 transition-all ${selfEval === 'correct' ? 'bg-emerald-600 text-white border-emerald-600' : 'border-emerald-500/50 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50'}">
+                                                ✓ أصبت (+${item.marks})
+                                            </button>
+                                            <button onclick="rateEssay('${item.id}', 'wrong')" class="px-4 py-2 rounded-xl text-xs font-bold border-2 transition-all ${selfEval === 'wrong' ? 'bg-rose-600 text-white border-rose-600' : 'border-rose-500/50 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50'}">
+                                                ✗ أخطأت (0)
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            }
+
+            container.innerHTML = html;
+
+            document.getElementById('prevQBtn').disabled = st.currentQIndex === 0;
+            document.getElementById('nextQBtn').disabled = st.currentQIndex === exam.questions.length - 1;
+        }
+
+        function renderMcqFeedback(item, status) {
+            if (!status) return '';
+            if (status === 'correct') {
+                return `<div class="mt-4 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-loose animate-fade-in">
+                    <div class="font-extrabold text-emerald-700 dark:text-emerald-400 mb-1">✓ إجابة صحيحة! أحسنت.</div>
+                    <div class="text-slate-700 dark:text-slate-300">${item.solution}</div>
+                </div>`;
+            }
+            if (status === 'wrong') {
+                return `<div class="mt-4 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-sm leading-loose animate-fade-in">
+                    <div class="font-extrabold text-rose-700 dark:text-rose-400 mb-1">✗ إجابة غير صحيحة. الإجابة الصحيحة هي: ${item.correctHtml}</div>
+                    <div class="text-slate-700 dark:text-slate-300">${item.solution}</div>
+                </div>`;
+            }
+            return `<div class="mt-4 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-sm leading-loose animate-fade-in">
+                <div class="font-extrabold text-amber-700 dark:text-amber-400 mb-1">⚠ لم تقم باختيار أي إجابة! الإجابة الصحيحة هي: ${item.correctHtml}</div>
+                <div class="text-slate-700 dark:text-slate-300">${item.solution}</div>
+            </div>`;
+        }
+
+        /* تفاعلات الأسئلة */
+        function goToQuestion(idx) {
+            state[currentExamKey].currentQIndex = idx;
+            renderExamUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevQuestion() {
+            const st = state[currentExamKey];
+            if (st.currentQIndex > 0) goToQuestion(st.currentQIndex - 1);
+        }
+
+        function nextQuestion() {
+            const st = state[currentExamKey];
+            if (st.currentQIndex < EXAMS[currentExamKey].questions.length - 1) goToQuestion(st.currentQIndex + 1);
+        }
+
+        function selectMcq(itemId, val) {
+            state[currentExamKey].mcqAnswers[itemId] = val;
+            renderExamUI();
+        }
+
+        function checkMcq(itemId) {
+            const exam = EXAMS[currentExamKey];
+            const st = state[currentExamKey];
+            const item = exam.questions[0].items.find(i => i.id === itemId);
+            const val = st.mcqAnswers[itemId];
+
+            if (!val) {
+                st.mcqChecked[itemId] = 'skipped';
+            } else if (val === item.correct) {
+                st.mcqChecked[itemId] = 'correct';
+            } else {
+                st.mcqChecked[itemId] = 'wrong';
+            }
+            renderExamUI();
+        }
+
+        function saveEssayText(itemId, val) {
+            state[currentExamKey].essayText[itemId] = val;
+        }
+
+        function showEssaySolution(itemId) {
+            state[currentExamKey].essayShown[itemId] = true;
+            renderExamUI();
+        }
+
+        function rateEssay(itemId, rating) {
+            state[currentExamKey].essaySelfEval[itemId] = rating;
+            renderExamUI();
+        }
+
+        /* عرض التقرير والنتيجة النهائية */
+        function showFinalResult() {
+            stopTimer();
+            const exam = EXAMS[currentExamKey];
+            const scores = calculateScores(currentExamKey);
+            const pct = Math.round((scores.totalScore / 15) * 100);
+
+            document.getElementById('resultTitle').textContent = `نتيجة ${exam.title}`;
+            document.getElementById('finalScoreVal').textContent = scores.totalScore;
+            document.getElementById('finalPercent').textContent = `${pct}%`;
+
+            const sub = document.getElementById('resultSubtitle');
+            if (pct >= 85) sub.textContent = 'أداء ممتاز جداً! أنت مستعد تماماً للحصول على الدرجة النهائية.';
+            else if (pct >= 65) sub.textContent = 'مستوى جيد جداً! راجع الفقرات المقالية لتعزيز خطوات الحل.';
+            else sub.textContent = 'بداية جيدة! يمكنك مراجعة الحلول النموذجية وإعادة المحاولة.';
+
+            document.getElementById('scoreBreakdown').innerHTML = scores.perQuestion.map(pq => `
+                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <div class="text-xs font-bold text-slate-500 dark:text-slate-400">السؤال ${pq.num}</div>
+                    <div class="text-lg font-black text-indigo-600 dark:text-indigo-400 mt-1" dir="ltr">${pq.score} / ${pq.max}</div>
+                </div>
+            `).join('');
+
+            showScreen('resultScreen');
+        }
+    </script>
+</body>
+</html>
+```
