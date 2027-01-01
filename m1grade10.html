@@ -1,1 +1,1520 @@
 
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية الملط للرياضيات - أ. محمد الملط | 2026 EdTech & AI</title>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {I've
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37',
+                            deepSpace: '#040711',
+                            cardBg: '#0b1121',
+                            accentSky: '#38bdf8'
+                        },
+                        academy: {
+                            card: '#0e1526',
+                            screen: '#050811',
+                            btn: '#192338',
+                            btnHover: '#24324f',
+                            sci: '#111a2e',
+                            sciHover: '#1b2845'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        roboto: ['Roboto', 'sans-serif'],
+                        fredoka: ['Fredoka', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #040711;
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            top: 0 !important;
+        }
+
+        /* إخفاء شريط ترجمة جوجل */
+        .goog-te-banner-frame, .skiptranslate {
+            display: none !important;
+        }
+
+        /* خلفية شبكية هندسية عميقة */
+        .bg-cosmic-math {
+            background-color: #040711;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* رموز والمعادلات العائمة */
+        .math-symbols-bg {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+            opacity: 0.16;
+            pointer-events: none;
+        }
+
+        .math-symbol {
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            animation: floatFormula 18s linear infinite;
+            user-select: none;
+            text-shadow: 0 0 12px currentColor;
+        }
+
+        @keyframes floatFormula {
+            0% { transform: translateY(105vh) rotate(-4deg) scale(0.95); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(-12vh) rotate(6deg) scale(1.05); opacity: 0; }
+        }
+        
+        
+        
+        
+        
+        
+
+        /* الأشرطة الإخبارية المتحركة */
+        @keyframes marqueeRtl {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        @keyframes marqueeLtr {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .animate-marquee-1 {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marqueeRtl 30s linear infinite;
+        }
+        .animate-marquee-2 {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marqueeRtl 36s linear infinite;
+        }
+        .marquee-container:hover .animate-marquee-1,
+        .marquee-container:hover .animate-marquee-2 {
+            animation-play-state: paused;
+        }
+
+        /* بطاقة الشعار التوليدي المتلألئ */
+        .hero-logo-card {
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+            max-width: 900px;
+            width: 94%;
+            margin: 28px auto;
+            background: rgba(11, 17, 33, 0.82);
+            border-radius: 32px;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(56, 189, 248, 0.45);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(56, 189, 248, 0.08);
+            transition: border-color 1s ease, box-shadow 1s ease;
+        }
+
+        .logo-orb {
+            width: 132px;
+            height: 132px;
+            margin: 0 auto 20px auto;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(4,7,17,0.8) 100%);
+            border: 3px solid currentColor;
+            transition: color 1s ease, box-shadow 1s ease;
+        }
+
+        .logo-orb .phi-pi {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 52px;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .logo-orb .ring-outer {
+            position: absolute;
+            width: 118%;
+            height: 118%;
+            border: 2px dashed currentColor;
+            border-radius: 50%;
+            animation: spinSlow 20s linear infinite;
+            opacity: 0.75;
+        }
+
+        .logo-orb .sacred-hex {
+            position: absolute;
+            width: 84%;
+            height: 84%;
+            border: 1.5px solid currentColor;
+            transform: rotate(45deg);
+            opacity: 0.45;
+            animation: spinReverse 26s linear infinite;
+        }
+
+        .logo-orb .sacred-hex-2 {
+            position: absolute;
+            width: 84%;
+            height: 84%;
+            border: 1.5px solid currentColor;
+            transform: rotate(15deg);
+            opacity: 0.35;
+            animation: spinSlow 32s linear infinite;
+        }
+
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+        .timer-pulse-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 20px auto 0 auto;
+            transition: background-color 1s ease, box-shadow 1s ease;
+        }
+
+        /* البطاقات الزجاجية المستقبلية */
+        .glass-panel {
+            background: rgba(11, 17, 33, 0.85);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF8DC 0%, #FACC15 45%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cyber-gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* تنسيق حقل الإحصاء النشط */
+        .active-input {
+            border-color: #f97316 !important;
+            background-color: #271710 !important;
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.25) !important;
+        }
+
+        .key-btn, .calc-btn {
+            transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .key-btn:active, .calc-btn:active {
+            transform: scale(0.94);
+        }
+
+        .math-ltr {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .calc-screen-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+        .calc-screen-scroll::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+
+        /* تنسيقات ساعة الأطفال التفاعلية */
+        .kids-clock-section {
+            font-family: 'Fredoka', 'Cairo', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .clock-wrapper {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            touch-action: none;
+        }
+        @media (min-width: 480px) {
+            .clock-wrapper { width: 290px; height: 290px; }
+        }
+        .clock-face {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #fffdf7;
+            border: 10px solid #0284c7;
+            box-shadow: inset 0 0 18px rgba(2, 132, 199, 0.14), 0 10px 25px rgba(2, 132, 199, 0.35), 0 0 0 4px #7dd3fc;
+            position: relative;
+        }
+        .hour-number {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #0f172a;
+            padding: 20px;
+            pointer-events: none;
+        }
+        @media (min-width: 480px) {
+            .hour-number { font-size: 1.7rem; padding: 22px; }
+        }
+        .hour-number span { display: inline-block; }
+        .minute-helper {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            padding: 3px;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .minute-helper span {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #2563eb;
+            background: #dbeafe;
+            border: 1px solid #93c5fd;
+            border-radius: 9999px;
+            padding: 0 4px;
+            line-height: 1.2;
+        }
+        .tick {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        .tick::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 5px;
+            background: #94a3b8;
+            border-radius: 2px;
+        }
+        .tick.major::after {
+            width: 3px;
+            height: 9px;
+            background: #0284c7;
+        }
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            border-radius: 9999px;
+            cursor: grab;
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hand:active, .hand.dragging { cursor: grabbing; transition: none; }
+        .hour-hand {
+            width: 12px;
+            height: 27%;
+            background: linear-gradient(to top, #dc2626, #ef4444);
+            margin-left: -6px;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.45);
+            border: 2px solid #ffffff;
+        }
+        .minute-hand {
+            width: 9px;
+            height: 38%;
+            background: linear-gradient(to top, #1d4ed8, #2563eb);
+            margin-left: -4.5px;
+            z-index: 12;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+            border: 2px solid #ffffff;
+        }
+        .hand::before {
+            content: '';
+            position: absolute;
+            top: -14px;
+            bottom: 0;
+            left: -18px;
+            right: -18px;
+        }
+        .center-cap {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            transform: translate(-50%, -50%);
+            background: #f59e0b;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            z-index: 20;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+        .btn-push {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+            box-shadow: 0 3px 0 rgba(15, 23, 42, 0.25);
+        }
+        .btn-push:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-cosmic-math selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- خلفية المعادلات والرموز العائمة -->
+    <div class="math-symbols-bg" id="mathBg"></div>
+
+    <!-- 1. الشريط العلوي: تبديل اللغات + عداد الزوار المباشر -->
+    <div class="relative z-30 w-full flex flex-wrap justify-between items-center gap-2 px-4 py-2.5 bg-slate-950/95 border-b border-amber-500/30">
+        <div class="flex items-center gap-2">
+            <select id="maltLangSelect" onchange="changeLanguage(this.value)" class="bg-slate-900 text-amber-400 border border-amber-500/40 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold outline-none cursor-pointer shadow-md hover:border-amber-400 transition">
+                <option value="ar" selected>🇪🇬 العربية - Arabic - Arabe</option>
+                <option value="en">🇬🇧 English - English - Anglais</option>
+                <option value="fr">🇫🇷 Français - French - Français</option>
+            </select>
+            <span class="hidden md:inline-flex items-center gap-1.5 text-[11px] bg-sky-500/10 text-sky-400 border border-sky-500/30 px-2.5 py-1 rounded-lg font-mono">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> AI &amp; GEOGEBRA POWERED
+            </span>
+        </div>
+
+        <div class="flex items-center gap-2 bg-slate-900/90 px-3.5 py-1.5 rounded-xl border border-amber-500/30 text-xs sm:text-sm">
+            <i class="fa-solid fa-users text-amber-400"></i>
+            <span class="text-amber-400 font-bold" data-i18n="visitorsLabel">إجمالي زوار الموقع:</span>
+            <span id="visitor-count" class="text-white font-mono font-extrabold bg-amber-500/20 px-2 py-0.5 rounded text-amber-300">1,251</span>
+        </div>
+    </div>
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <!-- 2. شريطان إخباريان متطوران (Dual Marquee Tickers) -->
+    <div class="relative z-20 w-full bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 text-white border-b border-cyan-500/30 overflow-hidden py-2">
+        <div class="marquee-container relative flex items-center h-6">
+            <div class="animate-marquee-1 text-xs sm:text-sm font-bold tracking-wide flex items-center gap-10">
+                <span class="text-amber-300">✨ مع تحياتي الأستاذ محمد عبدالمنعم الملط - معلم خبير الرياضيات - خبير الذكاء الاصطناعي - حفيد أينشتاين ✨</span>
+                <span class="text-cyan-300 font-mono">⚡ [ ACADEMY OF EL-MALT • MATHEMATICS &amp; AI ] ⚡</span>
+                <span class="text-emerald-300">✨ مع تحياتي الأستاذ محمد عبدالمنعم الملط - معلم خبير الرياضيات - خبير الذكاء الاصطناعي - حفيد أينشتاين ✨</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="relative z-20 w-full bg-slate-900/90 text-slate-200 border-b border-amber-500/25 overflow-hidden py-1.5">
+        <div class="marquee-container relative flex items-center h-6">
+            <div class="animate-marquee-2 text-xs sm:text-sm font-semibold flex items-center gap-12">
+                <span class="text-sky-300">🌌 «الرياضيات لغة استخدمها الله لكتابة الكون» — جاليليو جاليلي</span>
+                <span class="text-amber-300">🧠 «التفكير الرياضي ليس مجرد أرقام، بل هو تنظيم للعقل وحل للمشكلات»</span>
+                <span class="text-fuchsia-300 font-mono">∞ e^(iπ) + 1 = 0 • φ = 1.6180339887...</span>
+                <span class="text-sky-300">🌌 «الرياضيات لغة استخدمها الله لكتابة الكون»</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. الساعة الرقمية والتاريخ المباشر -->
+    <header class="relative z-20 w-full py-3 px-4 flex justify-center items-center bg-slate-950/60 backdrop-blur-md border-b border-white/10">
+        <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-5 bg-slate-900/85 px-6 py-2 rounded-2xl border border-sky-500/30 shadow-[0_0_25px_rgba(56,189,248,0.15)]">
+            <div class="flex items-center gap-2 math-ltr">
+                <i class="fa-regular fa-clock text-sky-400 text-sm"></i>
+                <span class="font-orbitron text-lg sm:text-xl font-bold text-sky-400" id="hours">12</span>
+                <span class="font-orbitron text-lg text-rose-500 animate-pulse">:</span>
+                <span class="font-orbitron text-lg sm:text-xl font-bold text-sky-400" id="minutes">00</span>
+                <span class="font-orbitron text-lg text-rose-500 animate-pulse">:</span>
+                <span class="font-orbitron text-lg sm:text-xl font-bold text-sky-400" id="seconds">00</span>
+                <span class="font-orbitron text-[11px] font-bold px-2 py-0.5 bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded" id="period">AM</span>
+            </div>
+            <span class="hidden sm:inline text-slate-700">|</span>
+            <div class="font-roboto text-xs font-medium text-slate-300 tracking-wider math-ltr" id="date-latin">Loading Date...</div>
+        </div>
+    </header>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    ```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار العلوم المتكاملة | الصف الأول الثانوي - بكالوريا مصر 2026-2027</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo for Arabic UI & Inter / JetBrains Mono for LTR Math -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070E1A',
+              900: '#0B162C',
+              800: '#122240',
+              700: '#1B3158',
+              600: '#274475',
+            },
+            gold: {
+              300: '#F5DF99',
+              400: '#EBC85B',
+              500: '#D4AF37',
+              600: '#B59122',
+              700: '#8F7116',
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            math: ['"Times New Roman"', 'Cambria Math', 'Inter', 'serif'],
+            inter: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #070E1A;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(39, 68, 117, 0.25) 0%, transparent 42%),
+        linear-gradient(180deg, #070E1A 0%, #0B162C 50%, #081122 100%);
+      color: #F3F4F6;
+      min-height: 100vh;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B162C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #274475;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* =========================================
+       LTR Pure CSS/HTML Mathematical Typography
+       ========================================= */
+    .math-expr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      font-family: 'Cambria Math', 'Times New Roman', 'Inter', serif;
+      font-size: 1.12em;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      color: #FDE68A;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .math-block {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-family: 'Cambria Math', 'Times New Roman', 'Inter', serif;
+      font-size: 1.22rem;
+      color: #FDE68A;
+      background: rgba(7, 14, 26, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1.1rem;
+      margin: 0.65rem 0;
+      overflow-x: auto;
+    }
+
+    .math-inline-plain {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      color: #F5DF99;
+    }
+
+    /* Extended Horizontal Fraction Bar */
+    .frac {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 0.22em;
+      line-height: 1.15;
+    }
+
+    .frac > .num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.32em 0.14em 0.32em;
+      border-bottom: 1.7px solid currentColor;
+      white-space: nowrap;
+    }
+
+    .frac > .den {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.14em 0.32em 0 0.32em;
+      white-space: nowrap;
+    }
+
+    /* Extended Square Root with continuous overline (Vinculum) */
+    .sqrt {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 0.15em;
+    }
+
+    .sqrt > .radical {
+      font-size: 1.18em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: stretch;
+      margin-right: -0.04em;
+      user-select: none;
+      position: relative;
+      top: 0.04em;
+    }
+
+    .sqrt > .radical svg {
+      width: 0.72em;
+      height: auto;
+      min-height: 1.35em;
+      display: block;
+      overflow: visible;
+    }
+
+    .sqrt > .radicand {
+      display: inline-flex;
+      align-items: center;
+      border-top: 1.75px solid currentColor;
+      padding: 0.12em 0.28em 0.02em 0.18em;
+      margin-top: 0.05em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    /* Subscripts & Superscripts in LTR Math */
+    .math-expr sub, .math-block sub {
+      font-size: 0.72em;
+      vertical-align: -0.24em;
+      line-height: 0;
+    }
+    .math-expr sup, .math-block sup {
+      font-size: 0.72em;
+      vertical-align: 0.42em;
+      line-height: 0;
+    }
+
+    /* Card Glow & Transitions */
+    .question-card {
+      background: linear-gradient(145deg, rgba(18, 34, 64, 0.92), rgba(11, 22, 44, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .question-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+    .question-card.state-correct {
+      border-color: rgba(34, 197, 94, 0.65);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25), 0 12px 30px -12px rgba(34, 197, 94, 0.2);
+    }
+    .question-card.state-wrong {
+      border-color: rgba(239, 68, 68, 0.65);
+      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.25), 0 12px 30px -12px rgba(239, 68, 68, 0.2);
+    }
+    .question-card.state-unanswered {
+      border-color: rgba(245, 158, 11, 0.7);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25), 0 12px 30px -12px rgba(245, 158, 11, 0.18);
+    }
+
+    /* Option Styling */
+    .option-label {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .option-label:hover {
+      background-color: rgba(39, 68, 117, 0.55);
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+    .option-label.selected {
+      background-color: rgba(212, 175, 55, 0.16);
+      border-color: #D4AF37;
+    }
+    .option-label.opt-correct {
+      background-color: rgba(22, 163, 74, 0.2) !important;
+      border-color: #22C55E !important;
+    }
+    .option-label.opt-wrong {
+      background-color: rgba(220, 38, 38, 0.2) !important;
+      border-color: #EF4444 !important;
+    }
+
+    /* Smooth reveal */
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .feedback-reveal {
+      animation: fadeSlide 0.3s ease forwards;
+    }
+
+    /* Gold shimmer button */
+    .btn-gold {
+      background: linear-gradient(135deg, #EBC85B 0%, #D4AF37 52%, #B59122 100%);
+      color: #070E1A;
+      font-weight: 800;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.32);
+    }
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    /* Subtle dark badge in feedback */
+    .feedback-math-fix .math-expr {
+      color: #FDE68A;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- Sticky Top Exam Header -->
+  <header class="sticky top-0 z-40 border-b border-gold-500/25 bg-navy-950/90 backdrop-blur-xl shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-md shadow-gold-500/20 shrink-0">
+            <svg class="w-6 h-6 text-navy-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3m15.364-6.364L5.636 18.364M5.636 5.636l12.728 12.728" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">
+              اختبار العلوم المتكاملة <span class="text-gold-400">| الصف الأول الثانوي</span>
+            </h1>
+            <p class="text-xs text-slate-300 mt-0.5">
+              بكالوريا مصر &bull; الفصل الدراسي الأول <span class="math-inline-plain text-xs">2026–2027</span> &bull; مواصفات الورقة الامتحانية
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Stats Bar -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+          <div class="px-3 py-1.5 rounded-lg bg-navy-800 border border-navy-600/80 flex items-center gap-1.5">
+            <span class="text-slate-300">المجابة:</span>
+            <span id="stat-answered" class="font-bold text-gold-400 math-inline-plain">0 / 10</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg bg-navy-800 border border-navy-600/80 flex items-center gap-1.5">
+            <span class="text-slate-300">الدرجة:</span>
+            <span id="stat-score" class="font-bold text-emerald-400 math-inline-plain">0 / 14</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg bg-navy-800 border border-gold-500/30 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+            </svg>
+            <span id="exam-timer" class="font-bold text-gold-300 math-inline-plain">45:00</span>
+            <button id="toggle-timer-btn" type="button" title="إيقاف / تشغيل المؤقت" class="mr-1 text-[11px] px-1.5 py-0.5 rounded bg-navy-700 hover:bg-navy-600 text-slate-200 transition">
+              إيقاف
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3 flex items-center gap-3">
+        <div class="flex-1 h-2 rounded-full bg-navy-800 overflow-hidden border border-navy-700">
+          <div id="progress-bar" class="h-full bg-gradient-to-l from-gold-300 via-gold-400 to-gold-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-gold-300 math-inline-plain min-w-[3.2rem] text-left">0%</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- Exam Specification Banner -->
+    <section class="mb-6 rounded-2xl bg-gradient-to-l from-navy-800/95 via-navy-900/95 to-navy-800/90 border border-gold-500/30 p-4 sm:p-6 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300 text-xs font-bold">
+            <span>نموذج استرشادي معتمد</span>
+            <span>&bull;</span>
+            <span>النظام البيئي المائي + الغلاف الجوي</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">
+            تعليمات الورقة الامتحانية
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed max-w-3xl">
+            يتكون الاختبار من <strong class="text-gold-300">8 أسئلة اختيار من متعدد</strong> (درجة واحدة لكل سؤال) و<strong class="text-gold-300">سؤالين مقاليين/حسابيين</strong> (3 درجات لكل سؤال) بإجمالي <strong class="text-white math-inline-plain">14</strong> درجة. يمكنك الضغط على زر <span class="text-gold-400 font-bold">«التحقق من الإجابة»</span> في أي سؤال — حتى بدون اختيار أو إدخال إجابة — لعرض الإجابة النموذجية وخطوات الحل الرياضية المنسقة من اليسار إلى اليمين (<span class="math-inline-plain">LTR</span>).
+          </p>
+        </div>
+
+        <!-- Filter / Quick Actions -->
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button type="button" id="check-all-btn" class="btn-gold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 shadow-md">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+            تصحيح الاختبار بالكامل
+          </button>
+          <button type="button" id="reset-exam-btn" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-navy-800 hover:bg-navy-700 text-slate-200 border border-navy-600 hover:border-gold-500/40 transition flex items-center gap-2">
+            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            إعادة الاختبار
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Reference Formula Strip -->
+      <div class="mt-4 pt-4 border-t border-navy-700/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-center">
+        <div class="rounded-xl bg-navy-950/70 border border-navy-700/80 px-3 py-2 flex items-center justify-between gap-2">
+          <span class="text-xs text-slate-400">الضغط المائي</span>
+          <span class="math-expr text-sm">P = P<sub>0</sub> + &rho;gh</span>
+        </div>
+        <div class="rounded-xl bg-navy-950/70 border border-navy-700/80 px-3 py-2 flex items-center justify-between gap-2">
+          <span class="text-xs text-slate-400">الكثافة</span>
+          <span class="math-expr text-sm">
+            &rho; =
+            <span class="frac"><span class="num">m</span><span class="den">V</span></span>
+          </span>
+        </div>
+        <div class="rounded-xl bg-navy-950/70 border border-navy-700/80 px-3 py-2 flex items-center justify-between gap-2">
+          <span class="text-xs text-slate-400">الحرارة النوعية</span>
+          <span class="math-expr text-sm">Q = mc&Delta;T</span>
+        </div>
+        <div class="rounded-xl bg-navy-950/70 border border-navy-700/80 px-3 py-2 flex items-center justify-between gap-2">
+          <span class="text-xs text-slate-400">السرعة الجزيئية</span>
+          <span class="math-expr text-sm">
+            v<sub>rms</sub> =
+            <span class="sqrt">
+              <span class="radical"><svg viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M1 13 L4.5 22 L11.5 1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="radicand">
+                <span class="frac"><span class="num">3RT</span><span class="den">M</span></span>
+              </span>
+            </span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Banner (Shown after Check All) -->
+    <div id="final-summary-banner" class="hidden mb-6 rounded-2xl p-5 border border-gold-400/50 bg-gradient-to-l from-navy-800 via-navy-900 to-navy-800 shadow-2xl feedback-reveal">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h3 id="summary-title" class="text-xl font-extrabold text-gold-300">نتيجة تصحيح الاختبار</h3>
+          <p id="summary-details" class="text-sm text-slate-200 mt-1"></p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-center px-4 py-2 rounded-xl bg-navy-950/80 border border-gold-500/35">
+            <div class="text-xs text-slate-400">النسبة المئوية</div>
+            <div id="summary-percent" class="text-2xl font-extrabold text-gold-400 math-inline-plain">0%</div>
+          </div>
+          <div class="text-center px-4 py-2 rounded-xl bg-navy-950/80 border border-emerald-500/35">
+            <div class="text-xs text-slate-400">المجموع</div>
+            <div id="summary-score" class="text-2xl font-extrabold text-emerald-400 math-inline-plain">0 / 14</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1 Header: MCQ -->
+    <div class="mb-4 flex items-center gap-3">
+      <div class="h-7 w-1.5 rounded-full bg-gold-400"></div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-white">أولاً: أسئلة الاختيار من متعدد <span class="text-sm font-normal text-slate-400">(8 درجات &bull; درجة واحدة لكل سؤال)</span></h2>
+    </div>
+
+    <!-- MCQ Questions Container -->
+    <div id="mcq-container" class="space-y-5 mb-10"></div>
+
+    <!-- Section 2 Header: Essay / Calculation -->
+    <div class="mb-4 flex items-center gap-3">
+      <div class="h-7 w-1.5 rounded-full bg-gold-400"></div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-white">ثانياً: الأسئلة المقالية والحسابية القصيرة <span class="text-sm font-normal text-slate-400">(6 درجات &bull; 3 درجات لكل سؤال)</span></h2>
+    </div>
+
+    <!-- Essay Questions Container -->
+    <div id="essay-container" class="space-y-5 mb-10"></div>
+
+    <!-- Bottom Action Bar -->
+    <div class="flex flex-wrap items-center justify-center gap-3 py-4 border-t border-navy-700/80">
+      <button type="button" id="check-all-btn-bottom" class="btn-gold px-6 py-3 rounded-xl text-sm sm:text-base flex items-center gap-2 shadow-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        تصحيح الاختبار بالكامل وعرض النتيجة
+      </button>
+      <button type="button" id="reset-exam-btn-bottom" class="px-6 py-3 rounded-xl text-sm sm:text-base font-bold bg-navy-800 hover:bg-navy-700 text-slate-200 border border-navy-600 hover:border-gold-500/40 transition">
+        إعادة الاختبار من جديد
+      </button>
+    </div>
+  </main>
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl bg-navy-800 border border-gold-400/60 text-gold-200 text-sm font-bold shadow-2xl"></div>
+
+  <script>
+    // Helper to build SVG radical symbol so the bar aligns seamlessly across any radicand height
+    const RADICAL_SVG = `<svg viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M1 13 L4.5 22 L11.5 1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    // Helper functions to build clean LTR HTML math snippets
+    const frac = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    const sqrt = (radicand) => `<span class="sqrt"><span class="radical">${RADICAL_SVG}</span><span class="radicand">${radicand}</span></span>`;
+    const m = (expr) => `<span class="math-expr">${expr}</span>`;
+    const mBlock = (expr) => `<div class="math-block">${expr}</div>`;
+
+    // Exam Questions Dataset (Integrated Science - First Secondary Egypt 2026-2027)
+    const questions = [
+      {
+        id: 'q1',
+        type: 'mcq',
+        unit: 'الوحدة الأولى: النظام البيئي المائي',
+        skill: 'تطبيق — الضغط المائي',
+        points: 1,
+        stem: `غواصة استكشافية تغوص في مياه البحر عند عمق ${m('h = 20 m')}. إذا كانت كثافة ماء البحر ${m('&rho; = 1025 kg/m<sup>3</sup>')}، وعجلة الجاذبية الأرضية ${m('g = 10 m/s<sup>2</sup>')}، والضغط الجوي عند السطح ${m('P<sub>0</sub> = 1.01 &times; 10<sup>5</sup> Pa')}، فإن الضغط الكلي المؤثر على جسم الغواصة يساوي:`,
+        formulaHint: `P = P<sub>0</sub> + &rho;gh`,
+        options: [
+          { key: 'A', label: m('2.05 &times; 10<sup>5</sup> Pa') },
+          { key: 'B', label: m('3.06 &times; 10<sup>5</sup> Pa') },
+          { key: 'C', label: m('1.215 &times; 10<sup>5</sup> Pa') },
+          { key: 'D', label: m('4.10 &times; 10<sup>5</sup> Pa') }
+        ],
+        correctKey: 'B',
+        explanation: `
+          <p class="text-slate-200">بتطبيق قانون الضغط الهيدروستاتيكي الكلي في السائل:</p>
+          ${mBlock(`P = P<sub>0</sub> + &rho;gh`)}
+          <p class="text-slate-200">نعوض بالقيم المعطاة (مع تحويل الضغط المائي إلى صيغة أسية مكافئة):</p>
+          ${mBlock(`&rho;gh = 1025 &times; 10 &times; 20 = 205000 Pa = 2.05 &times; 10<sup>5</sup> Pa`)}
+          ${mBlock(`P = 1.01 &times; 10<sup>5</sup> + 2.05 &times; 10<sup>5</sup> = 3.06 &times; 10<sup>5</sup> Pa`)}
+          <p class="text-emerald-300 font-bold">إذن الاختيار الصحيح هو (B).</p>
+        `
+      },
+      {
+        id: 'q2',
+        type: 'mcq',
+        unit: 'الوحدة الأولى: النظام البيئي المائي',
+        skill: 'تحليل — الكثافة والشذوذ الحراري للماء',
+        points: 1,
+        stem: `عينة من الماء المقطر كتلتها ${m('m = 500 g')} وحجمها ${m('V = 500 cm<sup>3</sup>')} عند درجة حرارة ${m('4 &deg;C')}. أي العبارات التالية تصف التغير في كثافة وحجم العينة عند تبريدها من ${m('4 &deg;C')} إلى ${m('0 &deg;C')}؟`,
+        formulaHint: `&rho; = ${frac('m', 'V')}`,
+        options: [
+          { key: 'A', label: `تزداد الكثافة ويقل الحجم نتيجة تقارب الجزيئات.` },
+          { key: 'B', label: `تقل الكثافة ويزداد الحجم بسبب تكوّن شبكات الروابط الهيدروجينية السداسية.` },
+          { key: 'C', label: `تظل الكثافة ثابتة عند ${m('1 g/cm<sup>3</sup>')} ويتناقص الحجم.` },
+          { key: 'D', label: `تقل الكتلة الكلية للماء مما يؤدي لنقص الكثافة.` }
+        ],
+        correctKey: 'B',
+        explanation: `
+          <p class="text-slate-200">الماء يصل إلى <strong>أقصى كثافة</strong> له عند درجة ${m('4 &deg;C')} حيث تساوي:</p>
+          ${mBlock(`&rho; = ${frac('m', 'V')} = ${frac('500 g', '500 cm<sup>3</sup>')} = 1.0 g/cm<sup>3</sup>`)}
+          <p class="text-slate-200">عند التبريد من ${m('4 &deg;C')} إلى ${m('0 &deg;C')} (شذوذ الماء)، تترتب الجزيئات في حلقات سداسية مفتوحة بفعل الروابط الهيدروجينية، مما <strong>يزيد الحجم (V)</strong> مع ثبات الكتلة (m)، فتقل الكثافة (${m('&rho;')})، وهذا ما يسمح للجليد بالطفو وحماية الكائنات الحية أسفله.</p>
+        `
+      },
+      {
+        id: 'q3',
+        type: 'mcq',
+        unit: 'الوحدة الأولى: النظام البيئي المائي',
+        skill: 'تطبيق — الحرارة النوعية للماء',
+        points: 1,
+        stem: `تم تسخين كمية من الماء كتلتها ${m('m = 2 kg')} فارتفعت درجة حرارتها بمقدار ${m('&Delta;T = 10 &deg;C')}. إذا كانت الحرارة النوعية للماء ${m('c = 4200 J/(kg&middot;&deg;C)')}، فإن كمية الطاقة الحرارية المكتسبة ${m('Q')} تساوي:`,
+        formulaHint: `Q = mc&Delta;T`,
+        options: [
+          { key: 'A', label: m('8.4 kJ') },
+          { key: 'B', label: m('42 kJ') },
+          { key: 'C', label: m('84 kJ') },
+          { key: 'D', label: m('840 kJ') }
+        ],
+        correctKey: 'C',
+        explanation: `
+          <p class="text-slate-200">نحسب كمية الحرارة المكتسبة من القانون:</p>
+          ${mBlock(`Q = m c &Delta;T = 2 &times; 4200 &times; 10 = 84000 J`)}
+          <p class="text-slate-200">وبالتحويل إلى الكيلوجول (${m('kJ')}):</p>
+          ${mBlock(`Q = ${frac('84000', '1000')} = 84 kJ`)}
+          <p class="text-slate-200">ارتفاع الحرارة النوعية للماء يفسّر اعتدال المناخ في المناطق الساحلية وثبات درجة حرارة المسطحات المائية.</p>
+        `
+      },
+      {
+        id: 'q4',
+        type: 'mcq',
+        unit: 'الوحدة الأولى: النظام البيئي المائي',
+        skill: 'فهم وتحليل — الرقم الهيدروجيني (pH)',
+        points: 1,
+        stem: `يُقاس الرقم الهيدروجيني للماء بالعلاقة ${m('pH = -log<sub>10</sub>[H<sup>+</sup>]')}. إذا كان تركيز أيونات الهيدروجين في عينة ماء بحيرة ملوثة بأمطار حمضية هو ${m('[H<sup>+</sup>] = 1 &times; 10<sup>-5</sup> mol/L')}، فإن قيمة ${m('pH')} وتأثيرها البيئي هما:`,
+        formulaHint: `pH = -log<sub>10</sub>[H<sup>+</sup>]`,
+        options: [
+          { key: 'A', label: `${m('pH = 5')} — وسط حمضي يضر بالأسماك والشعاب المرجانية.` },
+          { key: 'B', label: `${m('pH = 9')} — وسط قاعدي مناسب لنمو الأسماك.` },
+          { key: 'C', label: `${m('pH = 7')} — وسط متعادل تماماً.` },
+          { key: 'D', label: `${m('pH = 5')} — وسط قلوي ضعيف.` }
+        ],
+        correctKey: 'A',
+        explanation: `
+          <p class="text-slate-200">بالتعويض المباشر في معادلة الرقم الهيدروجيني:</p>
+          ${mBlock(`pH = -log<sub>10</sub>(1 &times; 10<sup>-5</sup>) = 5`)}
+          <p class="text-slate-200">بما أن ${m('pH < 7')} فإن الوسط <strong>حمضي</strong>، وانخفاضه عن المعدل الطبيعي للمياه العذبة/البحرية (${m('6.5 &ndash; 8.5')}) يسبب إجهاداً فسيولوجياً للكائنات المائية ويذيب كربونات الكالسيوم في هياكل الكائنات.</p>
+        `
+      },
+      {
+        id: 'q5',
+        type: 'mcq',
+        unit: 'الوحدة الأولى: النظام البيئي المائي',
+        skill: 'تحليل — الأكسجين المذاب والضوء',
+        points: 1,
+        stem: `عند مقارنة نسبة الأكسجين المذاب (${m('O<sub>2</sub>')}) في سطح مياه باردة معرضة للضوء والرياح، بمياه عميقة ودافئة ومظلمة، فإن السبب الرئيسي لارتفاع تركيز ${m('O<sub>2</sub>')} عند السطح هو:`,
+        options: [
+          { key: 'A', label: `ارتفاع الضغط المائي عند السطح مقارنة بالأعماق.` },
+          { key: 'B', label: `نشاط عملية البناء الضوئي، وزيادة ذوبانية الغازات بانخفاض درجة الحرارة، والتبادل المباشر مع الهواء.` },
+          { key: 'C', label: `زيادة معدل التنفس الخلوي للبكتيريا اللاهوائية عند السطح.` },
+          { key: 'D', label: `انخفاض شدة الإشعاع الشمسي في المنطقة المضاءة.` }
+        ],
+        correctKey: 'B',
+        explanation: `
+          <p class="text-slate-200">تزداد ذوبانية الغازات مثل ${m('O<sub>2</sub>')} في الماء <strong>عكسياً</strong> مع درجة الحرارة (كلما انخفضت الحرارة زادت الذوبانية). كما أن توافر الضوء عند السطح يُمكّن العوالق النباتية والطحالب من القيام بعملية البناء الضوئي وإطلاق ${m('O<sub>2</sub>')} مباشرة.</p>
+        `
+      },
+      {
+        id: 'q6',
+        type: 'mcq',
+        unit: 'الوحدة الثانية: الغلاف الجوي',
+        skill: 'تطبيق — السرعة الجذرية لمتوسط مربعات الجزيئات',
+        points: 1,
+        stem: `تُعطى السرعة الفعّالة لجزيئات غاز في الغلاف الجوي بالعلاقة ${m(`v<sub>rms</sub> = ${sqrt(frac('3RT', 'M'))}`)}. إذا تضاعفت درجة الحرارة المطلقة للغاز ${m('T')} أربع مرات (${m('T<sub>2</sub> = 4T<sub>1</sub>')}) مع ثبات الكتلة المولية ${m('M')}، فإن السرعة ${m('v<sub>rms</sub>')}:`,
+        formulaHint: `v<sub>rms</sub> = ${sqrt(frac('3RT', 'M'))}`,
+        options: [
+          { key: 'A', label: `تقل إلى النصف (${m(`${frac('1', '2')} v<sub>1</sub>`)})` },
+          { key: 'B', label: `تزداد إلى الضعف (${m('2 v<sub>1</sub>')})` },
+          { key: 'C', label: `تزداد أربع مرات (${m('4 v<sub>1</sub>')})` },
+          { key: 'D', label: `تظل ثابتة دون تغيير.` }
+        ],
+        correctKey: 'B',
+        explanation: `
+          <p class="text-slate-200">من العلاقة الجذرية تتناسب السرعة طردياً مع الجذر التربيعي لدرجة الحرارة المطلقة:</p>
+          ${mBlock(`${frac('v<sub>2</sub>', 'v<sub>1</sub>')} = ${sqrt(frac('T<sub>2</sub>', 'T<sub>1</sub>'))} = ${sqrt(frac('4T<sub>1</sub>', 'T<sub>1</sub>'))} = ${sqrt('4')} = 2`)}
+          <p class="text-emerald-300 font-bold">إذن تتضاعف السرعة (${m('v<sub>2</sub> = 2v<sub>1</sub>')})، والاختيار الصحيح هو (B).</p>
+        `
+      },
+      {
+        id: 'q7',
+        type: 'mcq',
+        unit: 'الوحدة الثانية: الغلاف الجوي',
+        skill: 'فهم — طبقات الغلاف الجوي وتفاعلات الأوزون',
+        points: 1,
+        stem: `الطبقة التي تحتوي على النسبة الأكبر من غاز الأوزون (${m('O<sub>3</sub>')}) وتمتص الأشعة فوق البنفسجية الضارة (${m('UV')}) مما يؤدي لارتفاع درجة الحرارة فيها مع الارتفاع هي:`,
+        options: [
+          { key: 'A', label: `التروبوسفير (Troposphere)` },
+          { key: 'B', label: `الستراتوسفير (Stratosphere)` },
+          { key: 'C', label: `الميزوسفير (Mesosphere)` },
+          { key: 'D', label: `الثيرموسفير (Thermosphere)` }
+        ],
+        correctKey: 'B',
+        explanation: `
+          <p class="text-slate-200">طبقة <strong>الستراتوسفير</strong> تضم طبقة الأوزون (${m('O<sub>3</sub>')}) بين ارتفاعي ${m('20 km')} إلى ${m('40 km')} تقريباً، والتي تتكون بتأثير الأشعة فوق البنفسجية وفق المعادلتين:</p>
+          ${mBlock(`O<sub>2</sub> + UV &rarr; 2O &nbsp;&nbsp;|&nbsp;&nbsp; O + O<sub>2</sub> &rarr; O<sub>3</sub>`)}
+          <p class="text-slate-200">امتصاص هذه الأشعة يحوّلها إلى طاقة حرارية، لذلك ترتفع درجة الحرارة بالارتفاع داخل الستراتوسفير.</p>
+        `
+      },
+      {
+        id: 'q8',
+        type: 'mcq',
+        unit: 'الوحدة الثانية: الغلاف الجوي',
+        skill: 'تطبيق — تدرج الضغط الجوي ودرجة الحرارة',
+        points: 1,
+        stem: `إذا كانت درجة الحرارة عند سطح البحر تساوي ${m('26 &deg;C')}، ومعدل الانخفاض الحراري في طبقة التروبوسفير هو ${m('6.5 &deg;C')} لكل ${m('1 km')} ارتفاع، فكم تكون درجة الحرارة عند قمة جبل ارتفاعه ${m('h = 3 km')}؟`,
+        formulaHint: `T = T<sub>0</sub> - 6.5 &times; h`,
+        options: [
+          { key: 'A', label: m('6.5 &deg;C') },
+          { key: 'B', label: m('13.0 &deg;C') },
+          { key: 'C', label: m('19.5 &deg;C') },
+          { key: 'D', label: m('0.5 &deg;C') }
+        ],
+        correctKey: 'A',
+        explanation: `
+          <p class="text-slate-200">مقدار الانخفاض في درجة الحرارة:</p>
+          ${mBlock(`&Delta;T = 6.5 &times; h = 6.5 &times; 3 = 19.5 &deg;C`)}
+          <p class="text-slate-200">إذن درجة الحرارة عند قمة الجبل:</p>
+          ${mBlock(`T = T<sub>0</sub> - &Delta;T = 26 - 19.5 = 6.5 &deg;C`)}
+        `
+      },
+      // Essay / Calculation Questions
+      {
+        id: 'q9',
+        type: 'essay',
+        unit: 'الوحدة الأولى: النظام البيئي المائي',
+        skill: 'مسألة حسابية + تفسير بيئي',
+        points: 3,
+        stem: `جسم معدني منتظم كتلته ${m('m = 2.7 kg')} وحجمه ${m('V = 1.0 &times; 10<sup>-3</sup> m<sup>3</sup>')} غُمر بالكامل في خزان مياه عذبة كثافتها ${m('&rho;<sub>w</sub> = 1000 kg/m<sup>3</sup>')}.
+        <br/><span class="text-gold-300 font-bold">المطلوب:</span>
+        (1) احسب كثافة مادة الجسم ${m('&rho;')}.
+        (2) احسب مقدار قوة الطفو ${m('F<sub>b</sub> = &rho;<sub>w</sub> g V')} بفرض ${m('g = 10 m/s<sup>2</sup>')}.
+        (3) وضّح هل يطفو الجسم أم يغوص ولماذا؟`,
+        placeholder: `اكتب خطوات الحل هنا (مثال: الكثافة = 2700 kg/m³، قوة الطفو = 10 N، يغوص لأن كثافته أكبر)...`,
+        keywords: ['2700', '10', 'يغوص'],
+        modelAnswer: `
+          <p class="text-slate-200 font-bold">الحل النموذجي (3 درجات):</p>
+          <p class="text-slate-200"><strong>1) كثافة مادة الجسم (درجة واحدة):</strong></p>
+          ${mBlock(`&rho; = ${frac('m', 'V')} = ${frac('2.7', '1.0 &times; 10<sup>-3</sup>')} = 2700 kg/m<sup>3</sup>`)}
+          <p class="text-slate-200"><strong>2) قوة الطفو المؤثرة على الجسم (درجة واحدة):</strong></p>
+          ${mBlock(`F<sub>b</sub> = &rho;<sub>w</sub> &middot; g &middot; V = 1000 &times; 10 &times; 1.0 &times; 10<sup>-3</sup> = 10 N`)}
+          <p class="text-slate-200"><strong>3) التفسير (درجة واحدة):</strong> <strong>يغوص الجسم</strong> لأن كثافته (${m('2700 kg/m<sup>3</sup>')}) أكبر من كثافة الماء (${m('1000 kg/m<sup>3</sup>')})، كما أن وزنه (${m('W = mg = 27 N')}) أكبر من قوة الطفو (${m('10 N')}).</p>
+        `
+      },
+      {
+        id: 'q10',
+        type: 'essay',
+        unit: 'الوحدة الثانية: الغلاف الجوي',
+        skill: 'تحليل علمي + حساب رياضي بالجذر التربيعي',
+        points: 3,
+        stem: `في تجربة لقياس سرعة انتشار الصوت في الهواء الجاف عند درجة حرارة ${m('T = 300 K')}، تُعطى سرعة الصوت بالعلاقة ${m(`v = ${sqrt(frac('&gamma;RT', 'M'))}`)}.
+        إذا علمت أن معامل الأدياباتيك للهواء ${m('&gamma; = 1.4')}، وثابت الغازات العام ${m('R = 8.31 J/(mol&middot;K)')}، والكتلة المولية المتوسطة للهواء ${m('M = 0.029 kg/mol')}.
+        <br/><span class="text-gold-300 font-bold">المطلوب:</span>
+        (1) احسب سرعة الصوت في الهواء ${m('v')} بوحدة ${m('m/s')}.
+        (2) اذكر دور العلم في الحد من ظاهرة الاحتباس الحراري.`,
+        placeholder: `اكتب الناتج التقريبي لسرعة الصوت (مثلاً 347 m/s) ودور العلم مثل الطاقة المتجددة...`,
+        keywords: ['347', '346', 'متجددة', 'انبعاثات', 'كربون'],
+        modelAnswer: `
+          <p class="text-slate-200 font-bold">الحل النموذجي (3 درجات):</p>
+          <p class="text-slate-200"><strong>1) حساب سرعة الصوت في الهواء (درجتان):</strong></p>
+          ${mBlock(`v = ${sqrt(frac('1.4 &times; 8.31 &times; 300', '0.029'))} = ${sqrt(frac('3490.2', '0.029'))} = ${sqrt('120351.7')} &approx; 346.9 m/s`)}
+          <p class="text-slate-200"><strong>2) دور العلم في الحد من الاحتباس الحراري (درجة واحدة):</strong> تطوير مصادر <strong>الطاقة المتجددة</strong> (الشمسية والرياح)، تحسين كفاءة استهلاك الطاقة، وابتكار تقنيات احتجاز غاز ثاني أكسيد الكربون (${m('CO<sub>2</sub>')}) وتقليل الانبعاثات الصناعية.</p>
+        `
+      }
+    ];
+
+    // State management
+    const userAnswers = {};     // { q1: 'B', q9: 'text...' }
+    const checkedQuestions = {}; // { q1: true, ... }
+    let timerSeconds = 45 * 60;
+    let timerInterval = null;
+    let timerRunning = true;
+
+    const mcqContainer = document.getElementById('mcq-container');
+    const essayContainer = document.getElementById('essay-container');
+    const statAnswered = document.getElementById('stat-answered');
+    const statScore = document.getElementById('stat-score');
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+    const timerDisplay = document.getElementById('exam-timer');
+    const toggleTimerBtn = document.getElementById('toggle-timer-btn');
+    const finalSummaryBanner = document.getElementById('final-summary-banner');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.add('hidden'), 2800);
+    }
+
+    function renderQuestions() {
+      mcqContainer.innerHTML = '';
+      essayContainer.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const card = document.createElement('article');
+        card.id = `card-${q.id}`;
+        card.className = 'question-card rounded-2xl p-5 sm:p-6';
+
+        const headerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-gold-500/20 border border-gold-500/40 text-gold-300 text-xs font-extrabold">
+                سؤال ${idx + 1}
+              </span>
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-navy-950/70 border border-navy-700 text-slate-300">
+                ${q.unit}
+              </span>
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-navy-700/60 text-gold-200 hidden sm:inline-block">
+                ${q.skill}
+              </span>
+            </div>
+            <span class="text-xs font-bold text-slate-300 px-2.5 py-1 rounded-lg bg-navy-950/60 border border-navy-700">
+              ${q.points === 1 ? 'درجة واحدة' : `${q.points} درجات`}
+            </span>
+          </div>
+          <div class="text-base sm:text-[1.06rem] leading-loose text-white font-semibold mb-4">
+            ${q.stem}
+          </div>
+        `;
+
+        let bodyHTML = '';
+        if (q.type === 'mcq') {
+          bodyHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4" role="radiogroup" aria-label="اختيارات السؤال ${idx + 1}">
+              ${q.options.map(opt => `
+                <label class="option-label flex items-center gap-3 p-3.5 rounded-xl bg-navy-950/65 border border-navy-600/80" data-qid="${q.id}" data-key="${opt.key}">
+                  <input type="radio" name="${q.id}" value="${opt.key}" class="sr-only" />
+                  <span class="w-8 h-8 rounded-lg bg-navy-800 border border-gold-500/35 text-gold-300 font-bold flex items-center justify-center shrink-0 math-inline-plain text-sm">
+                    ${opt.key}
+                  </span>
+                  <span class="text-sm sm:text-base text-slate-100 leading-relaxed flex-1">
+                    ${opt.label}
+                  </span>
+                </label>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          bodyHTML = `
+            <div class="mb-4">
+              <label for="input-${q.id}" class="block text-xs text-slate-300 mb-1.5">مساحة إجابة الطالب (اختيارية قبل التحقق):</label>
+              <textarea
+                id="input-${q.id}"
+                rows="3"
+                placeholder="${q.placeholder}"
+                class="w-full rounded-xl bg-navy-950/80 border border-navy-600 focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20 outline-none p-3.5 text-sm text-white placeholder-slate-400 transition leading-relaxed"
+              ></textarea>
+            </div>
+          `;
+        }
+
+        const actionsHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="checkSingleQuestion('${q.id}')"
+                class="px-4 py-2 rounded-xl text-sm font-bold bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 border border-gold-500/45 hover:border-gold-400 transition flex items-center gap-1.5"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                </svg>
+                التحقق من الإجابة
+              </button>
+              <span id="status-badge-${q.id}" class="text-xs font-bold"></span>
+            </div>
+            ${q.formulaHint ? `<div class="text-xs text-slate-400 hidden sm:flex items-center gap-1.5">قانون مساعد: <span class="math-expr text-xs text-gold-300/90">${q.formulaHint}</span></div>` : ''}
+          </div>
+          <div id="feedback-${q.id}" class="hidden mt-4 rounded-xl p-4 border feedback-reveal feedback-math-fix"></div>
+        `;
+
+        card.innerHTML = headerHTML + bodyHTML + actionsHTML;
+
+        if (q.type === 'mcq') {
+          mcqContainer.appendChild(card);
+        } else {
+          essayContainer.appendChild(card);
+        }
+      });
+
+      attachListeners();
+    }
+
+    function attachListeners() {
+      // MCQ selection
+      document.querySelectorAll('.option-label').forEach(label => {
+        label.addEventListener('click', () => {
+          const qid = label.getAttribute('data-qid');
+          const key = label.getAttribute('data-key');
+          userAnswers[qid] = key;
+
+          // Update visual selection
+          document.querySelectorAll(`.option-label[data-qid="${qid}"]`).forEach(el => {
+            el.classList.remove('selected');
+            const input = el.querySelector('input[type="radio"]');
+            if (input) input.checked = (el.getAttribute('data-key') === key);
+          });
+          label.classList.add('selected');
+
+          updateStats();
+        });
+      });
+
+      // Essay text input
+      questions.filter(q => q.type === 'essay').forEach(q => {
+        const textarea = document.getElementById(`input-${q.id}`);
+        if (textarea) {
+          textarea.addEventListener('input', (e) => {
+            userAnswers[q.id] = e.target.value.trim();
+            updateStats();
+          });
+        }
+      });
+    }
+
+    function calculateQuestionScore(q) {
+      const ans = userAnswers[q.id];
+      if (!ans || ans === '') return { status: 'unanswered', score: 0 };
+
+      if (q.type === 'mcq') {
+        if (ans === q.correctKey) {
+          return { status: 'correct', score: q.points };
+        }
+        return { status: 'wrong', score: 0 };
+      } else {
+        // Essay partial credit based on key concepts mentioned
+        const normalized = ans.toLowerCase();
+        let hits = 0;
+        q.keywords.forEach(kw => {
+          if (normalized.includes(kw.toLowerCase())) hits++;
+        });
+        if (hits >= 2) return { status: 'correct', score: q.points };
+        if (hits === 1) return { status: 'partial', score: Math.ceil(q.points / 2) };
+        return { status: 'wrong', score: 0 };
+      }
+    }
+
+    // MANDATORY: Always works even if user didn't select or enter any answer
+    window.checkSingleQuestion = function(qid) {
+      const q = questions.find(item => item.id === qid);
+      if (!q) return;
+
+      checkedQuestions[qid] = true;
+      const card = document.getElementById(`card-${qid}`);
+      const feedback = document.getElementById(`feedback-${qid}`);
+      const badge = document.getElementById(`status-badge-${qid}`);
+      const result = calculateQuestionScore(q);
+
+      card.classList.remove('state-correct', 'state-wrong', 'state-unanswered');
+
+      if (q.type === 'mcq') {
+        document.querySelectorAll(`.option-label[data-qid="${qid}"]`).forEach(el => {
+          const optKey = el.getAttribute('data-key');
+          el.classList.remove('opt-correct', 'opt-wrong');
+          if (optKey === q.correctKey) {
+            el.classList.add('opt-correct');
+          } else if (userAnswers[qid] && optKey === userAnswers[qid] && optKey !== q.correctKey) {
+            el.classList.add('opt-wrong');
+          }
+        });
+      }
+
+      let alertHeader = '';
+      if (result.status === 'unanswered') {
+        card.classList.add('state-unanswered');
+        feedback.className = 'mt-4 rounded-xl p-4 border border-amber-500/45 bg-amber-950/25 feedback-reveal feedback-math-fix text-sm leading-relaxed space-y-2';
+        badge.className = 'text-xs font-bold text-amber-300';
+        badge.textContent = 'لم تقم بالإجابة';
+        alertHeader = `
+          <div class="flex items-center gap-2 text-amber-300 font-extrabold mb-1">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+            </svg>
+            لم تقم باختيار أو إدخال إجابة! إليك الإجابة النموذجية وخطوات الحل:
+          </div>
+        `;
+      } else if (result.status === 'correct') {
+        card.classList.add('state-correct');
+        feedback.className = 'mt-4 rounded-xl p-4 border border-emerald-500/45 bg-emerald-950/25 feedback-reveal feedback-math-fix text-sm leading-relaxed space-y-2';
+        badge.className = 'text-xs font-bold text-emerald-400';
+        badge.textContent = `إجابة صحيحة (+${result.score})`;
+        alertHeader = `<div class="text-emerald-400 font-extrabold mb-1">أحسنت! إجابة صحيحة (${result.score}/${q.points})</div>`;
+      } else if (result.status === 'partial') {
+        card.classList.add('state-unanswered');
+        feedback.className = 'mt-4 rounded-xl p-4 border border-gold-500/45 bg-navy-950/75 feedback-reveal feedback-math-fix text-sm leading-relaxed space-y-2';
+        badge.className = 'text-xs font-bold text-gold-300';
+        badge.textContent = `إجابة جزئية (+${result.score})`;
+        alertHeader = `<div class="text-gold-300 font-extrabold mb-1">إجابة جيدة ولكنها ناقصة بعض التفاصيل (${result.score}/${q.points}) — راجع الحل النموذجي:</div>`;
+      } else {
+        card.classList.add('state-wrong');
+        feedback.className = 'mt-4 rounded-xl p-4 border border-red-500/45 bg-red-950/25 feedback-reveal feedback-math-fix text-sm leading-relaxed space-y-2';
+        badge.className = 'text-xs font-bold text-red-400';
+        badge.textContent = `إجابة غير صحيحة (0/${q.points})`;
+        alertHeader = `<div class="text-red-400 font-extrabold mb-1">إجابة غير دقيقة — راجع الحل النموذجي الصحيح:</div>`;
+      }
+
+      feedback.innerHTML = alertHeader + (q.type === 'mcq' ? q.explanation : q.modelAnswer);
+      feedback.classList.remove('hidden');
+
+      updateStats();
+    };
+
+    function updateStats() {
+      const totalQuestions = questions.length;
+      const maxScore = questions.reduce((acc, q) => acc + q.points, 0);
+      let answeredCount = 0;
+      let currentScore = 0;
+
+      questions.forEach(q => {
+        const val = userAnswers[q.id];
+        if (val && val !== '') answeredCount++;
+        if (checkedQuestions[q.id]) {
+          currentScore += calculateQuestionScore(q).score;
+        }
+      });
+
+      const pct = Math.round((answeredCount / totalQuestions) * 100);
+      statAnswered.textContent = `${answeredCount} / ${totalQuestions}`;
+      statScore.textContent = `${currentScore} / ${maxScore}`;
+      progressBar.style.width = `${pct}%`;
+      progressText.textContent = `${pct}%`;
+    }
+
+    function checkAllQuestions() {
+      questions.forEach(q => window.checkSingleQuestion(q.id));
+
+      const maxScore = questions.reduce((acc, q) => acc + q.points, 0);
+      const totalScore = questions.reduce((acc, q) => acc + calculateQuestionScore(q).score, 0);
+      const percent = Math.round((totalScore / maxScore) * 100);
+
+      let gradeText = 'تحتاج إلى مراجعة إضافية للوحدتين';
+      if (percent >= 90) gradeText = 'ممتاز! مستوى متميز وفق مواصفات البكالوريا';
+      else if (percent >= 75) gradeText = 'جيد جداً! أداء قوي مع فرص بسيطة للتحسين';
+      else if (percent >= 50) gradeText = 'مقبول — راجع خطوات الحل النموذجية لتثبيت القوانين';
+
+      document.getElementById('summary-title').textContent = gradeText;
+      document.getElementById('summary-details').textContent = `تم تصحيح جميع الأسئلة (${questions.length} أسئلة) وعرض الحلول النموذجية حتى للأسئلة غير المجابة.`;
+      document.getElementById('summary-percent').textContent = `${percent}%`;
+      document.getElementById('summary-score').textContent = `${totalScore} / ${maxScore}`;
+
+      finalSummaryBanner.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('تم تصحيح الاختبار بالكامل وعرض جميع الإجابات النموذجية');
+    }
+
+    function resetExam() {
+      for (const key in userAnswers) delete userAnswers[key];
+      for (const key in checkedQuestions) delete checkedQuestions[key];
+      finalSummaryBanner.classList.add('hidden');
+
+      timerSeconds = 45 * 60;
+      timerRunning = true;
+      toggleTimerBtn.textContent = 'إيقاف';
+      updateTimerDisplay();
+
+      renderQuestions();
+      updateStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('تمت إعادة الاختبار بنجاح');
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+      const secs = (timerSeconds % 60).toString().padStart(2, '0');
+      timerDisplay.textContent = `${mins}:${secs}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!timerRunning) return;
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          timerRunning = false;
+          toggleTimerBtn.textContent = 'انتهى';
+          showToast('انتهى وقت الاختبار! تم عرض الإشعار.');
+        }
+      }, 1000);
+    }
+
+    // Bind global controls
+    document.getElementById('check-all-btn').addEventListener('click', checkAllQuestions);
+    document.getElementById('check-all-btn-bottom').addEventListener('click', checkAllQuestions);
+    document.getElementById('reset-exam-btn').addEventListener('click', resetExam);
+    document.getElementById('reset-exam-btn-bottom').addEventListener('click', resetExam);
+    toggleTimerBtn.addEventListener('click', () => {
+      timerRunning = !timerRunning;
+      toggleTimerBtn.textContent = timerRunning ? 'إيقاف' : 'تشغيل';
+    });
+
+    // Initialize App
+    window.onload = function () {
+      renderQuestions();
+      updateStats();
+      updateTimerDisplay();
+      startTimer();
+    };
+  </script>
+</body>
+</html>
+```
